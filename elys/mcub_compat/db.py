@@ -94,7 +94,7 @@ class MCUBDatabase:
     async def db_query(self, query: str, parameters=()) -> list:
         # Elys's database is JSON/Redis-backed, so raw SQL has no meaning here.
         logger.warning(
-            "MCUB module %s called db_query(); unsupported on Elys, returning []",
+            "MCUB module %s called db_query(); unsupported on Gabriel, returning []",
             self._module_name,
         )
         return []

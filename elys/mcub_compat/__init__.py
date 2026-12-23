@@ -116,7 +116,7 @@ def prepare(module, source: str | None, modules) -> MCUBContext | None:
         from ..types import LoadError
 
         raise LoadError(
-            "Module mixes Elys and MCUB APIs; refusing to guess which loader to"
+            "Module mixes Gabriel and MCUB APIs; refusing to guess which loader to"
             " use. Split it into one framework's style."
         )
 

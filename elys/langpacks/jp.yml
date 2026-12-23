@@ -506,7 +506,7 @@ settings:
   elys: '{} <b>{}.{}.{}</b> <i>{}</i>
 
 
-    <b>{e:folder_elys} <b>Gabriel TL:</b> <i>{}</i>
+    <b>{e:gabriel_module} <b>Gabriel TL:</b> <i>{}</i>
 
 
     {e:wrench} <b>開発者: {}</b>
@@ -731,7 +731,7 @@ test:
   set_loglevel: '{e:point_up} <b>詳細レベルを整数または文字列で指定してください</b>'
   no_logs: '{e:point_up} <b>詳細レベル</b> <code>{}</code> <b>のログはありません。</b>'
   configping: 'カスタムテキスト。プレースホルダーを使用できます: {ping} - あなたの Ping。 {uptime} - 稼働時間。 {ping_hint}
-    - elys モジュールと同じヒント（ランダムな確率で選択）、設定で指定することも可能。 {hostname} - サーバーのホスト名が必要な場合'
+    - Gabriel モジュールと同じヒント（ランダムな確率で選択）、設定で指定することも可能。 {hostname} - サーバーのホスト名が必要な場合'
   configpingph: '🤖カスタムプレースホルダー: {}'
   hint: ヒントを設定
   ping_emoji: Ping が大幅に増加しない場合に表示される絵文字

@@ -161,7 +161,7 @@ elys_settings:
   nonick_warning: Алярм! Ты врубил NoNick со стандартным префиксом! Тебя могут замутить
     в чатах Gabriel. Меняй префикс или оффай это!
   reply_required: '{e:stop} <b>Реплайни на чела, кому NoNick делаем</b>'
-  deauth_confirm: '⚠️ <b>ТЫ РИЛ ХОЧЕШЬ СНЕСТИ ELYS? ЭТО НЕ РОФЛ, ВСЕ УДАЛИТСЯ!</b>
+  deauth_confirm: '⚠️ <b>ТЫ РИЛ ХОЧЕШЬ СНЕСТИ GABRIEL? ЭТО НЕ РОФЛ, ВСЕ УДАЛИТСЯ!</b>
 
 
     <i>- Чаты Gabriel - минус
@@ -493,7 +493,7 @@ settings:
   elys: '{} <b>{}.{}.{}</b> <i>{}</i>
 
 
-    <b>{e:folder_elys} <b>Gabriel TL:</b> <i>{}</i>
+    <b>{e:gabriel_module} <b>Gabriel TL:</b> <i>{}</i>
 
 
     {e:wrench} <b>Кодеры: {}</b>

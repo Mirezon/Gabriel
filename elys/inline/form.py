@@ -502,7 +502,7 @@ class Form(InlineUnit):
                         await inline_query.answer(
                             [
                                 await inline_query.rich_article(
-                                    title="Elys",
+                                    title="Gabriel",
                                     html=rich_value,
                                     buttons=self.generate_markup(form["uid"]),
                                     id=utils.rand(20),
@@ -518,12 +518,12 @@ class Form(InlineUnit):
                         fallback_text = (
                             form_text
                             or re.sub(r"<[^>]+>", "", str(rich_value))
-                            or "Elys Form"
+                            or "Gabriel Form"
                         )
                         await inline_query.answer(
                             [
                                 await inline_query.builder.article(
-                                    title="Elys",
+                                    title="Gabriel",
                                     text=fallback_text,
                                     parse_mode="HTML",
                                     link_preview=False,
@@ -553,7 +553,7 @@ class Form(InlineUnit):
                         [
                             await inline_query.builder.document(
                                 form["gif"],
-                                title="Elys",
+                                title="Gabriel",
                                 type="gif",
                                 id=utils.rand(20),
                                 text=form_text,
@@ -570,8 +570,8 @@ class Form(InlineUnit):
                         [
                             await inline_query.builder.document(
                                 form["video"],
-                                title="Elys",
-                                description="Elys",
+                                title="Gabriel",
+                                description="Gabriel",
                                 type="video",
                                 id=utils.rand(20),
                                 text=form_text,
@@ -589,8 +589,8 @@ class Form(InlineUnit):
                         [
                             await inline_query.builder.document(
                                 form["file"],
-                                title="Elys",
-                                description="Elys",
+                                title="Gabriel",
+                                description="Gabriel",
                                 id=utils.rand(20),
                                 text=form_text,
                                 parse_mode="HTML",
@@ -606,7 +606,7 @@ class Form(InlineUnit):
                     await inline_query.answer(
                         [
                             await inline_query.builder.article(
-                                title="Elys",
+                                title="Gabriel",
                                 geo=InputGeoPoint(
                                     lat=form["location"][0],
                                     long=form["location"][1],
@@ -625,7 +625,7 @@ class Form(InlineUnit):
                         [
                             await inline_query.builder.document(
                                 form["audio"]["url"],
-                                title=form["audio"].get("title", "Elys"),
+                                title=form["audio"].get("title", "Gabriel"),
                                 type="audio",
                                 id=utils.rand(20),
                                 text=form_text,
@@ -641,7 +641,7 @@ class Form(InlineUnit):
                     await inline_query.answer(
                         [
                             await inline_query.builder.article(
-                                title="Elys",
+                                title="Gabriel",
                                 text=form_text,
                                 parse_mode="HTML",
                                 link_preview=False,

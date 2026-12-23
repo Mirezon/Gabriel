@@ -57,7 +57,7 @@ def restart():
 
     if "ELYS_DO_NOT_RESTART2" in os.environ:
         print(
-            "ElysTL version 1.0.2 or higher is required, use `pip install heroku-tl-new -U` for update."
+            "Gabriel could not restart. Check the startup log and dependencies in requirements.txt."
         )
         sys.exit(0)
 

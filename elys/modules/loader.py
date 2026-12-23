@@ -818,7 +818,7 @@ class LoaderMod(loader.Module):
             return False
 
         incompatible_ver = None
-        elys_min = re.search(r"# ?scope: ?(?:elys|talvo)_min ((?:\d+\.){2}\d+)", doc)
+        elys_min = re.search(r"# ?scope: ?(?:gabriel|elys|talvo)_min ((?:\d+\.){2}\d+)", doc)
         legacy_min = re.search(
             r"# ?scope: ?(?:heroku|hikka)_min ((?:\d+\.){2}\d+)", doc
         )

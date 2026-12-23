@@ -166,7 +166,7 @@ config.json
 *.mp3
 *.avi
 
-# Elys-specific rules
+# Gabriel and legacy runtime files
 .elys/
 .apt/
 .profile.d/
@@ -174,6 +174,7 @@ vendor/
 Pipfile.lock
 
 elys.log.*
+gabriel.log.*
 unknown_errors.txt
 tmp/
 AGENTS.md

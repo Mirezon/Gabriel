@@ -26,6 +26,7 @@ import io
 import linecache
 import logging
 import re
+from copy import copy
 import sys
 import traceback
 import typing
@@ -545,19 +546,29 @@ class TelegramLogsHandler(logging.Handler):
                 self.release()
 
 
-_main_formatter = logging.Formatter(
+class GabrielFormatter(logging.Formatter):
+    def format(self, record):
+        # Keep the original logger name for filters and other handlers.
+        if record.name == "elys" or record.name.startswith("elys."):
+            record = copy(record)
+            record.name = record.name.replace("elys", "gabriel", 1)
+            record.name = record.name.replace(".modules.elys_", ".modules.gabriel_")
+        return super().format(record)
+
+
+_main_formatter = GabrielFormatter(
     fmt="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
     datefmt="%Y-%m-%d %H:%M:%S",
     style="%",
 )
-_tg_formatter = logging.Formatter(
+_tg_formatter = GabrielFormatter(
     fmt="[%(levelname)s] %(name)s: %(message)s\n",
     datefmt=None,
     style="%",
 )
 
 rotating_handler = RotatingFileHandler(
-    filename="elys.log",
+    filename="gabriel.log",
     mode="a",
     maxBytes=10 * 1024 * 1024,
     backupCount=1,

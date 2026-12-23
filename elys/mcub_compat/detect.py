@@ -344,7 +344,7 @@ def detect_style(code: str) -> str:
 
     if code_mcub and code_elys:
         logger.debug(
-            "Ambiguous module flavour (mcub=%d elys=%d)", scorer.mcub, scorer.elys
+            "Ambiguous module flavour (mcub=%d gabriel=%d)", scorer.mcub, scorer.elys
         )
         return AMBIGUOUS
 

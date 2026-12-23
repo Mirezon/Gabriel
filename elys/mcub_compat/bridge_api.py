@@ -305,7 +305,7 @@ class InlineHandlers:
 
     def create_inline_form(self, *args, **kwargs):
         raise NotImplementedError(
-            "MCUB's raw inline form store is not available on Elys; use"
+            "MCUB's raw inline form store is not available on Gabriel; use"
             " kernel.inline.form(...) instead"
         )
 
@@ -322,7 +322,7 @@ def is_hikka_module(source_code: str) -> bool:
 
 async def load_hikka_module(*args, **kwargs):
     raise NotImplementedError(
-        "Elys loads Hikka/Heroku modules natively; MCUB's hikka_compat bridge"
+        "Gabriel loads Hikka/Heroku modules natively; MCUB's hikka_compat bridge"
         " is not needed and not provided"
     )
 
@@ -379,7 +379,7 @@ class Scheduler:
     def _warn(self, method: str) -> None:
         if not self._warned:
             logger.warning(
-                "MCUB scheduler.%s is unsupported on Elys; use @loop instead",
+                "MCUB scheduler.%s is unsupported on Gabriel; use @loop instead",
                 method,
             )
             self._warned = True

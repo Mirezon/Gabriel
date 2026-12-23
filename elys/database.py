@@ -286,7 +286,7 @@ class Database(dict):
             )
             if migrated_needed:
                 logger.info(
-                    "Migrating database from legacy Heroku/Hikka format to Elys and cleaning old keys..."
+                    "Migrating database from legacy Heroku/Hikka format to Gabriel and cleaning old keys..."
                 )
                 db_raw = re.sub(
                     r'"(?:heroku|hikka|legacy|ftg)\.(\S+":)', r'"elys.\1', db_raw

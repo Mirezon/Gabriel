@@ -75,7 +75,7 @@ def _check_kernel_scope(params: str) -> tuple[bool, str]:
             if compare_versions(current, required) < 0:
                 return False, (
                     f"Module requires MCUB kernel version >= {required}, "
-                    f"Elys emulates {current}"
+                    f"Gabriel emulates {current}"
                 )
     elif parts[0] == "max":
         if len(parts) >= 2 and parts[1].startswith("v"):
@@ -83,7 +83,7 @@ def _check_kernel_scope(params: str) -> tuple[bool, str]:
             if compare_versions(current, required) > 0:
                 return False, (
                     f"Module requires MCUB kernel version <= {required}, "
-                    f"Elys emulates {current}"
+                    f"Gabriel emulates {current}"
                 )
     elif parts[0].startswith("v"):
         spec = parts[0][1:]
@@ -92,7 +92,7 @@ def _check_kernel_scope(params: str) -> tuple[bool, str]:
         if spec != "[__lastest__]" and compare_versions(current, spec) != 0:
             return False, (
                 f"Module requires MCUB kernel version exactly {spec}, "
-                f"Elys emulates {current}"
+                f"Gabriel emulates {current}"
             )
 
     return True, ""
@@ -100,7 +100,7 @@ def _check_kernel_scope(params: str) -> tuple[bool, str]:
 
 def _check_inline_scope(inline_manager) -> tuple[bool, str]:
     if inline_manager is None:
-        return False, "Module requires an inline bot, but Elys has none configured"
+        return False, "Module requires an inline bot, but Gabriel has none configured"
     return True, ""
 
 

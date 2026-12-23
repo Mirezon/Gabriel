@@ -725,7 +725,7 @@ class ModuleBase(ABC):
             if factory is None:
                 raise NotImplementedError(
                     f"elystl.Button has no {name!r}; this MCUB button kind is"
-                    " unsupported on Elys"
+                    " unsupported on Gabriel"
                 )
             attempts = [kwargs]
             if "style" in kwargs:

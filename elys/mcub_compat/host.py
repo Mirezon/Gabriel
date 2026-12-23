@@ -40,7 +40,7 @@ def get_host(modules=None) -> MCUBHost:
     global _host
     if _host is None:
         if modules is None:
-            raise RuntimeError("MCUB host requested before Elys modules were available")
+            raise RuntimeError("MCUB host requested before Gabriel modules were available")
         _host = MCUBHost(modules)
     elif modules is not None and _host.modules is not modules:
         # A fresh Elys `Modules` registry means a restart-in-place; rebind.
@@ -318,7 +318,7 @@ class MCUBHost:
         try:
             self.modules._rebuild_handlers()
         except Exception:
-            logger.exception("Failed to rebuild Elys handlers after MCUB change")
+            logger.exception("Failed to rebuild Gabriel handlers after MCUB change")
 
     # -- module config ----------------------------------------------------
 
@@ -412,7 +412,7 @@ class MCUBHost:
             source = await utils.run_sync(utils.check_url, url)
             if not source:
                 return False, "Invalid url"
-        return False, "install_from_url is not supported from MCUB modules on Elys"
+        return False, "install_from_url is not supported from MCUB modules on Gabriel"
 
     # -- shared dispatch --------------------------------------------------
 

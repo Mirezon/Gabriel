@@ -423,7 +423,7 @@ def _from_tl(button) -> dict | None:
         # Reply-keyboard-only and unsupported kinds (request_phone, poll, game,
         # user profile...) have no inline equivalent. Keep the label visible
         # instead of dropping the row.
-        logger.debug("MCUB button %s has no Elys inline equivalent", name)
+        logger.debug("MCUB button %s has no Gabriel inline equivalent", name)
         spec["action"] = "answer"
         spec["message"] = str(text) or "Unsupported button"
 

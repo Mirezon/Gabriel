@@ -465,7 +465,7 @@ class InlineQuery:
         await self.answer(
             await self._get_res(
                 title="🚫 426",
-                description="You need to update Elys before sending this request",
+                description="You need to update Gabriel before sending this request",
                 thumbnail_url="https://img.icons8.com/fluency/344/approve-and-update.png",
             ),
             cache_time=0,

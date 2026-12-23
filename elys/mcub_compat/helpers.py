@@ -390,14 +390,14 @@ def get_db_path() -> str:
 
 def safe_extract_zip(*args, **kwargs):
     raise NotImplementedError(
-        "utils.security.safe_extract_zip is not available in the Elys MCUB"
+        "utils.security.safe_extract_zip is not available in the Gabriel MCUB"
         " compatibility layer"
     )
 
 
 def safe_extract_archive(*args, **kwargs):
     raise NotImplementedError(
-        "utils.security.safe_extract_archive is not available in the Elys MCUB"
+        "utils.security.safe_extract_archive is not available in the Gabriel MCUB"
         " compatibility layer"
     )
 

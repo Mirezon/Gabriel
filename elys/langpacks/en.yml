@@ -603,7 +603,7 @@ settings:
   elys: '{} <b>{}.{}.{}</b> <i>{}</i>
 
 
-    <b>{e:folder_elys} <b>Gabriel TL:</b> <i>{}</i>
+    <b>{e:gabriel_module} <b>Gabriel TL:</b> <i>{}</i>
 
 
     {e:wrench} <b>Developers: {}</b>

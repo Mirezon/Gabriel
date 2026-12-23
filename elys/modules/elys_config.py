@@ -77,7 +77,7 @@ class _InlineFormDraft:
 
 @loader.tds
 class ElysConfigMod(loader.Module):
-    """Interactive configurator for Elys Userbot"""
+    """Interactive configurator for Gabriel Userbot"""
 
     strings = {  # noqa: RUF012
         "name": "GabrielConfig",

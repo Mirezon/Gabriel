@@ -443,10 +443,8 @@ ui:
   pirate_flag:
     fallback: "\U0001F3F4‍☠️"
 
-  folder_elys:
+  folder_settings:
     fallback: 📁
-    aliases:
-    - folder_settings
   folder_config:
     fallback: 📁
     aliases:
@@ -618,7 +616,7 @@ platforms:
 gabriel:
   gabriel_logo: {id: "5285212172626998728", fallback: "🪽"}
   gabriel_star: {id: "5285044149211414013", fallback: "⭐"}
-  gabriel_module: {id: "5285400768935935275", fallback: "🧩"}
+  gabriel_module: {id: "5285400768935935275", fallback: "🧩", aliases: [folder_elys]}
   gabriel_search: {id: "5287303327778908719", fallback: "🔍"}
   gabriel_settings: {id: "5287626244895058706", fallback: "⚙️"}
   gabriel_download: {id: "5287548720735365173", fallback: "📥"}

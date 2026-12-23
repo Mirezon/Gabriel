@@ -175,7 +175,7 @@ elys_settings:
   deauth_no_3: man purge
   deauth_cancel: 🚫 abort()
   deauth_confirm_btn: 😢 rm -rf /
-  uninstall: 😢 <b>apt purge elys...</b>
+  uninstall: 😢 <b>apt purge Gabriel...</b>
   uninstalled: 😢 <b>Purge complete.</b>
   cmd_nn_list: '{e:magic} <b>NoNick active (commands):</b>
 
@@ -200,7 +200,7 @@ elys_settings:
   _cmd_doc_nonickuser: Allow nonick for uid
   _cmd_doc_nonickusers: ls nonick users
   _cmd_doc_settings: Open GUI Config
-  _cmd_doc_uninstall_elys: apt purge elys
+  _cmd_doc_uninstall_elys: apt purge Gabriel
   _cmd_doc_watcherbl: <module> - Toggle blacklist
   _cmd_doc_watcher: '<module> - Config daemon
 
@@ -485,7 +485,7 @@ settings:
   elys: '{} <b>v{}.{}.{}</b> <i>{}</i>
 
 
-    <b>{e:folder_elys} <b>Gabriel TL:</b> <i>{}</i>
+    <b>{e:gabriel_module} <b>Gabriel TL:</b> <i>{}</i>
 
 
     {e:wrench} <b>Devs: {}</b>
@@ -708,7 +708,7 @@ inline_stuff:
 test:
   name: Tester
   set_loglevel: '{e:point_up} <b>TypeError: Verbosity must be int or string</b>'
-  no_logs: '{e:point_up} <b>/var/log/elys empty for level</b> <code>{}</code><b>.</b>'
+  no_logs: '{e:point_up} <b>/var/log/Gabriel empty for level</b> <code>{}</code><b>.</b>'
   configping: 'Custom text. Vars: {ping}, {uptime}, {ping_hint}, {hostname}'
   configpingph: '🤖 Vars: {}'
   hint: Set hint

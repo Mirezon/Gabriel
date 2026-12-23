@@ -346,7 +346,7 @@ class List(InlineUnit):
                     await inline_query.answer(
                         [
                             await inline_query.builder.article(
-                                title="Elys",
+                                title="Gabriel",
                                 text=(
                                     self._get_placeholder_emoji()
                                     if unit.get("premium_emoji_pre_edit")

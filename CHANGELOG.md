@@ -1,4 +1,14 @@
-# Elys Changelog
+# Gabriel Changelog
+
+## 🪽 Gabriel 0.1.1
+
+- Browse, search and install modules from the Gabriel module manager (.gmods).
+- Use Gabriel animated emoji in .help, .info, .ping and system notifications.
+- Keep logs, files and backups in separate topics in a private Gabriel forum.
+- Start Gabriel with python -m gabriel.
+
+# Upstream release history
+
 ## 🌟 Elys 0.1.0 (Beta / Initial Import)
 
 

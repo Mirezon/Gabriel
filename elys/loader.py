@@ -1272,6 +1272,8 @@ class Modules:
                 "__config__",
                 {},
             )
+            if mod.__class__.__name__ == "ElysInfoMod" and "show_elys" in modcfg:
+                modcfg.setdefault("show_gabriel", modcfg["show_elys"])
             try:
                 for conf in mod.config:
                     with contextlib.suppress(validators.ValidationError):

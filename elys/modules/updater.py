@@ -373,13 +373,12 @@ class UpdaterMod(loader.Module):
     @loader.command()
     async def changelog(self, message: Message):
         """Shows the changelog of the last major update"""
-        with open("CHANGELOG.md", encoding="utf-8") as f:  # noqa: ASYNC230
+        path = os.path.join(os.path.dirname(__file__), "..", "..", "CHANGELOG.md")
+        with open(path, encoding="utf-8") as f:  # noqa: ASYNC230
             changelog = f.read().split("##")[1].strip()
-        if (await self._client.get_me()).premium:
-            changelog = changelog.replace(
-                "🌑 Elys",
-                self.strings["premium_logo"],
-            )
+        changelog = changelog.split("\n# ", 1)[0].strip()
+        logo = emojis.get_emoji("gabriel_logo", use_custom=self._client.elys_me.premium)
+        changelog = changelog.replace("🪽", logo, 1)
 
         await utils.answer(message, self.strings["changelog"].format(changelog))
 

@@ -550,7 +550,7 @@ settings:
   elys: '{} <b>{}.{}.{}</b> <i>{}</i>
 
 
-    <b>{e:folder_elys} <b>Gabriel TL:</b> <i>{}</i>
+    <b>{e:gabriel_module} <b>Gabriel TL:</b> <i>{}</i>
 
 
     {e:wrench} <b>Devewopews: {}</b>
@@ -792,7 +792,7 @@ test:
   set_loglevel: '{e:point_up} <b>Pwease specify vewbosity as an integew ow stwing</b>'
   no_logs: "{e:point_up} <b>You don't have any wogs at vewbosity</b> <code>{}</code><b>.</b>"
   configping: 'Youw custom text. You can use pwacehowdews: {ping} - Dat''s youw ping.
-    {uptime} - It''s youw uptime. {ping_hint} - Dis is da same hint as in da elys
+    {uptime} - It''s youw uptime. {ping_hint} - Dis is da same hint as in da Gabriel
     moduwe, it is chosen with wandom chance, awso you can specify dis hint in da config.
     You can use da {hostname} pwacehowdew if you nyeed da hostnyame of youw sewvew'
   configpingph: '🤖 Custom pwaceholders: {}'

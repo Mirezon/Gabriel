@@ -516,7 +516,7 @@ class Module:
         code.raise_for_status()
         code = code.text
 
-        elys_lib_min = re.search(r"# ?scope: ?(?:elys|talvo)_min ((\d+\.){2}\d+)", code)
+        elys_lib_min = re.search(r"# ?scope: ?(?:gabriel|elys|talvo)_min ((\d+\.){2}\d+)", code)
         legacy_lib_min = re.search(
             r"# ?scope: ?(?:heroku|hikka)_min ((\d+\.){2}\d+)", code
         )
@@ -527,7 +527,7 @@ class Module:
             if version.__version__ < ver:
                 _raise(
                     RuntimeError(
-                        f"Library requires Elys version {'{}.{}.{}'.format(*ver)}+"
+                        f"Library requires Gabriel version {'{}.{}.{}'.format(*ver)}+"
                     )
                 )
         elif legacy_lib_min:

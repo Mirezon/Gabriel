@@ -448,7 +448,7 @@ class MCUBAdapterMixin:
             builder_cls = getattr(tl_events, builder_name, None) if builder_name else None
             if builder_cls is None:
                 logger.warning(
-                    "MCUB event type %s is unavailable on Elys", spec["event_type"]
+                    "MCUB event type %s is unavailable on Gabriel", spec["event_type"]
                 )
                 continue
 

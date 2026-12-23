@@ -683,7 +683,7 @@ class KernelProxy:
 
     @property
     def CORE_NAME(self) -> str:
-        return "Elys"
+        return "Gabriel"
 
     @property
     def start_time(self):
@@ -867,7 +867,7 @@ class KernelProxy:
         config.json, and module-scoped writes already live in the override dict,
         so there is nothing to flush.
         """
-        self.logger.debug("kernel.save_config() is a no-op on Elys")
+        self.logger.debug("kernel.save_config() is a no-op on Gabriel")
         return True
 
     # -- inline helpers ---------------------------------------------------
@@ -1064,12 +1064,12 @@ class KernelProxy:
         owner = KernelProxy._UNSUPPORTED.get(name)
         if owner:
             raise AttributeError(
-                f"kernel.{name} is part of {owner}, which the Elys MCUB"
+                f"kernel.{name} is part of {owner}, which the Gabriel MCUB"
                 f" compatibility layer does not provide (requested by module"
                 f" '{object.__getattribute__(self, 'module_name')}')"
             )
         raise AttributeError(
-            f"kernel.{name} is not implemented by the Elys MCUB compatibility"
+            f"kernel.{name} is not implemented by the Gabriel MCUB compatibility"
             f" layer (requested by module"
             f" '{object.__getattribute__(self, 'module_name')}')"
         )

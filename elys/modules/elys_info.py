@@ -93,9 +93,9 @@ class ElysInfoMod(loader.Module):
                 validator=loader.validators.Boolean(),
             ),
             loader.ConfigValue(
-                "show_elys",
+                "show_gabriel",
                 True,
-                "Show platform custom emoji if user has Telegram Premium",
+                "Show the Gabriel logo emoji if user has Telegram Premium",
                 validator=loader.validators.Boolean(),
             ),
         )
@@ -298,7 +298,7 @@ class ElysInfoMod(loader.Module):
         return self._format_default_info(template_key, data)
 
     def _format_default_info(self, template_key: str, data: dict) -> str:
-        use_custom = self._client.elys_me.premium and self.config.get("show_elys", True)
+        use_custom = self._client.elys_me.premium and self.config.get("show_gabriel", True)
         rich = template_key == "rich_info_message"
         logo = emojis.get_emoji(
             "gabriel_logo", use_custom=use_custom, alt_format=False if rich else None

@@ -99,7 +99,7 @@ class MCUBInlineManager:
     def _require_inline(self) -> bool:
         inline = self._inline
         if inline is None or not getattr(inline, "init_complete", False):
-            logger.warning("MCUB module requested an inline form but Elys has no bot")
+            logger.warning("MCUB module requested an inline form but Gabriel has no bot")
             return False
         return True
 
@@ -164,7 +164,7 @@ class MCUBInlineManager:
 
         if reply_to is not None:
             # Elys derives reply_to from a Message object, not a bare chat id.
-            logger.debug("MCUB reply_to=%s ignored: Elys forms reply via Message", reply_to)
+            logger.debug("MCUB reply_to=%s ignored: Gabriel forms reply via Message", reply_to)
 
         target_msg = chat_id
         if hasattr(target_msg, "raw_message"):
@@ -237,7 +237,7 @@ class MCUBInlineManager:
 
         if rich_media or files:
             logger.warning(
-                "MCUB rich_media/rich_files are not supported on Elys; sending"
+                "MCUB rich_media/rich_files are not supported on Gabriel; sending"
                 " rich text without attached rich files"
             )
 

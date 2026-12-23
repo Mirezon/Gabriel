@@ -43,6 +43,8 @@ def _load_registry() -> None:
             item["fallback"].replace("\ufe0f", ""): item["id"]
             for item in data.get("gabriel", {}).values()
         }
+        if "⭐" in by_symbol:
+            by_symbol["🌟"] = by_symbol["⭐"]
         for entries in data.values():
             if not isinstance(entries, dict):
                 continue
@@ -165,8 +167,8 @@ def get_emoji(
 ) -> str:
     """
     Returns HTML custom emoji tag or fallback unicode character for a given alias name.
-    Example: get_emoji('star') -> '<tg-emoji emoji-id="5237836252400626980">⭐</tg-emoji>'
-    or '<a href="tg://emoji?id=5237836252400626980">⭐</a>' when alt_format is True
+    Example: get_emoji('star') -> '<tg-emoji emoji-id="5285044149211414013">⭐</tg-emoji>'
+    or '<a href="tg://emoji?id=5285044149211414013">⭐</a>' when alt_format is True
     """
     data = EMOJI_REGISTRY.get(name.lower())
     if not data:

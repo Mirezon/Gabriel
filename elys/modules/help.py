@@ -29,7 +29,7 @@ import requests
 from elystl.tl.types import Message
 from elystl.types import InputMediaWebPage
 
-from .. import loader, utils
+from .. import emojis, loader, utils
 from ..inline.types import InlineCall
 
 logger = logging.getLogger(__name__)
@@ -58,12 +58,12 @@ class Help(loader.Module):
         self.config = loader.ModuleConfig(
             loader.ConfigValue(
                 "core_emoji",
-                "{e:bullet_square}",
+                "{e:gabriel_star}",
                 lambda: "Core module bullet",
             ),
             loader.ConfigValue(
                 "plain_emoji",
-                "{e:bullet_circle}",
+                "{e:gabriel_module}",
                 lambda: "Plain module bullet",
             ),
             loader.ConfigValue(
@@ -73,7 +73,7 @@ class Help(loader.Module):
             ),
             loader.ConfigValue(
                 "desc_icon",
-                "{e:star}",
+                "{e:gabriel_logo}",
                 lambda: "Desc emoji",
             ),
             loader.ConfigValue(
@@ -1228,7 +1228,14 @@ class Help(loader.Module):
             )
             if not self.lookup("LoaderMod").fully_loaded:
                 rich_message += f"<p>{self.strings['partial_load']}</p>"
-            await utils.answer(message, rich_message=rich_message)
+            await utils.answer(
+                message,
+                rich_message=emojis.render_emojis(
+                    rich_message,
+                    use_custom=self._client.elys_me.premium,
+                    alt_format=False,
+                ),
+            )
             return
 
         core_text = "".join(core_).strip()
@@ -1254,7 +1261,7 @@ class Help(loader.Module):
             text += "\n\n" + self.strings["no_mod"]
         await utils.answer(
             message,
-            text + partial_notice,
+            emojis.render_emojis(text + partial_notice, use_custom=self._client.elys_me.premium),
             file=banner,
             invert_media=self.config["invert_media"],
         )

@@ -7,7 +7,7 @@ from time import monotonic
 from urllib.parse import quote, urlsplit
 from html import escape
 
-from .. import loader, utils
+from .. import emojis, loader, utils
 
 logger = logging.getLogger(__name__)
 PAGE_SIZE = 6
@@ -19,6 +19,18 @@ class GabrielManagerMod(loader.Module):
 
     strings = {"name": "GabrielManager"}
 
+    def _emoji(self, name, *, use_custom=True):
+        return emojis.get_emoji(f"gabriel_{name}", use_custom=use_custom and self._client.elys_me.premium)
+
+
+    def _button_label(self, label, icon):
+        if not icon:
+            return {"text": label}
+        emoji_id, fallback = emojis.EMOJI_REGISTRY.get(f"gabriel_{icon}", ("", ""))
+        if emoji_id and self._client.elys_me.premium:
+            return {"text": label, "emoji_id": emoji_id}
+        return {"text": f"{fallback} {label}" if fallback else label}
+
     @staticmethod
     def _name(mod):
         return getattr(mod, "name", None) or type(mod).__name__
@@ -27,8 +39,8 @@ class GabrielManagerMod(loader.Module):
     def _core(mod):
         return getattr(mod, "__origin__", "<core").startswith("<core")
 
-    def _button(self, label, action, *args):
-        return {"text": label, "callback": self._handle, "args": (action, *args)}
+    def _button(self, label, action, *args, icon=None):
+        return {**self._button_label(label, icon), "callback": self._handle, "args": (action, *args)}
 
     def _catalog(self, group="all", page=0, query=""):
         hidden = self.lookup("Help").get("hide", [])
@@ -48,9 +60,9 @@ class GabrielManagerMod(loader.Module):
         page = max(0, min(page, pages - 1))
         prefix = escape(self.get_prefix())
         text = (
-            f"✦ <b>Gabriel · Модули</b>   {page + 1}/{pages}\n"
+            f"{self._emoji('logo')} <b>Gabriel · Модули</b>   {page + 1}/{pages}\n"
             f"Найдено <b>{len(items)}</b> из {len(self.allmodules.modules)}\n"
-            f"Поиск по названию или команде · <code>{prefix}gmods info</code>"
+            f"{self._emoji('search')} Поиск по названию или команде · <code>{prefix}gmods info</code>"
         )
         if query:
             text += f"\nЗапрос · <code>{escape(query)}</code>"
@@ -65,9 +77,10 @@ class GabrielManagerMod(loader.Module):
         start = page * PAGE_SIZE
         for mod in items[start:start + PAGE_SIZE]:
             key = type(mod).__name__
-            mark = "◌" if key in hidden else "◆" if self._core(mod) else "◇"
-            label = f"{mark} {self._name(mod)[:36]} · {len(getattr(mod, 'commands', {}))}"
-            buttons.append([self._button(label, "view", group, page, query, mod)])
+            mark = "◌ " if key in hidden else ""
+            label = f"{mark}{self._name(mod)[:36]} · {len(getattr(mod, 'commands', {}))}"
+            icon = "star" if self._core(mod) else "module"
+            buttons.append([self._button(label, "view", group, page, query, mod, icon=icon)])
         nav = [
             self._button(label, "list", group, target, query)
             for label, target in (("‹ Назад", page - 1), ("Далее ›", page + 1))
@@ -75,7 +88,7 @@ class GabrielManagerMod(loader.Module):
         ]
         if nav:
             buttons.append(nav)
-        actions = [self._button("◇ Каталог", "install", group, page, query)]
+        actions = [self._button("Каталог", "install", group, page, query, icon="download")]
         if query:
             actions.append(self._button("Сбросить", "list", "all", 0, ""))
         actions.append({"text": "Закрыть", "action": "close"})
@@ -88,7 +101,7 @@ class GabrielManagerMod(loader.Module):
         if message.sender_id != self._client.tg_id:
             return
         if message.chat_id != self._client.tg_id:
-            await utils.answer(message, "Откройте менеджер в «Избранном».")
+            await utils.answer(message, f"{self._emoji('warning')} Откройте менеджер в «Избранном».")
             return
         query = (utils.get_args_raw(message) or "").strip()[:64]
         text, buttons = self._catalog(query=query)
@@ -101,7 +114,7 @@ class GabrielManagerMod(loader.Module):
         prefix = escape(self.get_prefix())
         commands = sorted(getattr(mod, "commands", {}))
         text = (
-            f"✦ <b>Gabriel · {escape(self._name(mod)[:80])}</b>\n"
+            f"{self._emoji('module')} <b>Gabriel · {escape(self._name(mod)[:80])}</b>\n"
             f"{'Встроенный' if core else 'Внешний'} · "
             f"{'скрыт' if hidden else 'виден'} в <code>{prefix}help</code>\n\n"
             f"<b>Команды · {len(commands)}</b>\n"
@@ -111,7 +124,7 @@ class GabrielManagerMod(loader.Module):
         rows = [[self._button("Показать в справке" if hidden else "Скрыть из справки",
                               "show" if hidden else "hide", *state, mod)]]
         if getattr(mod, "config", None):
-            rows.append([self._button("⚙ Настройки", "config", *state, mod)])
+            rows.append([self._button("Настройки", "config", *state, mod, icon="settings")])
         if not core:
             rows.append([self._button("Удалить…", "confirm", *state, mod)])
         rows.append([self._button("‹ К списку", "list", *state)])
@@ -171,15 +184,17 @@ class GabrielManagerMod(loader.Module):
     async def _search(self, call, query, state):
         await self._market(call, "browse", state, query.strip()[:64])
 
-    def _market_button(self, label, *args):
-        return {"text": label, "callback": self._market, "args": args}
+    def _market_button(self, label, *args, icon=None):
+        return {**self._button_label(label, icon), "callback": self._market, "args": args}
 
     async def _market(self, call, action, state, query="", page=0, url="", fingerprint=""):
         if call.sender_id != self._client.tg_id:
             return await call.answer("Только для владельца.", show_alert=True)
         loader_mod = self.lookup("LoaderMod")
         if not loader_mod:
-            return await call.answer("Загрузчик недоступен.", show_alert=True)
+            return await call.answer(
+                f"{self._emoji('error', use_custom=False)} Загрузчик недоступен.", show_alert=True
+            )
         if await loader_mod._check_pass(call):
             return
         button = self._market_button
@@ -192,21 +207,21 @@ class GabrielManagerMod(loader.Module):
             )
             pages = max(1, (len(urls) + PAGE_SIZE - 1) // PAGE_SIZE)
             page = max(0, min(page, pages - 1))
-            text = f"✦ <b>Gabriel · Каталог</b>   {page + 1}/{pages}\nМодулей · {len(urls)}"
+            text = f"{self._emoji('logo')} <b>Gabriel · Каталог</b>   {page + 1}/{pages}\nМодулей · {len(urls)}"
             if query:
-                text += f"\nПоиск · <code>{escape(query)}</code>"
+                text += f"\n{self._emoji('search')} Поиск · <code>{escape(query)}</code>"
             if errors:
-                text += f"\nНедоступно источников · {errors}. Поддерживается HTTPS."
+                text += f"\n{self._emoji('warning')} Недоступно источников · {errors}. Поддерживается HTTPS."
             if not urls:
                 text += "\nНет результатов. Измените запрос или обновите список."
             installed = self._installed()
-            rows = [[{"text": "Поиск", "input": "Название модуля", "handler": self._search,
+            rows = [[{**self._button_label("Поиск", "search"), "input": "Название модуля", "handler": self._search,
                       "args": (state,)}, button("Обновить", "refresh", state, query, page)]]
             if query:
                 rows[0].append(button("Сбросить", "browse", state))
             for link in urls[page * PAGE_SIZE:(page + 1) * PAGE_SIZE]:
-                label = ("✓ " if link in installed else "") + entries[link][0][:50]
-                rows.append([button(label, "preview", state, query, page, link)])
+                icon = "success" if link in installed else "module"
+                rows.append([button(entries[link][0][:50], "preview", state, query, page, link, icon=icon)])
             nav = [button(label, "browse", state, query, target)
                    for label, target in (("‹ Назад", page - 1), ("Далее ›", page + 1))
                    if 0 <= target < pages]
@@ -217,7 +232,9 @@ class GabrielManagerMod(loader.Module):
 
         entries, _ = await self._index()
         if url not in entries:
-            return await call.edit("Источник изменился. Обновите каталог.", reply_markup=[[back]])
+            return await call.edit(
+                f"{self._emoji('warning')} Источник изменился. Обновите каталог.", reply_markup=[[back]]
+            )
         name, repo = entries[url]
         if action == "install":
             if getattr(self, "_installing", False):
@@ -233,37 +250,38 @@ class GabrielManagerMod(loader.Module):
                 doc = meta["doc"] or "Автор не добавил описание."
                 commands = "  ".join(self.get_prefix() + c["name"] for c in meta["commands"][:12])
                 text = (
-                    f"✦ <b>{escape(str(meta['name'])[:80])}</b>\n{escape(str(doc)[:700])}\n\n"
+                    f"{self._emoji('module')} <b>{escape(str(meta['name'])[:80])}</b>\n{escape(str(doc)[:700])}\n\n"
                     f"Команды · <code>{escape(commands[:350]) or '—'}</code>\n"
                     f"Источник · <code>{escape(repo[:250])}</code>\n"
                     f"Файл · <code>{escape(name[:120])}.py</code>"
                 )
                 rows = [[{"text": "Исходный код", "url": url}]]
                 if url in self._installed():
-                    text += "\n✓ Уже установлен"
+                    text += f"\n{self._emoji('success')} Уже установлен"
                 else:
-                    text += "\n\nМодуль получит доступ к аккаунту. Устанавливайте только проверенный код."
-                    rows.append([button("Подтвердить установку", "install", state, query, page, url, digest)])
+                    text += f"\n\n{self._emoji('warning')} Модуль получит доступ к аккаунту. Устанавливайте только проверенный код."
+                    rows.append([button("Подтвердить установку", "install", state, query, page, url, digest, icon="download")])
                 return await call.edit(text, reply_markup=[*rows, [back]])
 
             if action != "install" or fingerprint != digest:
-                text = "Код изменился. Откройте карточку заново."
+                text = f"{self._emoji('warning')} Код изменился. Откройте карточку заново."
             elif url in self._installed():
-                text = "Этот модуль уже установлен."
+                text = f"{self._emoji('success')} Этот модуль уже установлен."
             elif not loader_mod.fully_loaded or self.allmodules.secure_boot:
-                text = "Дождитесь полной загрузки Gabriel в обычном режиме."
+                text = f"{self._emoji('warning')} Дождитесь полной загрузки Gabriel в обычном режиме."
             else:
-                await call.edit(f"Устанавливаю <b>{escape(name)}</b>…")
+                await call.edit(f"{self._emoji('download')} Устанавливаю <b>{escape(name)}</b>…")
                 ok = await loader_mod.load_module(code, None, url, url, _raise_install_errors=True)
                 if ok:
                     loader_mod.update_modules_in_db()
-                    text = f"✓ <b>{escape(name)}</b> установлен."
+                    text = f"{self._emoji('success')} <b>{escape(name)}</b> установлен."
                 else:
-                    text = "Загрузчик не завершил установку. Проверьте журнал."
+                    text = f"{self._emoji('error')} Загрузчик не завершил установку. Проверьте журнал."
         except Exception:
             logger.warning("Gabriel catalog operation failed", exc_info=True)
             text = ("Ошибка установки. Проверьте журнал и список модулей."
                     if action == "install" else "Не удалось получить описание. Проверьте источник.")
+            text = f"{self._emoji('error')} {text}"
         finally:
             if action == "install":
                 self._installing = False
@@ -290,7 +308,7 @@ class GabrielManagerMod(loader.Module):
                     return await call.answer("Модуль ядра защищён.", show_alert=True)
                 if action == "confirm":
                     text = (
-                        f"Удалить <b>{escape(self._name(mod))}</b>?\n\n"
+                        f"{self._emoji('warning')} Удалить <b>{escape(self._name(mod))}</b>?\n\n"
                         "Gabriel выгрузит модуль и удалит его локальную копию. "
                         "Для возврата потребуется повторная установка."
                     )

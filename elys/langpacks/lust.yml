@@ -925,30 +925,30 @@ test:
   _cfg_rich_mode: Показывать ping как Rich-сообщение. ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
 updater:
   source: "{e:book} <b>Исходный код можно прочитать</b> <a href='{}'>здесь</a> ♡ \U0001FAE6"
-  restarting_caption: '{e:loading} <b>Твой {} сладенько течёт и перезагружается...
+  restarting_caption: '{e:gabriel_settings} <b>Твой {} сладенько течёт и перезагружается...
     (⁄ ⁄>⁄ ▽ ⁄<⁄) ♡...</b>'
-  downloading: '{e:loading} <b>Всасывание прямо в себя... 💦 обновлений...</b>'
-  installing: '{e:loading} <b>Нежное накатывание внутрь... 🔞 обновлений...</b>'
-  success: '{e:wave_loading} <b>Ахх~ Конч... то есть сладко, глубоко и с кайфом ♡
+  downloading: '{e:gabriel_download} <b>Всасывание прямо в себя... 💦 обновлений...</b>'
+  installing: '{e:gabriel_settings} <b>Нежное накатывание внутрь... 🔞 обновлений...</b>'
+  success: '{e:gabriel_success} <b>Ахх~ Конч... то есть сладко, глубоко и с кайфом ♡
     (˘͈ ᵕ ˘͈ ) перезагрузился! ♡ (˘͈ ᵕ ˘͈ ) 💦! {}</b>
 
     <i>Но модульчики ♡ еще загружаются...</i>
 
     <i>Сладкий ребут ♡ заняла {} сек</i>'
-  full_success: '{e:done} <b>твой покорный фембойчик Gabriel ♡ полностью загружен! {}</b>
+  full_success: '{e:gabriel_success} <b>твой покорный фембойчик Gabriel ♡ полностью загружен! {}</b>
 
     <i>Полная Сладкий ребут ♡ заняла {} сек.</i>'
   ub_stop: Твой {emoji} остановлен! ♡ 🫦
-  full_fail: '{e:stop} <b>твой покорный фембойчик Gabriel ♡ полностью загружен, но произошла
+  full_fail: '{e:gabriel_error} <b>твой покорный фембойчик Gabriel ♡ полностью загружен, но произошла
     Ой, ошибочка... накажи меня хорошенько шлепками, папочка~ (｡•́︿•̀｡) 🔞! {}
 
     <i>Полная Сладкий ребут ♡ заняла {} сек
 
     Не удалось загрузить {} модулей</i>'
-  secure_boot_complete: '{e:lock_terminal} <b>Безопасная загрузка завершена! {}</b>
+  secure_boot_complete: '{e:gabriel_success} <b>Безопасная загрузка завершена! {}</b>
 
     <i>Сладкий ребут ♡ заняла {} сек</i>'
-  secure_boot_fail: '{e:lock_terminal} <b>Безопасная загрузка завершена, но произошла
+  secure_boot_fail: '{e:gabriel_error} <b>Безопасная загрузка завершена, но произошла
     Ой, ошибочка... накажи меня хорошенько шлепками, папочка~ (｡•́︿•̀｡) 🔞! {}</b>
 
     <i>Сладкий ребут ♡ заняла {} сек
@@ -983,7 +983,7 @@ updater:
     на <code>{branch}</code>!</b>
 
     <i>Для применения изменений требуется Сладкий ребут ♡.</i></blockquote>'
-  branch_switch_fail: '<blockquote>{e:exclamation_branch} <b>Не удалось переключить
+  branch_switch_fail: '<blockquote>{e:gabriel_error} <b>Не удалось переключить
     ветку на <code>{branch}</code>!</b>
 
     Ой, ошибочка... накажи меня хорошенько шлепками, папочка~ (｡•́︿•̀｡) 🔞: <code>{error}</code></blockquote>'
@@ -1001,7 +1001,7 @@ updater:
   rollback_confirm: '{e:question} <b>Вы уверены, что хотите откатить {num} коммит(-а,-ов)?</b>
     ♡ 🫦'
   rollback_process: '{e:clock} <b>Откат {num} коммит(-a,-ов)...</b> ♡ 🫦'
-  autoupdate_notifier: '{e:new} Новое Сочная струя обновлений 💦 Gabriel!
+  autoupdate_notifier: '{e:gabriel_star} Новое Сочная струя обновлений 💦 Gabriel!
 
 
     🔮 Новая версия Gabriel #{} доступна
@@ -1032,7 +1032,7 @@ updater:
 
 
     <blockquote>{}</blockquote> ♡ 🫦'
-  update_required: '{e:new} <b>Новое Сочная струя обновлений 💦 Gabriel!</b>
+  update_required: '{e:gabriel_warning} <b>Новое Сочная струя обновлений 💦 Gabriel!</b>
 
 
     Выпущена новая версия Gabriel.
@@ -1167,7 +1167,7 @@ help:
   rich_placeholders: Плейсхолдеры ♡ 🫦
   rich_commands: приказы для шалостей ♡
 elys_info:
-  info_message: "{}\n<blockquote>┌\n├  【{e:user}】 <b>\U0001D67E\U0001D6A0\U0001D697\
+  info_message: "<b>{gabriel_logo} Gabriel</b>\n<blockquote>┌\n├  【{e:user}】 <b>\U0001D67E\U0001D6A0\U0001D697\
     \U0001D68E\U0001D69B</b>: {me}\n├  【{e:bot_info}】 <b>\U0001D685\U0001D68E\U0001D69B\
     \U0001D69C\U0001D692\U0001D698\U0001D697</b>: {version}\n└</blockquote>\n<blockquote>┌\n\
     ├  【{e:camera}】 <b>\U0001D67F\U0001D69B\U0001D68E\U0001D68F\U0001D692\U0001D6A1\
@@ -1250,7 +1250,7 @@ elys_info:
   name: ElysInfo ♡ 🫦
   _cls_doc: Показать информацию о юзерботе ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cfg_rich_mode: Показывать info как Rich-сообщение. ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
-  rich_info_message: <figure><img src="{banner_url}"/></figure><details><summary>Общее</summary><table><tr><th>Общее</th><th>Любимый
+  rich_info_message: <figure><img src="{banner_url}"/></figure><p><b>{gabriel_logo} Gabriel</b></p><details><summary>Общее</summary><table><tr><th>Общее</th><th>Любимый
     Папочка (Хозяин) ♡ 👑</th></tr><tr><td>【{e:user}】 <b>Любимый Папочка (Хозяин) ♡
     👑</b></td><td>{me}</td></tr><tr><td>【{e:bot_info}】 <b>Версия</b></td><td>{version}</td></tr><tr><td>【{e:camera}】
     <b>поводок (префикс) ♡</b></td><td>{prefix}</td></tr><tr><td>【{e:sync_info}】 <b>Теку
@@ -1291,12 +1291,12 @@ loader:
   repo_config_doc: Ссылка для загрузки модулей ♡ 🫦
   add_repo_config_doc: Дополнительные репозитории ♡ 🫦
   avail_header: '{e:roller_coaster} <b>Официальные модульчики ♡ из репозитория</b>'
-  no_module: '{e:stop} <b>модульчик ♡ недоступен в репозитории.</b>'
+  no_module: '{e:gabriel_error} <b>модульчик ♡ недоступен в репозитории.</b>'
   no_file: '{e:stop} <b>Файл не найден</b> ♡ 🫦'
   provide_module: '{e:warn} <b>Укажи модульчик ♡ для загрузки</b>'
   bad_unicode: '{e:stop} <b>Неверная кодировка модуля</b> ♡ 🫦'
-  load_failed: '{e:stop} <b>Загрузка не увенчалась успехом. Смотри логи.</b> ♡ 🫦'
-  loaded: '{e:star_loader} <b>модульчик ♡</b> <code>{}</code>{} <b>загружен {}</b>{}{}{}{}{}{}{}{}'
+  load_failed: '{e:gabriel_error} <b>Загрузка не увенчалась успехом. Смотри логи.</b> ♡ 🫦'
+  loaded: '{e:gabriel_success} <b>модульчик ♡</b> <code>{}</code>{} <b>загружен {}</b>{}{}{}{}{}{}{}{}'
   no_class: <b>А что выгружать то?</b> ♡ 🫦
   unloaded: '{} <b>модульчик ♡ {} выгружен.</b>'
   unload_suggestions: '{e:shield_branch} <b>модульчик ♡</b> <code>{}</code> <b>не
@@ -1312,7 +1312,7 @@ loader:
     модулей.</b>
 
     <blockquote expandable>{errors}</blockquote> ♡ 🫦'
-  requirements_failed: '{e:stop} <b>Ой, ошибочка... накажи меня хорошенько шлепками,
+  requirements_failed: '{e:gabriel_error} <b>Ой, ошибочка... накажи меня хорошенько шлепками,
     папочка~ (｡•́︿•̀｡) 🔞 установки зависимостей</b>'
   requirements_restarted: '{e:wave_loading} <b>Ваш твой покорный фембойчик Gabriel ♡
     сладенько течёт и перезагружается... (⁄ ⁄>⁄ ▽ ⁄<⁄) ♡, после перезагрузки выполните
@@ -1348,7 +1348,7 @@ loader:
   never_save: 🚫 Никогда не сохранять ♡ 🫦
   will_save_fs: 💽 Теперь все модульчики ♡, загруженные из файла, будут сохраняться
     на жесткий диск
-  inline_init_failed: '{e:cross} <b>Этому модулю нужен ElysInline, а инициализация
+  inline_init_failed: '{e:gabriel_error} <b>Этому модулю нужен ElysInline, а инициализация
     менеджера инлайна неудачна</b>
 
     <i>Попробуй Вытащить / удалить 💔 одного из старых ботов в @BotFather и Сладенько
@@ -1436,9 +1436,9 @@ loader:
   installing_all_from_repo: '{e:clock} <b>Устанавливаю все модульчики ♡ из репозитория...</b>'
   installed_all_from_repo: '{e:star_repo} <b>Все модульчики ♡ из репозитория сладко,
     глубоко и с кайфом ♡ (˘͈ ᵕ ˘͈ ) вошло как по маслу, так глубоко~ ♡ 🔞!</b>'
-  dlm_all_from_repo_error_nomods: '{e:warn} <b>В этом репозитории не найдено ни одного
+  dlm_all_from_repo_error_nomods: '{e:gabriel_warning} <b>В этом репозитории не найдено ни одного
     модуля!</b> ♡ 🫦'
-  dlm_all_from_repo_error_somemods: '{e:warn} <b>Не удалось установить некоторые модульчики
+  dlm_all_from_repo_error_somemods: '{e:gabriel_warning} <b>Не удалось установить некоторые модульчики
     ♡:</b>
 
     '

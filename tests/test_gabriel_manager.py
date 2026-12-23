@@ -8,10 +8,26 @@ from types import ModuleType, SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
 
 
-def load_manager():
+def load_manager(logo_id="", module_id=""):
     package = ModuleType("dashboard_test")
     package.loader = SimpleNamespace(Module=object, tds=lambda cls: cls, command=lambda: lambda f: f)
     package.utils = SimpleNamespace(get_args_raw=lambda msg: msg.args, answer=AsyncMock())
+    registry = {
+        f"gabriel_{name}": (emoji_id, fallback)
+        for name, emoji_id, fallback in (
+            ("logo", logo_id, "🪽"), ("star", "", "⭐"), ("module", module_id, "🧩"),
+            ("search", "", "🔍"), ("settings", "", "⚙️"), ("download", "", "📥"),
+            ("success", "", "✅"), ("warning", "", "⚠️"), ("error", "", "❌"),
+        )
+    }
+
+    def get_emoji(name, *, use_custom=True):
+        emoji_id, fallback = registry[name]
+        if use_custom and emoji_id:
+            return f'<tg-emoji emoji-id="{emoji_id}">{fallback}</tg-emoji>'
+        return fallback
+
+    package.emojis = SimpleNamespace(EMOJI_REGISTRY=registry, get_emoji=get_emoji)
     path = Path(__file__).resolve().parents[1] / "elys/modules/gabriel_manager.py"
     spec = spec_from_file_location("dashboard_test.modules.gabriel_manager", path)
     module = module_from_spec(spec)
@@ -23,7 +39,7 @@ def load_manager():
 class DashboardTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         self.manager = m = load_manager()
-        m._client = SimpleNamespace(tg_id=1)
+        m._client = SimpleNamespace(tg_id=1, elys_me=SimpleNamespace(premium=True))
         m.inline = Mock(form=AsyncMock())
         m.get_prefix = lambda: "!"
         self.mods = [type(f"Mod{i}", (), {})() for i in range(8)]
@@ -42,6 +58,27 @@ class DashboardTests(unittest.IsolatedAsyncioTestCase):
 
     async def press(self, action, mod):
         await self.manager._handle(self.call, action, "all", 0, "", mod)
+
+    def test_catalog_emoji(self):
+        text, rows = self.manager._catalog()
+        self.assertTrue(text.startswith("🪽 "))
+        self.assertTrue(rows[2][0]["text"].startswith("🧩 "))
+        self.assertNotIn("emoji_id", rows[2][0])
+
+        manager = load_manager(logo_id="123", module_id="456")
+        manager._client = self.manager._client
+        manager.lookup = self.manager.lookup
+        manager.allmodules = self.manager.allmodules
+        manager.get_prefix = self.manager.get_prefix
+        text, rows = manager._catalog()
+        self.assertTrue(text.startswith('<tg-emoji emoji-id="123">🪽</tg-emoji> '))
+        self.assertEqual(rows[2][0]["emoji_id"], "456")
+        self.assertTrue(rows[2][0]["text"].startswith("Demo 1"))
+
+        manager._client.elys_me.premium = False
+        text, rows = manager._catalog()
+        self.assertTrue(text.startswith("🪽 "))
+        self.assertNotIn("emoji_id", rows[2][0])
 
     async def test_saved_messages(self):
         for sender, chat in [(2, 1), (1, 3)]:
@@ -114,7 +151,7 @@ class DashboardTests(unittest.IsolatedAsyncioTestCase):
 
     async def preview(self):
         await self.manager._market(self.call, "browse", self.state)
-        await self.click("Demo")
+        await self.click("🧩 Demo")
 
     async def test_catalog_search_and_install(self):
         self.setup_catalog()
@@ -123,12 +160,12 @@ class DashboardTests(unittest.IsolatedAsyncioTestCase):
         search = self.call.edit.await_args.kwargs["reply_markup"][0][0]
         await search["handler"](self.call, "DEm", *search["args"])
         self.assertIn("Модулей · 1", self.call.edit.await_args.args[0])
-        await self.click("Demo")
+        await self.click("🧩 Demo")
         text = self.call.edit.await_args.args[0]
         self.assertIn("&lt;demo&gt;", text)
         self.assertIn("!test", text)
         self.loader.load_module.assert_not_awaited()
-        await self.click("Подтвердить установку")
+        await self.click("📥 Подтвердить установку")
         self.loader.load_module.assert_awaited_once_with(
             "source", None, self.url, self.url, _raise_install_errors=True
         )
@@ -138,7 +175,7 @@ class DashboardTests(unittest.IsolatedAsyncioTestCase):
         self.setup_catalog()
         await self.preview()
         self.files[self.url] = "changed"
-        await self.click("Подтвердить установку")
+        await self.click("📥 Подтвердить установку")
         self.loader.load_module.assert_not_awaited()
         self.assertIn("Код изменился", self.call.edit.await_args.args[0])
 
@@ -146,24 +183,24 @@ class DashboardTests(unittest.IsolatedAsyncioTestCase):
         self.setup_catalog()
         await self.preview()
         self.manager._installing = True
-        await self.click("Подтвердить установку")
+        await self.click("📥 Подтвердить установку")
         self.call.answer.assert_awaited_once()
         self.manager._installing = False
         self.mods[1].__origin__ = self.url
-        await self.click("Подтвердить установку")
+        await self.click("📥 Подтвердить установку")
         self.loader.load_module.assert_not_awaited()
 
     async def test_loader_restrictions(self):
         self.setup_catalog()
         await self.preview()
         self.call.sender_id = 2
-        await self.click("Подтвердить установку")
+        await self.click("📥 Подтвердить установку")
         self.call.sender_id = 1
         self.loader._check_pass.return_value = True
-        await self.click("Подтвердить установку")
+        await self.click("📥 Подтвердить установку")
         self.loader._check_pass.return_value = False
         self.manager.allmodules.secure_boot = True
-        await self.click("Подтвердить установку")
+        await self.click("📥 Подтвердить установку")
         self.loader.load_module.assert_not_awaited()
 
     async def test_unavailable_source(self):
@@ -172,7 +209,7 @@ class DashboardTests(unittest.IsolatedAsyncioTestCase):
         await self.manager._market(self.call, "browse", self.state)
         self.assertIn("Недоступно источников · 1", self.call.edit.await_args.args[0])
         with self.assertLogs(level="WARNING"):
-            await self.click("Beta")
+            await self.click("🧩 Beta")
         self.loader.load_module.assert_not_awaited()
         await self.click("‹ Каталог")
         self.assertIn("Модулей · 2", self.call.edit.await_args.args[0])
@@ -181,6 +218,6 @@ class DashboardTests(unittest.IsolatedAsyncioTestCase):
         self.setup_catalog()
         await self.preview()
         self.loader.load_module.return_value = False
-        await self.click("Подтвердить установку")
+        await self.click("📥 Подтвердить установку")
         self.loader.update_modules_in_db.assert_not_called()
         self.assertFalse(self.manager._installing)

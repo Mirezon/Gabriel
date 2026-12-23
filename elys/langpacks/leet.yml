@@ -812,10 +812,10 @@ test:
 updater:
   name: Upd473r
   source: "{e:book} <b>R34d 7h3 s0urc3 c0d3 fr0m</b> <a href='{}'>h3r3</a>"
-  restarting_caption: '{e:loading} <b>Ur {} 15 r3574r71ng...</b>'
-  downloading: '{e:loading} <b>D0wnl04d1ng upd4735...</b>'
-  installing: '{e:loading} <b>1n574ll1ng upd4735...</b>'
-  success: '{e:wave_loading} <b>R3574r7 5ucc355ful! {}</b>
+  restarting_caption: '{e:gabriel_settings} <b>Ur {} 15 r3574r71ng...</b>'
+  downloading: '{e:gabriel_download} <b>D0wnl04d1ng upd4735...</b>'
+  installing: '{e:gabriel_settings} <b>1n574ll1ng upd4735...</b>'
+  success: '{e:gabriel_success} <b>R3574r7 5ucc355ful! {}</b>
 
     <i>Bu7 571ll l04d1ng m0d5...</i>
 
@@ -838,7 +838,7 @@ updater:
   branch_switching: "<blockquote>{e:repeat} <b>Переключение на ветку <code>{branch}</code>...</b></blockquote>"
   branch_switched: "<blockquote>{e:check_branch} <b>Ветка переключена на <code>{branch}</code>!</b>\n\
     <i>Для применения изменений требуется перезагрузка.</i></blockquote>"
-  branch_switch_fail: "<blockquote>{e:exclamation_branch} <b>Не удалось переключить\
+  branch_switch_fail: "<blockquote>{e:gabriel_error} <b>Не удалось переключить\
     \ ветку на <code>{branch}</code>!</b>\nОшибка: <code>{error}</code></blockquote>"
   branch_already_on: 'Ты уже на ветке {branch}'
   branch_invalid: '❌ Неизвестная ветка <code>{target}</code>! Доступные: {available}'
@@ -846,19 +846,19 @@ updater:
   branch_btn_later: 'Позже'
   branch_btn_close: 'Закрыть'
   stop_ub_confirm: Y0ur {} w1ll b3 570pp3d, 4r3 y0u 5ur3?
-  full_success: '{e:done} <b>Us3rb07 15 fully l04d3d! {}</b>
+  full_success: '{e:gabriel_success} <b>Us3rb07 15 fully l04d3d! {}</b>
 
     <i>Full r3574r7 700k {}s</i>'
   ub_stop: Ur {emoji} h45 b33n 570pp3d
-  full_fail: '{e:stop} <b>Us3rb07 15 fully l04d3d, bu7 4n 3rr0r 0ccurr3d! {}
+  full_fail: '{e:gabriel_error} <b>Us3rb07 15 fully l04d3d, bu7 4n 3rr0r 0ccurr3d! {}
 
     <i>Full r3574r7 700k {}s
 
     F41l3d 2 l04d {} m0d5</i>'
-  secure_boot_complete: '{e:lock_terminal} <b>S3cur3 b007 c0mpl373d! {}</b>
+  secure_boot_complete: '{e:gabriel_success} <b>S3cur3 b007 c0mpl373d! {}</b>
 
     <i>R3574r7 700k {}s</i>'
-  secure_boot_fail: '{e:lock_terminal} <b>S3cur3 b007 c0mpl373d, bu7 4n 3rr0r 0ccurr3d!
+  secure_boot_fail: '{e:gabriel_error} <b>S3cur3 b007 c0mpl373d, bu7 4n 3rr0r 0ccurr3d!
     {}</b>
 
     <i>R3574r7 700k {}s
@@ -868,7 +868,7 @@ updater:
   rollback_too_far: "{e:stop} <b>U'r3 r0ll1ng b4ck 2 f4r!</b>"
   rollback_confirm: '{e:question} <b>R u 5ur3 u w4n7 2 r0llb4ck {num} c0mm17(-5)?</b>'
   rollback_process: '{e:clock} <b>R0ll1ng {num} c0mm175 b4ck...</b>'
-  autoupdate_notifier: '{e:new} N3w 3li5 upd473!
+  autoupdate_notifier: '{e:gabriel_star} N3w 3li5 upd473!
 
 
     🔮 N3w 3li5 v3r #{} 15 4v41l4bl3
@@ -904,7 +904,7 @@ updater:
   _cmd_doc_rollback: R0llb4ck5 u53rb07 upd4735
   _cls_doc: Upd4735 1753lf, 7r4ck5 l47357 3li5 r3l34535, & n071f135 u, 1f upd473 15
     r3qu1r3d
-  update_required: '{e:new} <b>3li5 Upd473 4v41l4bl3!</b>
+  update_required: '{e:gabriel_warning} <b>3li5 Upd473 4v41l4bl3!</b>
 
 
     N3w 3li5 v3r r3l3453d.
@@ -990,7 +990,7 @@ help:
   rich_placeholders: Pl4c3h0ld3r5
   rich_commands: C0mm4nd5
 elys_info:
-  info_message: "{}\n<blockquote>┌\n├  【{e:user}】 <b>0wn3r</b>: {me}\n├  【{e:bot_info}】\
+  info_message: "<b>{gabriel_logo} Gabriel</b>\n<blockquote>┌\n├  【{e:user}】 <b>0wn3r</b>: {me}\n├  【{e:bot_info}】\
     \ <b>V3r510n</b>: {version}\n└</blockquote>\n<blockquote>┌\n├  【{e:camera}】 <b>Pr3f1x</b>:\
     \ {prefix}⠀ ⠀ \n├  【{e:sync_info}】 <b>Up71m3</b>: {uptime}\n├  【{e:user_info}】\
     \ <b>Br4nch</b>: {branch}\n└</blockquote>\n<blockquote>┌\n├  【{e:exclamation}】\
@@ -1057,7 +1057,7 @@ elys_info:
   _cls_doc: Sh0w u53rb07 1nf0
   name: ElysInfo
   _cfg_rich_mode: 5h0w 1nf0 45 4 R1ch m3554g3.
-  rich_info_message: <figure><img src="{banner_url}"/></figure><details><summary>0v3rv13w</summary><table><tr><th>0v3rv13w</th><th>0wn3r</th></tr><tr><td>【{e:user}】
+  rich_info_message: <figure><img src="{banner_url}"/></figure><p><b>{gabriel_logo} Gabriel</b></p><details><summary>0v3rv13w</summary><table><tr><th>0v3rv13w</th><th>0wn3r</th></tr><tr><td>【{e:user}】
     <b>0wn3r</b></td><td>{me}</td></tr><tr><td>【{e:bot_info}】 <b>V3r5i0n</b></td><td>{version}</td></tr><tr><td>【{e:camera}】
     <b>Pr3f1x</b></td><td>{prefix}</td></tr><tr><td>【{e:sync_info}】 <b>Upt1m3</b></td><td>{uptime}</td></tr><tr><td>【{e:user_info}】
     <b>Br4nch</b></td><td>{branch}</td></tr></table></details><details><summary>5747u5</summary><table><tr><th>5747u5</th><th>Upd4t35</th></tr><tr><td>【{e:shield_info_alt}】
@@ -1094,12 +1094,12 @@ loader:
   args: '{e:stop} <b>U mu57 sp3c1fy 4rg5</b>'
   repo_config_doc: URL 2 4 m0dul3 r3p0
   avail_header: '{e:roller_coaster} <b>M0dul35 fr0m r3p0</b>'
-  no_module: '{e:stop} <b>M0dul3 n07 4v41l4bl3 1n r3p0.</b>'
+  no_module: '{e:gabriel_error} <b>M0dul3 n07 4v41l4bl3 1n r3p0.</b>'
   no_file: '{e:stop} <b>F1l3 n07 f0und</b>'
   provide_module: '{e:warn} <b>Pr0v1d3 4 m0dul3 2 l04d</b>'
   bad_unicode: '{e:stop} <b>1nv4l1d Un1c0d3 f0rm4771ng 1n m0dul3</b>'
-  load_failed: '{e:stop} <b>L04d1ng f41l3d. S33 l0g5 4 d3741l5</b>'
-  loaded: '{e:star_loader} <b>M0dul3</b> <code>{}</code>{} <b>l04d3d {}</b>{}{}{}{}{}{}{}{}'
+  load_failed: '{e:gabriel_error} <b>L04d1ng f41l3d. S33 l0g5 4 d3741l5</b>'
+  loaded: '{e:gabriel_success} <b>M0dul3</b> <code>{}</code>{} <b>l04d3d {}</b>{}{}{}{}{}{}{}{}'
   no_class: <b>Wh47 cl455 n33d5 2 b3 unl04d3d?</b>
   unloaded: '{} <b>M0dul3 {} unl04d3d.</b>'
   unload_suggestions: '{e:shield_branch} <b>M0dul3</b> <code>{}</code> <b>n07 f0und.</b>
@@ -1113,7 +1113,7 @@ loader:
   modules_not_unloaded: '{e:shield_branch} <b>F41l3d 2 unl04d {not_unloaded} m0dul35.</b>
 
     <blockquote expandable>{errors}</blockquote>'
-  requirements_failed: '{e:stop} <b>R3qu1r3m3n75 1n574ll4710n f41l3d</b>'
+  requirements_failed: '{e:gabriel_error} <b>R3qu1r3m3n75 1n574ll4710n f41l3d</b>'
   requirements_restarted: 🚀 <b>Ur u53rb07 15 r3574r73d, 4f73r r3574r7, 1n574ll 7h3
     m0dul3 4g41n.</b>
   requirements_installing: '{e:wave_loading} <b>1n574ll1ng r3qu1r3m3n75:
@@ -1127,7 +1127,7 @@ loader:
   ihandler: '
 
     {e:bot} <code>{}</code> {}'
-  inline_init_failed: '{e:cross} <b>7h15 m0dul3 r3qu1r35 3li5 1nl1n3 f347ur3 & 1n1714l1z4710n
+  inline_init_failed: '{e:gabriel_error} <b>7h15 m0dul3 r3qu1r35 3li5 1nl1n3 f347ur3 & 1n1714l1z4710n
     0f 1nl1n3M4n4g3r f41l3d</b>
 
     <i>Plz, r3m0v3 1 0f ur 0ld b075 fr0m @BotFather & r3574r7 u53rb07 2 l04d 7h15
@@ -1218,8 +1218,8 @@ loader:
   choose_repo: '{e:folders_repo} <b>Ch00s3 4 r3p0 2 1n574ll 4ll m0dul35 fr0m:</b>'
   installing_all_from_repo: '{e:clock} <b>1n574ll1ng 4ll m0dul35 fr0m r3p0...</b>'
   installed_all_from_repo: '{e:star_repo} <b>4ll m0dul35 fr0m r3p0 1n574ll3d 5ucc355fully!</b>'
-  dlm_all_from_repo_error_nomods: '{e:warn} <b>N0 m0dul35 f0und 1n 7h15 r3p0, f4gg07!</b>'
-  dlm_all_from_repo_error_somemods: '{e:warn} <b>50m3 m0dul35 f41l3d 2 1n574ll, b17ch:</b>
+  dlm_all_from_repo_error_nomods: '{e:gabriel_warning} <b>N0 m0dul35 f0und 1n 7h15 r3p0, f4gg07!</b>'
+  dlm_all_from_repo_error_somemods: '{e:gabriel_warning} <b>50m3 m0dul35 f41l3d 2 1n574ll, b17ch:</b>
 
     '
   show_banner_doc: '5h0w # m374 b4nn3r l1k3 pr3v13w?'

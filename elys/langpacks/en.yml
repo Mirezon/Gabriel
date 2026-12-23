@@ -900,10 +900,10 @@ test:
 updater:
   name: Updater
   source: "{e:book} <b>Read the source code from</b> <a href='{}'>here</a>"
-  restarting_caption: '{e:loading} <b>Your {} is restarting...</b>'
-  downloading: '{e:loading} <b>Downloading updates...</b>'
-  installing: '{e:loading} <b>Installing updates...</b>'
-  success: '{e:wave_loading} <b>Restart successful! {}</b>
+  restarting_caption: '{e:gabriel_settings} <b>Your {} is restarting...</b>'
+  downloading: '{e:gabriel_download} <b>Downloading updates...</b>'
+  installing: '{e:gabriel_settings} <b>Installing updates...</b>'
+  success: '{e:gabriel_success} <b>Restart successful! {}</b>
 
     <i>But still loading modules...</i>
 
@@ -927,7 +927,7 @@ updater:
   branch_switching: "<blockquote>{e:repeat} <b>Switching to branch <code>{branch}</code>...</b></blockquote>"
   branch_switched: "<blockquote>{e:check_branch} <b>Switched to branch <code>{branch}</code>!</b>\n\
     <i>A restart is required to apply changes.</i></blockquote>"
-  branch_switch_fail: "<blockquote>{e:exclamation_branch} <b>Failed to switch to branch\
+  branch_switch_fail: "<blockquote>{e:gabriel_error} <b>Failed to switch to branch\
     \ <code>{branch}</code>!</b>\nError: <code>{error}</code></blockquote>"
   branch_already_on: 'You are already on branch {branch}'
   branch_invalid: '❌ Unknown branch <code>{target}</code>! Available: {available}'
@@ -935,19 +935,19 @@ updater:
   branch_btn_later: 'Later'
   branch_btn_close: 'Close'
   stop_ub_confirm: Your {} will be stopped, are you sure?
-  full_success: '{e:done} <b>Userbot is fully loaded! {}</b>
+  full_success: '{e:gabriel_success} <b>Userbot is fully loaded! {}</b>
 
     <i>Full restart took {}s</i>'
   ub_stop: Your {emoji} has been stopped
-  full_fail: '{e:stop} <b>Userbot is fully loaded, but an error occurred! {}
+  full_fail: '{e:gabriel_error} <b>Userbot is fully loaded, but an error occurred! {}
 
     <i>Full restart took {}s
 
     Failed to load {} modules</i>'
-  secure_boot_complete: '{e:lock_terminal} <b>Secure boot completed! {}</b>
+  secure_boot_complete: '{e:gabriel_success} <b>Secure boot completed! {}</b>
 
     <i>Restart took {}s</i>'
-  secure_boot_fail: '{e:lock_terminal} <b>Secure boot completed, but an error occurred!
+  secure_boot_fail: '{e:gabriel_error} <b>Secure boot completed, but an error occurred!
     {}</b>
 
     <i>Restart took {}s
@@ -957,7 +957,7 @@ updater:
   rollback_too_far: "{e:stop} <b>You're rolling back too far!</b>"
   rollback_confirm: '{e:question} <b>Are you sure you want to rollback {num} commit(-s)?</b>'
   rollback_process: '{e:clock} <b>Rolling {num} commits back...</b>'
-  autoupdate_notifier: '{e:new} New Gabriel update!
+  autoupdate_notifier: '{e:gabriel_star} New Gabriel update!
 
 
     🔮 New Gabriel version #{} is available
@@ -993,7 +993,7 @@ updater:
   _cmd_doc_rollback: Rollbacks userbot updates
   _cls_doc: Updates itself, tracks latest Gabriel releases, and notifies you, if update
     is required
-  update_required: '{e:new} <b>Gabriel Update available!</b>
+  update_required: '{e:gabriel_warning} <b>Gabriel Update available!</b>
 
 
     New Gabriel version released.
@@ -1092,7 +1092,7 @@ help:
   preview_install_btn: '📥 Install'
   btn_close: 'Close'
 elys_info:
-  info_message: "<b>✦ Gabriel</b>  ·  v{version}  ·  {build}\n\n<blockquote>Owner  {me}\nPrefix  {prefix}    Python  <code>{python_ver}</code>\nUptime  <code>{uptime}</code>\nMemory  <code>{ram_usage}</code>    CPU  <code>{cpu_usage}</code></blockquote>\n<a href=\"https://github.com/Mirezon/Gabriel\">GitHub</a>  ·  {upd}"
+  info_message: "<b>{gabriel_logo} Gabriel</b>  ·  v{version}  ·  {build}\n\n<blockquote>Owner  {me}\nPrefix  {prefix}    Python  <code>{python_ver}</code>\nUptime  <code>{uptime}</code>\nMemory  <code>{ram_usage}</code>    CPU  <code>{cpu_usage}</code></blockquote>\n<a href=\"https://github.com/Mirezon/Gabriel\">GitHub</a>  ·  {upd}"
   non_detectable: '{e:stop} <b>This component cannot be detected on your server!</b>'
   ping_emoji: emoji for ping in your info
   send_info: Send userbot info
@@ -1154,7 +1154,7 @@ elys_info:
   show_preview_in_help: 'Show # meta banner preview in help [module]?'
   name: ElysInfo
   _cfg_rich_mode: Show info as a Rich message.
-  rich_info_message: "<figure><img src=\"{banner_url}\"/></figure><p><b>✦ Gabriel</b>  ·  v{version}  ·  {build}</p><p>Owner  {me}</p><p>Prefix  {prefix}    Python  <code>{python_ver}</code></p><p>Uptime  <code>{uptime}</code></p><p>Memory  <code>{ram_usage}</code>    CPU  <code>{cpu_usage}</code></p><p><a href=\"https://github.com/Mirezon/Gabriel\">GitHub</a>  ·  {upd}</p>"
+  rich_info_message: "<figure><img src=\"{banner_url}\"/></figure><p><b>{gabriel_logo} Gabriel</b>  ·  v{version}  ·  {build}</p><p>Owner  {me}</p><p>Prefix  {prefix}    Python  <code>{python_ver}</code></p><p>Uptime  <code>{uptime}</code></p><p>Memory  <code>{ram_usage}</code>    CPU  <code>{cpu_usage}</code></p><p><a href=\"https://github.com/Mirezon/Gabriel\">GitHub</a>  ·  {upd}</p>"
 loader:
   name: Loader
   link: '{e:folder} <b>File of</b> {class_name}
@@ -1183,12 +1183,12 @@ loader:
   args: '{e:stop} <b>You must specify arguments</b>'
   repo_config_doc: URL to a module repo
   avail_header: '{e:roller_coaster} <b>Modules from repo</b>'
-  no_module: '{e:stop} <b>Module not available in repo.</b>'
+  no_module: '{e:gabriel_error} <b>Module not available in repo.</b>'
   no_file: '{e:stop} <b>File not found</b>'
   provide_module: '{e:warn} <b>Provide a module to load</b>'
   bad_unicode: '{e:stop} <b>Invalid Unicode formatting in module</b>'
-  load_failed: '{e:stop} <b>Loading failed. See logs for details</b>'
-  loaded: '{e:star_loader} <b>Module</b> <code>{}</code>{} <b>loaded {}</b>{}{}{}{}{}{}{}{}'
+  load_failed: '{e:gabriel_error} <b>Loading failed. See logs for details</b>'
+  loaded: '{e:gabriel_success} <b>Module</b> <code>{}</code>{} <b>loaded {}</b>{}{}{}{}{}{}{}{}'
   no_class: <b>What class needs to be unloaded?</b>
   unloaded: '{} <b>Module {} unloaded.</b>'
   unload_suggestions: '{e:shield_branch} <b>Module</b> <code>{}</code> <b>not found.</b>
@@ -1202,7 +1202,7 @@ loader:
   modules_not_unloaded: '{e:shield_branch} <b>Failed to unload {not_unloaded} modules.</b>
 
     <blockquote expandable>{errors}</blockquote>'
-  requirements_failed: '{e:stop} <b>Requirements installation failed</b>'
+  requirements_failed: '{e:gabriel_error} <b>Requirements installation failed</b>'
   requirements_restarted: 🚀 <b>Your userbot is restarted, after restart, install the
     module again.</b>
   requirements_installing: '{e:wave_loading} <b>Installing requirements:
@@ -1216,7 +1216,7 @@ loader:
   ihandler: '
 
     {e:bot} <code>{}</code> {}'
-  inline_init_failed: '{e:cross} <b>This module requires Gabriel inline feature and initialization
+  inline_init_failed: '{e:gabriel_error} <b>This module requires Gabriel inline feature and initialization
     of InlineManager failed</b>
 
     <i>Please, remove one of your old bots from @BotFather and restart userbot to
@@ -1309,8 +1309,8 @@ loader:
   installing_all_from_repo: '{e:clock} <b>Installing all modules from repository...</b>'
   installed_all_from_repo: '{e:star_repo} <b>All modules from repository installed
     successfully!</b>'
-  dlm_all_from_repo_error_nomods: '{e:warn} <b>No modules found in this repository!</b>'
-  dlm_all_from_repo_error_somemods: '{e:warn} <b>Some modules failed to install:</b>
+  dlm_all_from_repo_error_nomods: '{e:gabriel_warning} <b>No modules found in this repository!</b>'
+  dlm_all_from_repo_error_somemods: '{e:gabriel_warning} <b>Some modules failed to install:</b>
 
     '
   show_banner_doc: 'Show # meta banner like preview?'
@@ -1332,7 +1332,7 @@ loader:
     {e:star} <code>{prefix}dlmod {mhash}</code>'
   verify_required: '{e:warn_verify} <b>To unlock the ability to install third-party
     modules, complete the test in <a href="https://t.me/{}?start=lm_verify">your bot</a></b>'
-  load_error: '{e:cross} <b>{}</b>'
+  load_error: '{e:gabriel_error} <b>{}</b>'
   mod_doc_i: "<i>\n{e:info} {}</i>\n\n"
   lib_li: '{e:bullet} <code>{}</code> <b>{}</b> <code>{}</code>'
   emoji_done: '{e:check}'
@@ -1436,9 +1436,9 @@ translations:
   call_failed: '{e:stop}<b> Call</b> <code>{}</code><b> failed!</b>'
   call_failed_logs: "{e:stop}<b> Call</b> <code>{}</code><b> failed!</b>\n\n<b>\U0001F9FE\
     \ Logs:</b>\n<pre><code class=\"language-logs\">{}</code></pre>"
-  started_caption: "{} <b>{} started!</b>\n\n{e:gear} <b>GitHub commit SHA: <a href=\"\
-    https://github.com/Mirezon/Gabriel/commit/{}\">{}</a></b>\n{e:search} <b>Update\
-    \ status: {}</b>\n{e:stealth} <b>Prefix:</b> <code>{}</code>"
+  started_caption: "{} <b>{} started!</b>\n\n{e:gabriel_settings} <b>GitHub commit SHA: <a href=\"\
+    https://github.com/Mirezon/Gabriel/commit/{}\">{}</a></b>\n{e:gabriel_search} <b>Update\
+    \ status: {}</b>\n{e:gabriel_module} <b>Prefix:</b> <code>{}</code>"
 eval:
   name: Evaluator
   eval: '{e:laptop}<b> Code:</b>

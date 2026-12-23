@@ -823,27 +823,27 @@ test:
   _cfg_rich_mode: Показувати ping як Rich-повідомлення.
 updater:
   source: "{e:book} <b>Вихідний код можна прочитати</b> <a href='{}'>тут</a>"
-  restarting_caption: '{e:loading} <b>Твій {} перезавантажується...</b>'
-  downloading: '{e:loading} <b>Завантаження оновлень...</b>'
-  installing: '{e:loading} <b>Встановлення оновлень...</b>'
-  success: '{e:wave_loading} <b>Перезавантаження успішне! {}</b>
+  restarting_caption: '{e:gabriel_settings} <b>Твій {} перезавантажується...</b>'
+  downloading: '{e:gabriel_download} <b>Завантаження оновлень...</b>'
+  installing: '{e:gabriel_settings} <b>Встановлення оновлень...</b>'
+  success: '{e:gabriel_success} <b>Перезавантаження успішне! {}</b>
 
     <i>Але модулі ще завантажуються...</i>
 
     <i>Перезавантаження зайняло {} сек</i>'
-  full_success: '{e:done} <b>Юзербот повністю завантажений! {}</b>
+  full_success: '{e:gabriel_success} <b>Юзербот повністю завантажений! {}</b>
 
     <i>Повне перезавантаження зайняло {} сек</i>'
   ub_stop: Твій {emoji} зупинений!
-  full_fail: '{e:stop} <b>Юзербот повністю завантажений, але сталася помилка! {}
+  full_fail: '{e:gabriel_error} <b>Юзербот повністю завантажений, але сталася помилка! {}
 
     <i>Повне перезавантаження зайняло {} сек
 
     Не вдалося завантажити {} модулів</i>'
-  secure_boot_complete: '{e:lock_terminal} <b>Безпечне завантаження завершено! {}</b>
+  secure_boot_complete: '{e:gabriel_success} <b>Безпечне завантаження завершено! {}</b>
 
     <i>Перезавантаження зайняло {} сек</i>'
-  secure_boot_fail: '{e:lock_terminal} <b>Безпечне завантаження завершено, але сталася
+  secure_boot_fail: '{e:gabriel_error} <b>Безпечне завантаження завершено, але сталася
     помилка! {}</b>
 
     <i>Перезавантаження зайняло {} сек
@@ -868,7 +868,7 @@ updater:
   branch_switching: "<blockquote>{e:repeat} <b>Перемикання на гілку <code>{branch}</code>...</b></blockquote>"
   branch_switched: "<blockquote>{e:check_branch} <b>Гілку перемкнено на <code>{branch}</code>!</b>\n\
     <i>Для застосування потрібне перезавантаження.</i></blockquote>"
-  branch_switch_fail: "<blockquote>{e:exclamation_branch} <b>Не вдалося перемкнути\
+  branch_switch_fail: "<blockquote>{e:gabriel_error} <b>Не вдалося перемкнути\
     \ гілку на <code>{branch}</code>!</b>\nПомилка: <code>{error}</code></blockquote>"
   branch_already_on: 'Ти вже на гілці {branch}'
   branch_invalid: '❌ Невідома гілка <code>{target}</code>! Доступні: {available}'
@@ -882,7 +882,7 @@ updater:
   rollback_confirm: '{e:question} <b>Ви впевнені, що хочете відкотити {num} коміт
     (-а, -ів)?</b>'
   rollback_process: '{e:clock} <b>Відкот {num} коміт(-a,-ів)...</b>'
-  autoupdate_notifier: '{e:new} Нова версія Gabriel!
+  autoupdate_notifier: '{e:gabriel_star} Нова версія Gabriel!
 
 
     🔮 Нова версія Gabriel #{} доступна
@@ -916,7 +916,7 @@ updater:
   _cmd_doc_source: Показати посилання на вихідний код проекту
   _cmd_doc_update: Завантажує оновлення юзербота
   _cmd_doc_rollback: Відкочує оновлення юзербота
-  update_required: '{e:new} <b>Доступне оновлення Gabriel!</b>
+  update_required: '{e:gabriel_warning} <b>Доступне оновлення Gabriel!</b>
 
 
     Опубліковано нову версію Gabriel.
@@ -1007,7 +1007,7 @@ help:
   rich_placeholders: Плейсхолдери
   rich_commands: Команди
 elys_info:
-  info_message: "<b>✦ Gabriel</b>  ·  v{version}  ·  {build}\n\n<blockquote>Власник  {me}\nПрефікс  {prefix}    Python  <code>{python_ver}</code>\nЧас роботи  <code>{uptime}</code>\nПам’ять  <code>{ram_usage}</code>    CPU  <code>{cpu_usage}</code></blockquote>\n<a href=\"https://github.com/Mirezon/Gabriel\">GitHub</a>  ·  {upd}"
+  info_message: "<b>{gabriel_logo} Gabriel</b>  ·  v{version}  ·  {build}\n\n<blockquote>Власник  {me}\nПрефікс  {prefix}    Python  <code>{python_ver}</code>\nЧас роботи  <code>{uptime}</code>\nПам’ять  <code>{ram_usage}</code>    CPU  <code>{cpu_usage}</code></blockquote>\n<a href=\"https://github.com/Mirezon/Gabriel\">GitHub</a>  ·  {upd}"
   non_detectable: '{e:stop} <b>Цей компонент не може бути виявлений на вашому сервері!</b>'
   ping_emoji: Пінг для вашого інфо
   send_info: Надіслати інформацію про юзербота
@@ -1071,7 +1071,7 @@ elys_info:
   name: ElysInfo
   _cls_doc: Показати інформацію про юзербота
   _cfg_rich_mode: Показувати info як Rich-повідомлення.
-  rich_info_message: "<figure><img src=\"{banner_url}\"/></figure><p><b>✦ Gabriel</b>  ·  v{version}  ·  {build}</p><p>Власник  {me}</p><p>Префікс  {prefix}    Python  <code>{python_ver}</code></p><p>Час роботи  <code>{uptime}</code></p><p>Пам’ять  <code>{ram_usage}</code>    CPU  <code>{cpu_usage}</code></p><p><a href=\"https://github.com/Mirezon/Gabriel\">GitHub</a>  ·  {upd}</p>"
+  rich_info_message: "<figure><img src=\"{banner_url}\"/></figure><p><b>{gabriel_logo} Gabriel</b>  ·  v{version}  ·  {build}</p><p>Власник  {me}</p><p>Префікс  {prefix}    Python  <code>{python_ver}</code></p><p>Час роботи  <code>{uptime}</code></p><p>Пам’ять  <code>{ram_usage}</code>    CPU  <code>{cpu_usage}</code></p><p><a href=\"https://github.com/Mirezon/Gabriel\">GitHub</a>  ·  {upd}</p>"
   show_preview_in_help: Показувати банер модуля в .help <модуль>?
 loader:
   link: '{e:folder} <b>Файл</b> {class_name}
@@ -1100,12 +1100,12 @@ loader:
   repo_config_doc: Посилання для завантаження модулів
   add_repo_config_doc: Додаткові репозиторії
   avail_header: '{e:roller_coaster} <b>Офіційні модулі з репозиторію</b>'
-  no_module: '{e:stop} <b>Модуль недоступний у репозиторії.</b>'
+  no_module: '{e:gabriel_error} <b>Модуль недоступний у репозиторії.</b>'
   no_file: '{e:stop} <b>Файл не знайдено</b>'
   provide_module: '{e:warn} <b>Вкажи модуль для завантаження</b>'
   bad_unicode: '{e:stop} <b>Неправильне кодування модуля</b>'
-  load_failed: '{e:stop} <b>Завантаження не увінчалося успіхом. Дивись логи.</b>'
-  loaded: '{e:star_loader} <b>Модуль</b> <code>{}</code>{} <b>завантажено {}</b>{}{}{}{}{}{}{}{}'
+  load_failed: '{e:gabriel_error} <b>Завантаження не увінчалося успіхом. Дивись логи.</b>'
+  loaded: '{e:gabriel_success} <b>Модуль</b> <code>{}</code>{} <b>завантажено {}</b>{}{}{}{}{}{}{}{}'
   no_class: <b>Мені самому придумати що вивантажити?</b>
   unloaded: '{} <b>Модуль {} вивантажено.</b>'
   unload_suggestions: '{e:shield_branch} <b>Модуль</b> <code>{}</code> <b>не знайдено.</b>
@@ -1120,7 +1120,7 @@ loader:
     модулів.</b>
 
     <blockquote expandable>{errors}</blockquote>'
-  requirements_failed: '{e:stop} <b>Помилка встановлення залежностей</b>'
+  requirements_failed: '{e:gabriel_error} <b>Помилка встановлення залежностей</b>'
   requirements_restarted: 🚀 <b>Ваш юзербот перезапущено, після перезапуску встановіть
     модуль знову.</b>
   requirements_installing: '{e:wave_loading} <b>Встановлюю залежності:
@@ -1152,7 +1152,7 @@ loader:
   never_save: 🚫 Ніколи не зберігати
   will_save_fs: 💽 Тепер усі модулі, завантажені з файлу, зберігатимуться на жорсткий
     диск
-  inline_init_failed: '{e:cross} <b>Цьому модулю потрібен ElysInline, а ініціалізація
+  inline_init_failed: '{e:gabriel_error} <b>Цьому модулю потрібен ElysInline, а ініціалізація
     менеджера інлайну невдала</b>
 
     <i>Спробуй видалити одного зі старих ботів в @BotFather і перезавантажити юзербота</i>'
@@ -1229,9 +1229,9 @@ loader:
   choose_repo: '{e:folders_repo} <b>Обери репозиторій, з якого встановити всі модулі:</b>'
   installing_all_from_repo: '{e:clock} <b>Встановлюю всі модулі з репозиторію...</b>'
   installed_all_from_repo: '{e:star_repo} <b>Всі модулі з репозиторію успішно встановлено!</b>'
-  dlm_all_from_repo_error_nomods: '{e:warn} <b>У цьому репозиторії не знайдено жодного
+  dlm_all_from_repo_error_nomods: '{e:gabriel_warning} <b>У цьому репозиторії не знайдено жодного
     модуля!</b>'
-  dlm_all_from_repo_error_somemods: '{e:warn} <b>Деякі модулі не вдалося встановити:</b>
+  dlm_all_from_repo_error_somemods: '{e:gabriel_warning} <b>Деякі модулі не вдалося встановити:</b>
 
     '
   show_banner_doc: Показати прев'ю мета-банера?

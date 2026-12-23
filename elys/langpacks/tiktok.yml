@@ -760,27 +760,27 @@ test:
   _cfg_rich_mode: Показывать ping как Rich-сообщение.
 updater:
   source: "{e:book} <b>Сурсы (код) тут:</b> <a href='{}'>тык</a>"
-  restarting_caption: '{e:loading} <b>Твой {} ребутается...</b>'
-  downloading: '{e:loading} <b>Качаю обнову...</b>'
-  installing: '{e:loading} <b>Ставлю обнову...</b>'
-  success: '{e:wave_loading} <b>Ребут успешный! {}</b>
+  restarting_caption: '{e:gabriel_settings} <b>Твой {} ребутается...</b>'
+  downloading: '{e:gabriel_download} <b>Качаю обнову...</b>'
+  installing: '{e:gabriel_settings} <b>Ставлю обнову...</b>'
+  success: '{e:gabriel_success} <b>Ребут успешный! {}</b>
 
     <i>Модули еще грузятся...</i>
 
     <i>Заняло {} сек</i>'
-  full_success: '{e:done} <b>Фулл загрузка! {}</b>
+  full_success: '{e:gabriel_success} <b>Фулл загрузка! {}</b>
 
     <i>Всего заняло {} сек.</i>'
   ub_stop: Твой {emoji} стопнулся!
-  full_fail: '{e:stop} <b>Юзербот фулл загрузился, но что-то пошло не так! {}
+  full_fail: '{e:gabriel_error} <b>Юзербот фулл загрузился, но что-то пошло не так! {}
 
     <i>Ребут занял {} сек
 
     {} модулей не загрузилось</i>'
-  secure_boot_complete: '{e:lock_terminal} <b>Сейф бут все! {}</b>
+  secure_boot_complete: '{e:gabriel_success} <b>Сейф бут все! {}</b>
 
     <i>Заняло {} сек</i>'
-  secure_boot_fail: '{e:lock_terminal} <b>Сейф бут все, но что-то пошло не так! {}</b>
+  secure_boot_fail: '{e:gabriel_error} <b>Сейф бут все, но что-то пошло не так! {}</b>
 
     <i>Заняло {} сек
 
@@ -803,7 +803,7 @@ updater:
   branch_switching: "<blockquote>{e:repeat} <b>Переключение на ветку <code>{branch}</code>...</b></blockquote>"
   branch_switched: "<blockquote>{e:check_branch} <b>Ветка переключена на <code>{branch}</code>!</b>\n\
     <i>Для применения изменений требуется перезагрузка.</i></blockquote>"
-  branch_switch_fail: "<blockquote>{e:exclamation_branch} <b>Не удалось переключить\
+  branch_switch_fail: "<blockquote>{e:gabriel_error} <b>Не удалось переключить\
     \ ветку на <code>{branch}</code>!</b>\nОшибка: <code>{error}</code></blockquote>"
   branch_already_on: 'Ты уже на ветке {branch}'
   branch_invalid: '❌ Неизвестная ветка <code>{target}</code>! Доступные: {available}'
@@ -816,7 +816,7 @@ updater:
   rollback_too_far: '{e:stop} <b>Куда так далеко откатываешь!</b>'
   rollback_confirm: '{e:question} <b>Точно откатываем {num} коммит(-а,-ов)?</b>'
   rollback_process: '{e:clock} <b>Откатываю {num} коммитов...</b>'
-  autoupdate_notifier: '{e:new} Обнова Gabriel!
+  autoupdate_notifier: '{e:gabriel_star} Обнова Gabriel!
 
 
     🔮 Версия #{} подлетела
@@ -844,7 +844,7 @@ updater:
 
 
     <blockquote>{}</blockquote>'
-  update_required: '{e:new} <b>Обнова Gabriel!</b>
+  update_required: '{e:gabriel_warning} <b>Обнова Gabriel!</b>
 
 
     Новая версия.
@@ -930,7 +930,7 @@ help:
   rich_placeholders: Плейсхолдеры
   rich_commands: Команды
 elys_info:
-  info_message: "{}\n<blockquote>┌\n├  【{e:user}】 <b>\U0001D67E\U0001D6A0\U0001D697\
+  info_message: "<b>{gabriel_logo} Gabriel</b>\n<blockquote>┌\n├  【{e:user}】 <b>\U0001D67E\U0001D6A0\U0001D697\
     \U0001D68E\U0001D69B</b>: {me}\n├  【{e:bot_info}】 <b>\U0001D685\U0001D68E\U0001D69B\
     \U0001D69C\U0001D692\U0001D698\U0001D697</b>: {version}\n└</blockquote>\n<blockquote>┌\n\
     ├  【{e:camera}】 <b>\U0001D67F\U0001D69B\U0001D68E\U0001D68F\U0001D692\U0001D6A1\
@@ -996,7 +996,7 @@ elys_info:
   name: ElysInfo
   _cls_doc: Показать инфу о юзерботе
   _cfg_rich_mode: Показывать info как Rich-сообщение.
-  rich_info_message: <figure><img src="{banner_url}"/></figure><details><summary>Основное</summary><table><tr><th>Основное</th><th>Владелец</th></tr><tr><td>【{e:user}】
+  rich_info_message: <figure><img src="{banner_url}"/></figure><p><b>{gabriel_logo} Gabriel</b></p><details><summary>Основное</summary><table><tr><th>Основное</th><th>Владелец</th></tr><tr><td>【{e:user}】
     <b>Владелец</b></td><td>{me}</td></tr><tr><td>【{e:bot_info}】 <b>Версия</b></td><td>{version}</td></tr><tr><td>【{e:camera}】
     <b>Префикс</b></td><td>{prefix}</td></tr><tr><td>【{e:sync_info}】 <b>Время работы</b></td><td>{uptime}</td></tr><tr><td>【{e:user_info}】
     <b>Ветка</b></td><td>{branch}</td></tr></table></details><details><summary>Статус</summary><table><tr><th>Статус</th><th>Обновление</th></tr><tr><td>【{e:shield_info_alt}】
@@ -1032,12 +1032,12 @@ loader:
   repo_config_doc: Ссылка на репо
   add_repo_config_doc: Доп. репозитории
   avail_header: '{e:roller_coaster} <b>Офф. модули</b>'
-  no_module: '{e:stop} <b>Нет такого в репо.</b>'
+  no_module: '{e:gabriel_error} <b>Нет такого в репо.</b>'
   no_file: '{e:stop} <b>Файл потерялся</b>'
   provide_module: '{e:warn} <b>Че качать то?</b>'
   bad_unicode: '{e:stop} <b>Кодировка кривая</b>'
-  load_failed: '{e:stop} <b>Не загрузилось (F). Чекни логи.</b>'
-  loaded: '{e:star_loader} <b>Модуль</b> <code>{}</code>{} <b>залетел {}</b>{}{}{}{}{}{}{}{}'
+  load_failed: '{e:gabriel_error} <b>Не загрузилось (F). Чекни логи.</b>'
+  loaded: '{e:gabriel_success} <b>Модуль</b> <code>{}</code>{} <b>залетел {}</b>{}{}{}{}{}{}{}{}'
   no_class: <b>Че выгружать?</b>
   unloaded: '{} <b>Модуль {} выкинул.</b>'
   unload_suggestions: '{e:shield_branch} <b>Модуль</b> <code>{}</code> <b>не нашел.</b>
@@ -1051,7 +1051,7 @@ loader:
   modules_not_unloaded: '{e:shield_branch} <b>Не смог выкинуть {not_unloaded} модов.</b>
 
     <blockquote expandable>{errors}</blockquote>'
-  requirements_failed: '{e:stop} <b>Зависимости не встали</b>'
+  requirements_failed: '{e:gabriel_error} <b>Зависимости не встали</b>'
   requirements_restarted: 🚀 <b>Ребутаюсь, потом ставь модуль снова.</b>
   requirements_installing: '{e:wave_loading} <b>Ставлю либы:
 
@@ -1079,7 +1079,7 @@ loader:
   save_for_all: 💽 Всегда сейви
   never_save: 🚫 Никогда не сейви
   will_save_fs: 💽 Терь все .loadmod сейвятся
-  inline_init_failed: '{e:cross} <b>Надо ElysInline, а он сломался</b>
+  inline_init_failed: '{e:gabriel_error} <b>Надо ElysInline, а он сломался</b>
 
     <i>Снеси старых ботов в @BotFather и ребутнись</i>'
   _cmd_doc_dlmod: Качает из репо
@@ -1153,8 +1153,8 @@ loader:
     не отписывайся, щавель уже в деле</b>'
   installed_all_from_repo: '{e:star_repo} <b>Все модули из репозитория успешно установлены!
     Сигма момент</b>'
-  dlm_all_from_repo_error_nomods: '{e:warn} <b>В этой репе нет ни одного модуля. Кринж</b>'
-  dlm_all_from_repo_error_somemods: '{e:warn} <b>Плаки, плаки. Некоторые модули не
+  dlm_all_from_repo_error_nomods: '{e:gabriel_warning} <b>В этой репе нет ни одного модуля. Кринж</b>'
+  dlm_all_from_repo_error_somemods: '{e:gabriel_warning} <b>Плаки, плаки. Некоторые модули не
     установились, кароче фейл, щавель не зашёл:</b>
 
     '

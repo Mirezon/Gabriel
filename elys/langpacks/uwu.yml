@@ -836,10 +836,10 @@ test:
 updater:
   name: Upwdatew
   source: "{e:book} <b>Wead da souwce code fwom</b> <a href='{}'>hewe</a>"
-  restarting_caption: '{e:loading} <b>Youw {} is westawting...</b>'
-  downloading: '{e:loading} <b>Downwoading updates...</b>'
-  installing: '{e:loading} <b>Instawwing updates...</b>'
-  success: '{e:wave_loading} <b>Westawt successfuw! {}</b>
+  restarting_caption: '{e:gabriel_settings} <b>Youw {} is westawting...</b>'
+  downloading: '{e:gabriel_download} <b>Downwoading updates...</b>'
+  installing: '{e:gabriel_settings} <b>Instawwing updates...</b>'
+  success: '{e:gabriel_success} <b>Westawt successfuw! {}</b>
 
     <i>But stiww woading moduwes...</i>
 
@@ -863,7 +863,7 @@ updater:
   branch_switching: "<blockquote>{e:repeat} <b>Переключение на ветку <code>{branch}</code>...</b></blockquote>"
   branch_switched: "<blockquote>{e:check_branch} <b>Ветка переключена на <code>{branch}</code>!</b>\n\
     <i>Для применения изменений требуется перезагрузка.</i></blockquote>"
-  branch_switch_fail: "<blockquote>{e:exclamation_branch} <b>Не удалось переключить\
+  branch_switch_fail: "<blockquote>{e:gabriel_error} <b>Не удалось переключить\
     \ ветку на <code>{branch}</code>!</b>\nОшибка: <code>{error}</code></blockquote>"
   branch_already_on: 'Ты уже на ветке {branch}'
   branch_invalid: '❌ Неизвестная ветка <code>{target}</code>! Доступные: {available}'
@@ -871,19 +871,19 @@ updater:
   branch_btn_later: 'Позже'
   branch_btn_close: 'Закрыть'
   stop_ub_confirm: Youw {} wiww be stopped, awe you suwe? :3
-  full_success: '{e:done} <b>Usewbot is fuwwy woaded! {}</b>
+  full_success: '{e:gabriel_success} <b>Usewbot is fuwwy woaded! {}</b>
 
     <i>Fuww westawt took {}s</i>'
   ub_stop: Youw {emoji} has been stopped
-  full_fail: '{e:stop} <b>Usewbot is fuwwy woaded, but an ewwow occuwwed! {}
+  full_fail: '{e:gabriel_error} <b>Usewbot is fuwwy woaded, but an ewwow occuwwed! {}
 
     <i>Fuww westawt took {}s
 
     Faiwed to woad {} moduwes</i>'
-  secure_boot_complete: '{e:lock_terminal} <b>Secuwe boot compweted! {}</b>
+  secure_boot_complete: '{e:gabriel_success} <b>Secuwe boot compweted! {}</b>
 
     <i>Westawt took {}s</i>'
-  secure_boot_fail: '{e:lock_terminal} <b>Secuwe boot compweted, but an ewwow occuwwed!
+  secure_boot_fail: '{e:gabriel_error} <b>Secuwe boot compweted, but an ewwow occuwwed!
     {}</b>
 
     <i>Westawt took {}s
@@ -893,7 +893,7 @@ updater:
   rollback_too_far: "{e:stop} <b>You'we wowwing back too faw!</b>"
   rollback_confirm: '{e:question} <b>Awe you suwe you want to wowwback {num} commit(-s)?</b>'
   rollback_process: '{e:clock} <b>Wowwing {num} commits back...</b>'
-  autoupdate_notifier: '{e:new} Nyew Gabriel update!
+  autoupdate_notifier: '{e:gabriel_star} Nyew Gabriel update!
 
 
     🔮 Nyew Gabriel vewsion #{} is avaiwabwe
@@ -929,7 +929,7 @@ updater:
   _cmd_doc_rollback: Wowwbacks usewbot updates
   _cls_doc: Updates itsewf, twacks watest Gabriel weweases, and nyotifies you, if update
     is wequiwed
-  update_required: '{e:new} <b>Gabriel Update avaiwabwe!</b>
+  update_required: '{e:gabriel_warning} <b>Gabriel Update avaiwabwe!</b>
 
 
     Nyew Gabriel vewsion weweased.
@@ -1015,7 +1015,7 @@ help:
   rich_placeholders: Pwacehowdews
   rich_commands: Commands
 elys_info:
-  info_message: "{}\n<blockquote>┌\n├  【{e:user}】 <b>Ownew</b>: {me}\n├  【{e:bot_info}】\
+  info_message: "<b>{gabriel_logo} Gabriel</b>\n<blockquote>┌\n├  【{e:user}】 <b>Ownew</b>: {me}\n├  【{e:bot_info}】\
     \ <b>Vewsion</b>: {version}\n└</blockquote>\n<blockquote>┌\n├  【{e:camera}】 <b>Pwefix</b>:\
     \ {prefix}⠀ ⠀ \n├  【{e:sync_info}】 <b>Uptime</b>: {uptime}\n├  【{e:user_info}】\
     \ <b>Bwanch</b>: {branch}\n└</blockquote>\n<blockquote>┌\n├  【{e:exclamation}】\
@@ -1084,7 +1084,7 @@ elys_info:
   _cls_doc: Show usewbot info
   name: ElysInfo
   _cfg_rich_mode: Show info as a Wich message.
-  rich_info_message: <figure><img src="{banner_url}"/></figure><details><summary>Ovewview</summary><table><tr><th>Ovewview</th><th>Ownew</th></tr><tr><td>【{e:user}】
+  rich_info_message: <figure><img src="{banner_url}"/></figure><p><b>{gabriel_logo} Gabriel</b></p><details><summary>Ovewview</summary><table><tr><th>Ovewview</th><th>Ownew</th></tr><tr><td>【{e:user}】
     <b>Ownew</b></td><td>{me}</td></tr><tr><td>【{e:bot_info}】 <b>Vewsion</b></td><td>{version}</td></tr><tr><td>【{e:camera}】
     <b>Pwefix</b></td><td>{prefix}</td></tr><tr><td>【{e:sync_info}】 <b>Uptime</b></td><td>{uptime}</td></tr><tr><td>【{e:user_info}】
     <b>Bwanch</b></td><td>{branch}</td></tr></table></details><details><summary>Status</summary><table><tr><th>Status</th><th>Updates</th></tr><tr><td>【{e:shield_info_alt}】
@@ -1121,12 +1121,12 @@ loader:
   args: '{e:stop} <b>You must specify awguments</b>'
   repo_config_doc: UWW to a moduwe wepo
   avail_header: '{e:roller_coaster} <b>Moduwes fwom wepo</b>'
-  no_module: '{e:stop} <b>Moduwe nyot avaiwabwe in wepo.</b>'
+  no_module: '{e:gabriel_error} <b>Moduwe nyot avaiwabwe in wepo.</b>'
   no_file: '{e:stop} <b>Fiwe nyot found</b>'
   provide_module: '{e:warn} <b>Pwovide a moduwe to woad</b>'
   bad_unicode: '{e:stop} <b>Invawid Unyicode fowmatting in moduwe</b>'
-  load_failed: '{e:stop} <b>Woading faiwed. See wogs fow detaiws >.<</b>'
-  loaded: '{e:star_loader} <b>Moduwe</b> <code>{}</code>{} <b>woaded {}</b>{}{}{}{}{}{}'
+  load_failed: '{e:gabriel_error} <b>Woading faiwed. See wogs fow detaiws >.<</b>'
+  loaded: '{e:gabriel_success} <b>Moduwe</b> <code>{}</code>{} <b>woaded {}</b>{}{}{}{}{}{}'
   no_class: <b>What cwass nyeeds to be unwoaded?</b>
   unloaded: '{} <b>Moduwe {} unwoaded.</b>'
   unload_suggestions: '{e:shield_branch} <b>Moduwe</b> <code>{}</code> <b>nyot found.</b>
@@ -1140,7 +1140,7 @@ loader:
   modules_not_unloaded: '{e:shield_branch} <b>Faiwed to unwoad {not_unloaded} moduwes.</b>
 
     <blockquote expandable>{errors}</blockquote>'
-  requirements_failed: '{e:stop} <b>Wequiwements instawwation faiwed</b>'
+  requirements_failed: '{e:gabriel_error} <b>Wequiwements instawwation faiwed</b>'
   requirements_restarted: 🚀 <b>Youw usewbot is westawted, aftew westawt, instaww da
     moduwe again.</b>
   requirements_installing: '{e:wave_loading} <b>Instawwing wequiwements:
@@ -1154,7 +1154,7 @@ loader:
   ihandler: '
 
     {e:bot} <code>{}</code> {}'
-  inline_init_failed: '{e:cross} <b>Dis moduwe wequiwes Gabriel inwine featuwe and initiawization
+  inline_init_failed: '{e:gabriel_error} <b>Dis moduwe wequiwes Gabriel inwine featuwe and initiawization
     of InwineManyagew faiwed</b>
 
     <i>Pwease, wemove onye of youw owd bots fwom @BotFather and westawt usewbot to
@@ -1249,9 +1249,9 @@ loader:
     pwease wait a wittle, nyaa~ >w<</b>'
   installed_all_from_repo: '{e:star_repo} <b>Aww moduwes fwom wepositowy instawwed
     successfuwwy! OwO yippee~</b>'
-  dlm_all_from_repo_error_nomods: '{e:warn} <b>Nyooo moduwes found in dis wepositowy!
+  dlm_all_from_repo_error_nomods: '{e:gabriel_warning} <b>Nyooo moduwes found in dis wepositowy!
     >///< Awe you suwe, mastew?</b>'
-  dlm_all_from_repo_error_somemods: '{e:warn} <b>Some moduwes faiwed to instaww...
+  dlm_all_from_repo_error_somemods: '{e:gabriel_warning} <b>Some moduwes faiwed to instaww...
     sowwy senpai :c</b>
 
     '

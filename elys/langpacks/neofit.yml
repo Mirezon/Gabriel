@@ -760,10 +760,10 @@ test:
 updater:
   name: Updater
   source: "{e:book} <b>Source:</b> <a href='{}'>GitHub</a>"
-  restarting_caption: '{e:loading} <b>Rebooting {}...</b>'
-  downloading: '{e:loading} <b>git fetch...</b>'
-  installing: '{e:loading} <b>pip install...</b>'
-  success: '{e:wave_loading} <b>Boot success! {}</b>
+  restarting_caption: '{e:gabriel_settings} <b>Rebooting {}...</b>'
+  downloading: '{e:gabriel_download} <b>git fetch...</b>'
+  installing: '{e:gabriel_settings} <b>pip install...</b>'
+  success: '{e:gabriel_success} <b>Boot success! {}</b>
 
     <i>Async loading modules...</i>
 
@@ -779,19 +779,19 @@ updater:
     <a href="https://github.com/Mirezon/Gabriel/commit/{}">{}</a> ⤑ <a href="https://github.com/Mirezon/Gabriel/commit/{}">{}</a></b>'
   no_update: '{e:star_update} <b>Up to date. git pull --force?</b>'
   cancel: 🚫 ^C
-  full_success: '{e:done} <b>Boot complete! {}</b>
+  full_success: '{e:gabriel_success} <b>Boot complete! {}</b>
 
     <i>Total Runtime: {}s</i>'
   ub_stop: '{emoji} Process SIGSTOP'
-  full_fail: '{e:stop} <b>Boot error! {}
+  full_fail: '{e:gabriel_error} <b>Boot error! {}
 
     <i>Runtime: {}s
 
     Failed imports: {}</i>'
-  secure_boot_complete: '{e:lock_terminal} <b>Safe Mode Active! {}</b>
+  secure_boot_complete: '{e:gabriel_success} <b>Safe Mode Active! {}</b>
 
     <i>Runtime: {}s</i>'
-  secure_boot_fail: '{e:lock_terminal} <b>Safe Mode Error! {}</b>
+  secure_boot_fail: '{e:gabriel_error} <b>Safe Mode Error! {}</b>
 
     <i>Runtime: {}s
 
@@ -800,7 +800,7 @@ updater:
   rollback_too_far: '{e:stop} <b>IndexError: Rollback limit exceeded</b>'
   rollback_confirm: '{e:question} <b>git reset --hard HEAD~{num}?</b>'
   rollback_process: '{e:clock} <b>Reverting {num} commits...</b>'
-  autoupdate_notifier: '{e:new} Update Found!
+  autoupdate_notifier: '{e:gabriel_star} Update Found!
 
 
     🔮 Tag #{} released
@@ -832,7 +832,7 @@ updater:
   _cmd_doc_update: Git Pull
   _cmd_doc_rollback: Git Reset
   _cls_doc: Update Manager
-  update_required: '{e:new} <b>Update Available!</b>
+  update_required: '{e:gabriel_warning} <b>Update Available!</b>
 
 
     🔮 <b>v<s>{}</s> -> v{}</b>
@@ -858,7 +858,7 @@ updater:
   branch_switching: "<blockquote>{e:repeat} <b>Переключение на ветку <code>{branch}</code>...</b></blockquote>"
   branch_switched: "<blockquote>{e:check_branch} <b>Ветка переключена на <code>{branch}</code>!</b>\n\
     <i>Для применения изменений требуется перезагрузка.</i></blockquote>"
-  branch_switch_fail: "<blockquote>{e:exclamation_branch} <b>Не удалось переключить\
+  branch_switch_fail: "<blockquote>{e:gabriel_error} <b>Не удалось переключить\
     \ ветку на <code>{branch}</code>!</b>\nОшибка: <code>{error}</code></blockquote>"
   branch_already_on: 'Ты уже на ветке {branch}'
   branch_invalid: '❌ Неизвестная ветка <code>{target}</code>! Доступные: {available}'
@@ -923,7 +923,7 @@ help:
   rich_placeholders: Placeholders
   rich_commands: Commands
 elys_info:
-  info_message: "{}\n<blockquote>┌\n├  【{e:user}】 <b>\U0001D681\U0001D698\U0001D698\
+  info_message: "<b>{gabriel_logo} Gabriel</b>\n<blockquote>┌\n├  【{e:user}】 <b>\U0001D681\U0001D698\U0001D698\
     \U0001D69D</b>: {me}\n├  【{e:bot_info}】 <b>\U0001D685\U0001D68E\U0001D69B</b>:\
     \ {version}\n└</blockquote>\n<blockquote>┌\n├  【{e:camera}】 <b>\U0001D67F\U0001D69B\
     \U0001D68E\U0001D68F\U0001D692\U0001D6A1</b>: {prefix}⠀ ⠀ \n├  【{e:sync_info}】\
@@ -978,7 +978,7 @@ elys_info:
   show_preview_in_help: Display banner preview in help [module]
   name: ElysInfo
   _cfg_rich_mode: Render info as a Rich message.
-  rich_info_message: <figure><img src="{banner_url}"/></figure><details><summary>Overview</summary><table><tr><th>Overview</th><th>Owner</th></tr><tr><td>【{e:user}】
+  rich_info_message: <figure><img src="{banner_url}"/></figure><p><b>{gabriel_logo} Gabriel</b></p><details><summary>Overview</summary><table><tr><th>Overview</th><th>Owner</th></tr><tr><td>【{e:user}】
     <b>Owner</b></td><td>{me}</td></tr><tr><td>【{e:bot_info}】 <b>Version</b></td><td>{version}</td></tr><tr><td>【{e:camera}】
     <b>Prefix</b></td><td>{prefix}</td></tr><tr><td>【{e:sync_info}】 <b>Uptime</b></td><td>{uptime}</td></tr><tr><td>【{e:user_info}】
     <b>Branch</b></td><td>{branch}</td></tr></table></details><details><summary>Status</summary><table><tr><th>Status</th><th>Updates</th></tr><tr><td>【{e:shield_info_alt}】
@@ -1013,12 +1013,12 @@ loader:
   args: '{e:stop} <b>Missing Args</b>'
   repo_config_doc: Repo URL
   avail_header: '{e:roller_coaster} <b>Mods in Repo</b>'
-  no_module: '{e:stop} <b>Package not found.</b>'
+  no_module: '{e:gabriel_error} <b>Package not found.</b>'
   no_file: '{e:stop} <b>FileNotFoundError</b>'
   provide_module: "{e:warn} <b>Argument 'module' required</b>"
   bad_unicode: '{e:stop} <b>UnicodeDecodeError</b>'
-  load_failed: '{e:stop} <b>ImportError. Check logs</b>'
-  loaded: '{e:star_loader} <b>Module</b> <code>{}</code>{} <b>imported {}</b>{}{}{}{}{}{}{}{}'
+  load_failed: '{e:gabriel_error} <b>ImportError. Check logs</b>'
+  loaded: '{e:gabriel_success} <b>Module</b> <code>{}</code>{} <b>imported {}</b>{}{}{}{}{}{}{}{}'
   no_class: <b>Class name required for unload</b>
   unloaded: '{} <b>Module {} removed.</b>'
   unload_suggestions: '{e:shield_branch} <b>Module</b> <code>{}</code> <b>not found.</b>
@@ -1032,7 +1032,7 @@ loader:
   modules_not_unloaded: '{e:shield_branch} <b>Failed to unload {not_unloaded} mods.</b>
 
     <blockquote expandable>{errors}</blockquote>'
-  requirements_failed: '{e:stop} <b>Pip install failed</b>'
+  requirements_failed: '{e:gabriel_error} <b>Pip install failed</b>'
   requirements_restarted: 🚀 <b>Rebooting to apply deps. Re-install required.</b>
   requirements_installing: '{e:wave_loading} <b>Resolving dependencies:
 
@@ -1045,7 +1045,7 @@ loader:
   ihandler: '
 
     {e:bot} <code>{}</code> {}'
-  inline_init_failed: '{e:cross} <b>InlineManager Init Failed</b>
+  inline_init_failed: '{e:gabriel_error} <b>InlineManager Init Failed</b>
 
     <i>Clean old bots in BotFather.</i>'
   version_incompatible: '{e:cross} <b>Version Mismatch. Req: Elys {}+
@@ -1121,9 +1121,9 @@ loader:
     via git pull && makepkg -si...</b>'
   installed_all_from_repo: '{e:star_repo} <b>All modules from repository installed
     successfully! (no errors, chad moment)</b>'
-  dlm_all_from_repo_error_nomods: '{e:warn} <b>No modules found in this repository!
+  dlm_all_from_repo_error_nomods: '{e:gabriel_warning} <b>No modules found in this repository!
     RTFM or gtfo, normie.</b>'
-  dlm_all_from_repo_error_somemods: '{e:warn} <b>Some modules failed to install:</b>
+  dlm_all_from_repo_error_somemods: '{e:gabriel_warning} <b>Some modules failed to install:</b>
 
     '
   show_banner_doc: 'Show # meta banner like preview? (y/N)'

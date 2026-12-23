@@ -44,7 +44,7 @@ from elystl.tl.types import (
 )
 from git import GitCommandError, Repo
 
-from .. import loader, utils, version
+from .. import emojis, loader, utils, version
 from .._internal import restart
 from ..inline.types import BotInlineCall, InlineCall
 
@@ -534,9 +534,7 @@ class UpdaterMod(loader.Module):
 
         msg_obj = await utils.answer(
             msg_obj,
-            self.strings["restarting_caption"].format(
-                utils.get_platform_emoji() if self._client.elys_me.premium else "Elys"
-            ),
+            self.strings["restarting_caption"].format("Gabriel"),
         )
 
         await self.process_restart_message(msg_obj)
@@ -1242,10 +1240,14 @@ class UpdaterMod(loader.Module):
         )
         await self.restart_common(call)
 
+    def _gabriel_logo(self):
+        logo = emojis.get_emoji("gabriel_logo", use_custom=self._client.elys_me.premium)
+        return f"{logo} Gabriel"
+
     async def ubstop_func(self, call: Message | InlineCall):
         await utils.answer(
             call,
-            self.strings["ub_stop"].format(emoji=utils.get_platform_emoji()),
+            self.strings["ub_stop"].format(emoji=self._gabriel_logo()),
         )
 
         sys.exit()
@@ -1262,7 +1264,7 @@ class UpdaterMod(loader.Module):
         await self.inline.form(
             message=message,
             text=self.strings["stop_ub_confirm"].format(
-                utils.get_platform_emoji() if self.client.elys_me.premium else "Elys"
+                self._gabriel_logo()
             ),
             reply_markup=[
                 [

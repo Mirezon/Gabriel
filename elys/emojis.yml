@@ -801,3 +801,15 @@ platforms:
     fallback: 🐳
     aliases:
     - docker
+
+# Gabriel — Telegram custom emoji IDs are assigned after publication.
+gabriel:
+  gabriel_logo: {id: "5285212172626998728", fallback: "🪽"}
+  gabriel_star: {id: "5285044149211414013", fallback: "⭐"}
+  gabriel_module: {id: "5285400768935935275", fallback: "🧩"}
+  gabriel_search: {id: "5287303327778908719", fallback: "🔍"}
+  gabriel_settings: {id: "5287626244895058706", fallback: "⚙️"}
+  gabriel_download: {id: "5287548720735365173", fallback: "📥"}
+  gabriel_success: {id: "5285474148452182448", fallback: "✅"}
+  gabriel_warning: {id: "5285299021160687059", fallback: "⚠️"}
+  gabriel_error: {id: "5287571810479552243", fallback: "❌"}

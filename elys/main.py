@@ -130,7 +130,7 @@ try:
 except Exception:
     logging.getLogger(__name__).debug("Failed to patch elystl html/md unparse", exc_info=True)
 
-from . import database, loader, utils, version
+from . import database, emojis, loader, utils, version
 from ._internal import print_banner, restart
 from .dispatcher import CommandDispatcher
 from .qr import QRCode
@@ -1148,18 +1148,17 @@ class Elys:
                     .get_logs_topic_id_by_client(client.tg_id)
                 )
 
+                logo = emojis.get_emoji(
+                    "gabriel_logo", use_custom=bool(client.elys_me.premium)
+                )
                 await client.elys_inline.bot.send_photo(
                     log_chat_id,
-                    "https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/elys_started.png",
+                    "https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png",
                     caption=(
                         client.loader.lookup("translations")
                         .strings("started_caption")
                         .format(
-                            (
-                                utils.get_platform_emoji()
-                                if client.elys_me.premium is True
-                                else "🌟 Gabriel"
-                            ),
+                            f"{logo} Gabriel",
                             ".".join(list(map(str, list(__version__)))),
                             build,
                             build[:7],

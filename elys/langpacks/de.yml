@@ -838,28 +838,28 @@ test:
   _cfg_rich_mode: Ping als Rich-Nachricht anzeigen.
 updater:
   source: "{e:book} <b>Den Quellcode kannst du <a href='{}'>hier</a> einsehen</b>"
-  restarting_caption: '{e:loading} <b>Dein {} wird neu gestartet...</b>'
-  downloading: '{e:loading} <b>Updates werden heruntergeladen...</b>'
-  installing: '{e:loading} <b>Updates werden installiert...</b>'
-  success: '{e:wave_loading} <b>Neustart erfolgreich! {}</b>
+  restarting_caption: '{e:gabriel_settings} <b>Dein {} wird neu gestartet...</b>'
+  downloading: '{e:gabriel_download} <b>Updates werden heruntergeladen...</b>'
+  installing: '{e:gabriel_settings} <b>Updates werden installiert...</b>'
+  success: '{e:gabriel_success} <b>Neustart erfolgreich! {}</b>
 
     <i>Die Module werden jedoch noch geladen...</i>
 
     <i>Der Neustart dauerte {} Sekunden</i>'
-  full_success: '{e:done} <b>Der Userbot ist vollständig geladen! {}</b>
+  full_success: '{e:gabriel_success} <b>Der Userbot ist vollständig geladen! {}</b>
 
     <i>Der vollständige Neustart dauerte {} Sekunden.</i>'
   ub_stop: Dein {} wurde gestoppt!
-  full_fail: '{e:stop} <b>Der Userbot ist vollständig geladen, aber ein Fehler ist
+  full_fail: '{e:gabriel_error} <b>Der Userbot ist vollständig geladen, aber ein Fehler ist
     aufgetreten! {}
 
     <i>Der vollständige Neustart dauerte {} Sekunden
 
     {} Module konnten nicht geladen werden</i>'
-  secure_boot_complete: '{e:lock_terminal} <b>Sicherer Start abgeschlossen! {}</b>
+  secure_boot_complete: '{e:gabriel_success} <b>Sicherer Start abgeschlossen! {}</b>
 
     <i>Der Neustart dauerte {} Sekunden</i>'
-  secure_boot_fail: '{e:lock_terminal} <b>Sicherer Start abgeschlossen, aber ein Fehler
+  secure_boot_fail: '{e:gabriel_error} <b>Sicherer Start abgeschlossen, aber ein Fehler
     ist aufgetreten! {}</b>
 
     <i>Der Neustart dauerte {} Sekunden
@@ -885,7 +885,7 @@ updater:
   branch_switching: "<blockquote>{e:repeat} <b>Переключение на ветку <code>{branch}</code>...</b></blockquote>"
   branch_switched: "<blockquote>{e:check_branch} <b>Ветка переключена на <code>{branch}</code>!</b>\n\
     <i>Для применения изменений требуется перезагрузка.</i></blockquote>"
-  branch_switch_fail: "<blockquote>{e:exclamation_branch} <b>Не удалось переключить\
+  branch_switch_fail: "<blockquote>{e:gabriel_error} <b>Не удалось переключить\
     \ ветку на <code>{branch}</code>!</b>\nОшибка: <code>{error}</code></blockquote>"
   branch_already_on: 'Ты уже на ветке {branch}'
   branch_invalid: '❌ Неизвестная ветка <code>{target}</code>! Доступные: {available}'
@@ -900,7 +900,7 @@ updater:
   rollback_confirm: '{e:question} <b>Sind Sie sicher, dass Sie {num} Commit(s) zurücksetzen
     möchten?</b>'
   rollback_process: '{e:clock} <b>{num} Commits zurücksetzen...</b>'
-  autoupdate_notifier: '{e:new} Neues Gabriel-Update!
+  autoupdate_notifier: '{e:gabriel_star} Neues Gabriel-Update!
 
 
     🔮 Neue Gabriel-Version #{} verfügbar
@@ -935,7 +935,7 @@ updater:
   _cmd_doc_source: Zeigt den Link zum Quellcode des Projekts
   _cmd_doc_update: Lädt Updates für den Userbot herunter
   _cmd_doc_rollback: Macht Userbot-Updates rückgängig
-  update_required: '{e:new} <b>Ein Gabriel-Update ist verfügbar!</b>
+  update_required: '{e:gabriel_warning} <b>Ein Gabriel-Update ist verfügbar!</b>
 
 
     Eine neue Version von Gabriel wurde veröffentlicht.
@@ -1029,7 +1029,7 @@ help:
   rich_placeholders: Platzhalter
   rich_commands: Befehle
 elys_info:
-  info_message: "<b>✦ Gabriel</b>  ·  v{version}  ·  {build}\n\n<blockquote>Inhaber  {me}\nPräfix  {prefix}    Python  <code>{python_ver}</code>\nLaufzeit  <code>{uptime}</code>\nSpeicher  <code>{ram_usage}</code>    CPU  <code>{cpu_usage}</code></blockquote>\n<a href=\"https://github.com/Mirezon/Gabriel\">GitHub</a>  ·  {upd}"
+  info_message: "<b>{gabriel_logo} Gabriel</b>  ·  v{version}  ·  {build}\n\n<blockquote>Inhaber  {me}\nPräfix  {prefix}    Python  <code>{python_ver}</code>\nLaufzeit  <code>{uptime}</code>\nSpeicher  <code>{ram_usage}</code>    CPU  <code>{cpu_usage}</code></blockquote>\n<a href=\"https://github.com/Mirezon/Gabriel\">GitHub</a>  ·  {upd}"
   non_detectable: '{e:stop} <b>Diese Komponente kann auf Ihrem Server nicht erkannt
     werden!</b>'
   ping_emoji: Emoji zur Verwendung von Ping
@@ -1090,7 +1090,7 @@ elys_info:
   name: ElysInfo
   _cls_doc: Userbot-Informationen anzeigen
   _cfg_rich_mode: Info als Rich-Nachricht anzeigen.
-  rich_info_message: "<figure><img src=\"{banner_url}\"/></figure><p><b>✦ Gabriel</b>  ·  v{version}  ·  {build}</p><p>Inhaber  {me}</p><p>Präfix  {prefix}    Python  <code>{python_ver}</code></p><p>Laufzeit  <code>{uptime}</code></p><p>Speicher  <code>{ram_usage}</code>    CPU  <code>{cpu_usage}</code></p><p><a href=\"https://github.com/Mirezon/Gabriel\">GitHub</a>  ·  {upd}</p>"
+  rich_info_message: "<figure><img src=\"{banner_url}\"/></figure><p><b>{gabriel_logo} Gabriel</b>  ·  v{version}  ·  {build}</p><p>Inhaber  {me}</p><p>Präfix  {prefix}    Python  <code>{python_ver}</code></p><p>Laufzeit  <code>{uptime}</code></p><p>Speicher  <code>{ram_usage}</code>    CPU  <code>{cpu_usage}</code></p><p><a href=\"https://github.com/Mirezon/Gabriel\">GitHub</a>  ·  {upd}</p>"
   show_preview_in_help: Modul-Banner-Vorschau in help [module] anzeigen?
 loader:
   link: '{e:folder} <b>Datei von</b> {class_name}
@@ -1120,12 +1120,12 @@ loader:
   repo_config_doc: Link zum Modul-Download
   add_repo_config_doc: Zusätzliche Repositories
   avail_header: '{e:roller_coaster} <b>Offizielle Module aus dem Repository</b>'
-  no_module: '{e:stop} <b>Modul ist im Repository nicht verfügbar.</b>'
+  no_module: '{e:gabriel_error} <b>Modul ist im Repository nicht verfügbar.</b>'
   no_file: '{e:stop} <b>Datei nicht gefunden</b>'
   provide_module: '{e:warn} <b>Geben Sie ein Modul zum Download an</b>'
   bad_unicode: '{e:stop} <b>Ungültige Modulkodierung</b>'
-  load_failed: '{e:stop} <b>Der Download war nicht erfolgreich. Siehe Logs.</b>'
-  loaded: '{e:star_loader} <b>Modul</b> <code>{}</code>{} <b>wurde geladen {}</b>{}{}{}{}{}{}{}{}'
+  load_failed: '{e:gabriel_error} <b>Der Download war nicht erfolgreich. Siehe Logs.</b>'
+  loaded: '{e:gabriel_success} <b>Modul</b> <code>{}</code>{} <b>wurde geladen {}</b>{}{}{}{}{}{}{}{}'
   no_class: <b>Was soll entladen werden?</b>
   unloaded: '{} <b>Modul {} wurde entladen.</b>'
   unload_suggestions: '{e:shield_branch} <b>Modul</b> <code>{}</code> <b>wurde nicht
@@ -1134,7 +1134,7 @@ loader:
 
     <b>Meintest du vielleicht:</b>'
   not_unloaded: '{e:shield_branch} <b>Modul wurde nicht entladen.</b>'
-  requirements_failed: '{e:stop} <b>Fehler bei der Installation der Abhängigkeiten</b>'
+  requirements_failed: '{e:gabriel_error} <b>Fehler bei der Installation der Abhängigkeiten</b>'
   requirements_restarted: 🚀 <b>Dein Userbot wird neu gestartet, nach dem Neustart
     installiere das Modul erneut.</b>
   requirements_installing: '{e:wave_loading} <b>Installiere Abhängigkeiten:
@@ -1167,7 +1167,7 @@ loader:
   never_save: 🚫 Nie speichern
   will_save_fs: 💽 Jetzt werden alle Module, die aus einer Datei geladen werden, auf
     der Festplatte gespeichert
-  inline_init_failed: '{e:cross} <b>Dieses Modul benötigt ElysInline, und die Inline-Manager-Initialisierung
+  inline_init_failed: '{e:gabriel_error} <b>Dieses Modul benötigt ElysInline, und die Inline-Manager-Initialisierung
     war fehlgeschlagen</b>
 
     <i>Versuchen Sie, einen der alten Bots bei @BotFather zu löschen und den Userbot
@@ -1253,8 +1253,8 @@ loader:
   installing_all_from_repo: '{e:clock} <b>Installiere alle Module aus dem Repository...</b>'
   installed_all_from_repo: '{e:star_repo} <b>Alle Module aus dem Repository erfolgreich
     installiert!</b>'
-  dlm_all_from_repo_error_nomods: '{e:warn} <b>Keine Module in diesem Repository gefunden!</b>'
-  dlm_all_from_repo_error_somemods: '{e:warn} <b>Einige Module konnten nicht installiert
+  dlm_all_from_repo_error_nomods: '{e:gabriel_warning} <b>Keine Module in diesem Repository gefunden!</b>'
+  dlm_all_from_repo_error_somemods: '{e:gabriel_warning} <b>Einige Module konnten nicht installiert
     werden:</b>
 
     '

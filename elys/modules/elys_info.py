@@ -34,7 +34,7 @@ from elystl.tl.types import Message
 from elystl.types import InputMediaWebPage
 from elystl.utils import get_display_name
 
-from .. import loader, utils, version
+from .. import emojis, loader, utils, version
 
 logger = logging.getLogger(__name__)
 
@@ -226,8 +226,6 @@ class ElysInfoMod(loader.Module):
             ("💻", "{e:laptop_info}"),
             ("🍏", "{e:apple_info}"),
         ]:
-            from .. import emojis
-
             platform_emoji = platform_emoji.replace(emoji, emojis.render_emojis(token))
         data = {
             "banner_url": self.config["banner_url"],
@@ -297,13 +295,16 @@ class ElysInfoMod(loader.Module):
                 placeholders_msg = self.config["custom_message"]
             return placeholders_msg
 
+        return self._format_default_info(template_key, data)
+
+    def _format_default_info(self, template_key: str, data: dict) -> str:
+        use_custom = self._client.elys_me.premium and self.config.get("show_elys", True)
+        rich = template_key == "rich_info_message"
+        logo = emojis.get_emoji(
+            "gabriel_logo", use_custom=use_custom, alt_format=False if rich else None
+        )
         return self.strings[template_key].format(
-            (
-                utils.get_platform_emoji()
-                if self._client.elys_me.premium and self.config.get("show_elys", True)
-                else ""
-            ),
-            **data,
+            logo, gabriel_logo=logo, **data,
         )
 
     @loader.command()
@@ -349,14 +350,8 @@ class ElysInfoMod(loader.Module):
                             if self.config["rich_mode"]
                             else "info_message"
                         )
-                        updated_text = self.strings[template_key].format(
-                            (
-                                utils.get_platform_emoji()
-                                if self._client.elys_me.premium
-                                and self.config.get("show_elys", True)
-                                else ""
-                            ),
-                            **updated_data,
+                        updated_text = self._format_default_info(
+                            template_key, updated_data
                         )
 
                     with contextlib.suppress(Exception):

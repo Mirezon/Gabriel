@@ -91,3 +91,96 @@ class DashboardTests(unittest.IsolatedAsyncioTestCase):
     async def test_config(self):
         await self.press("config", self.mods[2])
         self.config.inline__configure.assert_awaited_once_with(self.call, "Mod2", obj_type=False)
+
+    def setup_catalog(self):
+        self.repo = "https://example.org/main"
+        self.url = self.repo + "/Demo.py"
+        self.loader.config = {"MODULES_REPO": self.repo, "ADDITIONAL_REPOS": [], "basic_auth": None}
+        self.loader._check_pass = AsyncMock(return_value=False)
+        self.loader.fully_loaded = True
+        self.loader.load_module = AsyncMock(return_value=True)
+        self.manager.allmodules.secure_boot = False
+        self.manager.lookup("Help")._parse_module_preview = Mock(return_value={
+            "doc": "<demo>", "name": "Demo", "commands": [{"name": "test"}]
+        })
+        self.files = {self.repo + "/full.txt": "Demo\nDemo\n../other\nBeta", self.url: "source"}
+        self.manager._read_url = lambda url, auth: self.files[url]
+        self.state = ("all", 0, "")
+
+    async def click(self, label):
+        rows = self.call.edit.await_args.kwargs["reply_markup"]
+        button = next(b for row in rows for b in row if b["text"] == label)
+        await button["callback"](self.call, *button["args"])
+
+    async def preview(self):
+        await self.manager._market(self.call, "browse", self.state)
+        await self.click("Demo")
+
+    async def test_catalog_search_and_install(self):
+        self.setup_catalog()
+        await self.manager._market(self.call, "browse", self.state)
+        self.assertIn("Модулей · 2", self.call.edit.await_args.args[0])
+        search = self.call.edit.await_args.kwargs["reply_markup"][0][0]
+        await search["handler"](self.call, "DEm", *search["args"])
+        self.assertIn("Модулей · 1", self.call.edit.await_args.args[0])
+        await self.click("Demo")
+        text = self.call.edit.await_args.args[0]
+        self.assertIn("&lt;demo&gt;", text)
+        self.assertIn("!test", text)
+        self.loader.load_module.assert_not_awaited()
+        await self.click("Подтвердить установку")
+        self.loader.load_module.assert_awaited_once_with(
+            "source", None, self.url, self.url, _raise_install_errors=True
+        )
+        self.loader.update_modules_in_db.assert_called_once()
+
+    async def test_changed_source(self):
+        self.setup_catalog()
+        await self.preview()
+        self.files[self.url] = "changed"
+        await self.click("Подтвердить установку")
+        self.loader.load_module.assert_not_awaited()
+        self.assertIn("Код изменился", self.call.edit.await_args.args[0])
+
+    async def test_repeated_install(self):
+        self.setup_catalog()
+        await self.preview()
+        self.manager._installing = True
+        await self.click("Подтвердить установку")
+        self.call.answer.assert_awaited_once()
+        self.manager._installing = False
+        self.mods[1].__origin__ = self.url
+        await self.click("Подтвердить установку")
+        self.loader.load_module.assert_not_awaited()
+
+    async def test_loader_restrictions(self):
+        self.setup_catalog()
+        await self.preview()
+        self.call.sender_id = 2
+        await self.click("Подтвердить установку")
+        self.call.sender_id = 1
+        self.loader._check_pass.return_value = True
+        await self.click("Подтвердить установку")
+        self.loader._check_pass.return_value = False
+        self.manager.allmodules.secure_boot = True
+        await self.click("Подтвердить установку")
+        self.loader.load_module.assert_not_awaited()
+
+    async def test_unavailable_source(self):
+        self.setup_catalog()
+        self.loader.config["ADDITIONAL_REPOS"] = ["https://unavailable.example"]
+        await self.manager._market(self.call, "browse", self.state)
+        self.assertIn("Недоступно источников · 1", self.call.edit.await_args.args[0])
+        with self.assertLogs(level="WARNING"):
+            await self.click("Beta")
+        self.loader.load_module.assert_not_awaited()
+        await self.click("‹ Каталог")
+        self.assertIn("Модулей · 2", self.call.edit.await_args.args[0])
+
+    async def test_loader_failure(self):
+        self.setup_catalog()
+        await self.preview()
+        self.loader.load_module.return_value = False
+        await self.click("Подтвердить установку")
+        self.loader.update_modules_in_db.assert_not_called()
+        self.assertFalse(self.manager._installing)

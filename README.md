@@ -4,6 +4,10 @@
 
 A modular Telegram userbot based on [Elys](https://github.com/ZavozDevs/Elys) by ZavozDevs. [Русский](README_RU.md)
 
+## Module manager
+
+Send `.gmods` in Saved Messages, or search by name or command with `.gmods info`. Open a module to configure it, hide it from help without disabling it, or confirm removal of an external module. The installation guide uses the existing loader commands. Requires a configured inline bot.
+
 ## Debian / Ubuntu · Python 3.10+
 
 ```bash

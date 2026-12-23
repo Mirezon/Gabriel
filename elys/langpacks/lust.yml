@@ -178,9 +178,9 @@ elys_settings:
     ♡ 🫦'
   cmd_nn: '{e:magic} <b>Состояние NoNick для</b> <code>{}</code><b>: {}</b> ♡ 🫦'
   cmd404: '{e:magic} <b>приказ для шалостей ♡ не найдена</b>'
-  inline_settings: ⚙️ <b>Здесь можно управлять настройками Elys</b> ♡ 🫦
+  inline_settings: ⚙️ <b>Здесь можно управлять настройками Gabriel</b> ♡ 🫦
   confirm_update: 🧭 <b>Подтверди для меня, папочка~ я вся дрожу ♡ Сочная струя обновлений
-    💦. твой покорный фембойчик Elys ♡ будет перезагружен</b>
+    💦. твой покорный фембойчик Gabriel ♡ будет перезагружен</b>
   confirm_restart: '{e:loading} <b>Подтверди для меня, папочка~ я вся дрожу ♡ перезагрузку</b>'
   btn_restart: 🔄 Сладкий ребут ♡
   btn_update: 🧭 Сочная струя обновлений 💦
@@ -188,22 +188,22 @@ elys_settings:
   suggest_subscribe: ✅ Предлагать подписку на канал ♡ 🫦
   do_not_suggest_subscribe: 🚫 Предлагать подписку на канал ♡ 🫦
   private_not_allowed: '{e:stop} <b>Эту команду нужно выполнять в чате</b> ♡ 🫦'
-  _cls_doc: Дополнительные настроечки поводка и тела ♡ Elys
+  _cls_doc: Дополнительные настроечки поводка и тела ♡ Gabriel
   nonick_warning: Внимание! Ты включил NoNick со стандартным префиксом! Тебя могут
     замьютить в чатах Elys. Измени поводок (префикс) ♡ или отключи глобальный NoNick!
   reply_required: '{e:stop} <b>Ответь на сообщение пользователя, для которого нужно
     Возбудить 🔥 NoNick</b> ♡ 🫦'
-  deauth_confirm: '⚠️ <b>Это действие полностью удалит Elys с этого аккаунта! Его
+  deauth_confirm: '⚠️ <b>Это действие полностью удалит Gabriel с этого аккаунта! Его
     нельзя Вытащить Вернуться назад к ласкам ♡ 🚫</b>
 
 
     <i>- Все чаты, связанные с Elys будут грубо вытащено... теперь там так пусто и
     холодно 💔
 
-    - Сессия Elys будет сброшена
+    - Сессия Gabriel будет сброшена
 
-    - Инлайн бот Elys будет грубо вытащено... теперь там так пусто и холодно 💔</i>'
-  deauth_confirm_step2: ⚠️ <b>Ты точно уверен, что хочешь Вытащить / удалить 💔 Elys?</b>
+    - Инлайн бот Gabriel будет грубо вытащено... теперь там так пусто и холодно 💔</i>'
+  deauth_confirm_step2: ⚠️ <b>Ты точно уверен, что хочешь Вытащить / удалить 💔 Gabriel?</b>
     ♡ 🫦
   deauth_yes: Я уверен ♡ 🫦
   deauth_no_1: Я не уверен ♡ 🫦
@@ -211,8 +211,8 @@ elys_settings:
   deauth_no_3: Не надо, больно~ 🚫
   deauth_cancel: 🚫 Ой, не туда~ 🚫
   deauth_confirm_btn: 😢 Вытащить / удалить 💔 ♡ 🫦
-  uninstall: 😢 <b>Удаляю Elys...</b> ♡ 🫦
-  uninstalled: 😢 <b>Elys грубо вытащено... теперь там так пусто и холодно 💔.</b> ♡
+  uninstall: 😢 <b>Удаляю Gabriel...</b> ♡ 🫦
+  uninstalled: 😢 <b>Gabriel грубо вытащено... теперь там так пусто и холодно 💔.</b> ♡
     🫦
   cmd_nn_list: '{e:magic} <b>NoNick возбуждено до предела 🔥 для этих команд:</b>
 
@@ -238,7 +238,7 @@ elys_settings:
     ▽ ⁄<⁄)
   _cmd_doc_nonickusers: Показать список активных NoNick пользователей ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cmd_doc_settings: Показать настроечки поводка и тела ♡
-  _cmd_doc_uninstall_elys: Вытащить / удалить 💔 Elys ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
+  _cmd_doc_uninstall_elys: Вытащить / удалить 💔 Gabriel ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cmd_doc_watcherbl: <module> - Возбудить 🔥/выключить смотрителя в текущем чате ♡
     (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cmd_doc_watcher: '<модульчик ♡> - Управление глобальными правилами смотрителя
@@ -370,7 +370,7 @@ elys_web:
   request_code: 🔃 Запросить код снова ♡ 🫦
   code_expired: Срок действия кода истек. ♡ 🫦
   invalid_code_digits: Код должен состоять только из цифр. Повторите попытку. ♡ 🫦
-  switch_confirm: '⚠️ <b>Перенести этого твоего покорного фембойчика Elys ♡ на другой
+  switch_confirm: '⚠️ <b>Перенести этого твоего покорного фембойчика Gabriel ♡ на другой
     Telegram-аккаунт?</b>
 
     Текущая сессия будет архивирована, чувствительные настроечки ♡ перенесён, а данные
@@ -380,7 +380,7 @@ elys_web:
     force_insecure</code> для обхода.
   switch_failed: 🚫 <b>Ой, ошибочка... накажи меня хорошенько шлепками, папочка~ (｡•́︿•̀｡)
     🔞 переноса:</b> <code>{}</code>
-  _cmd_doc_switchacc: Перенести твоего покорного фембойчика Elys ♡ на другой Telegram-аккаунт
+  _cmd_doc_switchacc: Перенести твоего покорного фембойчика Gabriel ♡ на другой Telegram-аккаунт
   name: ElysAccounts ♡ 🫦
   _cls_doc: Управление аккаунтами через inline ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cmd_doc_addacc: '[user/id/reply] - Добавить другой аккаунт через inline-вход ♡
@@ -434,7 +434,7 @@ elys_backup:
   backupall_sent: '{e:device} <b>бэкапчик воспоминаний ♡ базы и модулей отправлена
     в <a href={}>чат с базами данных</a></b>'
   db_warning: '❗️ Обнаружен бекап из Hikka. Если продолжить — твой покорный фембойчик
-    Elys ♡ <b>попробует</b> преобразовать его в подходящий формат для Elys.
+    Gabriel ♡ <b>попробует</b> преобразовать его в подходящий формат для Gabriel.
 
     Возможны некоторые ошибки в преобразовании. Продолжить?'
   advice_converting: Вы можете вручную заменить <a>'hikka.'</a> на <a>'elys.'</a>
@@ -455,13 +455,13 @@ elys_backup:
   _cmd_doc_restoreall: Восстанавливает общую резервную копию (база + модульчики ♡)
   name: ElysBackup ♡ 🫦
 settings:
-  choose_installation: '{e:star_choose} <b>Выберите вариант установки Elys:</b> ♡
+  choose_installation: '{e:star_choose} <b>Выберите вариант установки Gabriel:</b> ♡
     🫦'
   vds_install: '{e:diamond} Процесс установки на VDS выполняется одной командой:
 
     <pre><code class="language-shell">sudo apt update &amp;&amp; sudo apt upgrade
-    -y &amp;&amp; sudo apt install git python3-pip &amp;&amp; git clone https://github.com/ZavozDevs/Elys
-    &amp;&amp; cd Elys &amp;&amp; pip install -r requirements.txt &amp;&amp; python3
+    -y &amp;&amp; sudo apt install git python3-pip &amp;&amp; git clone https://github.com/Mirezon/Gabriel
+    &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3
     -m elys</code></pre>
 
     <i>Примечание: Если у вас отсутствуют права sudo, исключите соответствующую часть
@@ -476,8 +476,8 @@ settings:
     \ | python3</code> \n⚠️ <i>При появлении желтых предупреждений введи</i> <code>export\
     \ PATH=\"/home/username/.local/bin:$PATH\"</code> <i>заменив /home/username/.local/bin\
     \ на тот путь, о котором говорится в сообщении</i>\n\n⬜️ <b>Вставь команду (ПКМ):</b>\
-    \ \n<pre><code class=\"language-bash\">clear &amp;&amp; git clone https://github.com/ZavozDevs/Elys\
-    \ &amp;&amp; cd Elys &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
+    \ \n<pre><code class=\"language-bash\">clear &amp;&amp; git clone https://github.com/Mirezon/Gabriel\
+    \ &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
     \ -m elys</code></pre>\n\U0001F517 <b>Где получить API_ID и API_HASH?</b>: <a\
     \ href=\"https://youtu.be/DcqDA249Lhg?t=24\">Видео</a> ♡ \U0001FAE6"
   userland_install: '<b>Установи UserLAnd по</b> <a href="https://play.google.com/store/apps/details?id=tech.ula">ссылке</a>
@@ -493,8 +493,8 @@ settings:
     ♡, пиши туда:</b>
 
     <pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
-    &amp;&amp; sudo apt install python3 git python3-pip -y &amp;&amp; git clone https://github.com/ZavozDevs/Elys
-    &amp;&amp; cd Elys &amp;&amp; sudo pip install -r requirements.txt &amp;&amp;
+    &amp;&amp; sudo apt install python3 git python3-pip -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel
+    &amp;&amp; cd Gabriel &amp;&amp; sudo pip install -r requirements.txt &amp;&amp;
     python3 -m elys</code></pre>
 
 
@@ -502,27 +502,27 @@ settings:
     для входа.
 
 
-    Вуаля! Вы установили Elys на UserLAnd.</b>'
+    Вуаля! Вы установили Gabriel на UserLAnd.</b>'
   termux: 🪐 Termux ♡ 🫦
-  termux_install: "<b>\U0001FA90 Установка твоего покорного Elys в Termux (Android)\
+  termux_install: "<b>\U0001FA90 Установка твоего покорного Gabriel в Termux (Android)\
     \ ♡:</b>\n\n1. Скачай и установи <b>Termux</b> из <a href=\"https://github.com/termux/termux-app/releases\"\
     >GitHub Releases</a> или <a href=\"https://f-droid.org/packages/com.termux/\"\
     >F-Droid</a> (версия из Google Play слишком старая и сухая ♡).\n\n2. Открой Termux\
     \ и нежно вставь команду:\n<pre><code class=\"language-bash\">pkg update -y &amp;&amp;\
-    \ pkg install git python -y &amp;&amp; git clone https://github.com/ZavozDevs/Elys\
-    \ &amp;&amp; cd Elys &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
+    \ pkg install git python -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel\
+    \ &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
     \ -m elys</code></pre>\n\n3. В конце появится сладкая ссылочка — переходи и отдайся\
-    \ своему боту полностью ♡.\n\n\U0001FA90 <b>Вуаля! Elys теперь шепчет прямо из\
+    \ своему боту полностью ♡.\n\n\U0001FA90 <b>Вуаля! Gabriel теперь шепчет прямо из\
     \ твоего Termux ♡.</b>"
   too_many_args: '{e:stop} <b>Слишком много аргументов</b> ♡ 🫦'
   blacklisted: '{e:thumbup} <b>Чат {} добавлен в черный список твоего покорного фембойчика
-    Elys ♡</b>'
+    Gabriel ♡</b>'
   unblacklisted: '{e:thumbup} <b>Чат {} грубо вытащено... теперь там так пусто и холодно
-    💔 из черного списка твоего покорного фембойчика Elys ♡</b>'
+    💔 из черного списка твоего покорного фембойчика Gabriel ♡</b>'
   user_blacklisted: '{e:thumbup} <b>шалунишка ♡ {} добавлен в черный список твоего
-    покорного фембойчика Elys ♡</b>'
+    покорного фембойчика Gabriel ♡</b>'
   user_unblacklisted: '{e:thumbup} <b>шалунишка ♡ {} грубо вытащено... теперь там
-    так пусто и холодно 💔 из черного списка твоего покорного фембойчика Elys ♡</b>'
+    так пусто и холодно 💔 из черного списка твоего покорного фембойчика Gabriel ♡</b>'
   what_prefix: '{e:question} <b>А какой поводок (префикс) ♡ ставить то?</b>'
   prefix_incorrect: '{e:stop} <b>поводок (префикс) ♡ должен состоять только из одного
     символа</b>'
@@ -599,7 +599,7 @@ settings:
     {e:wrench} <b>Developers: {}</b>
 
     {e:palette} <b>Designers: {}</b> ♡ 🫦'
-  _cls_doc: Управление базовыми настройками твоего покорного фембойчика Elys ♡
+  _cls_doc: Управление базовыми настройками твоего покорного фембойчика Gabriel ♡
   confirm_cleardb: ⚠️ <b>Вы уверены, что хотите сбросить базу данных?</b> ♡ 🫦
   cleardb_confirm: 🗑 Очистить базу ♡ 🫦
   cancel: 🚫 Ой, не туда~ 🚫
@@ -624,7 +624,7 @@ settings:
   _cmd_doc_cleardb: Очистить базу данных ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cmd_doc_delalias: <секретное прозвище (алиас) ♡|-c|--clear> - Вытащить / удалить
     💔 секретное прозвище (алиас) ♡ или все секретные прозвища (алиасы) ♡
-  _cmd_doc_elys: Показать версию Elys ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
+  _cmd_doc_elys: Показать версию Gabriel ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cmd_doc_setprefix: <поводок (префикс) ♡> [Любимый Папочка (Хозяин) ♡ 👑] - Установить
     поводок (префикс) ♡ команд
   _cmd_doc_togglecmd: <модульчик ♡> <приказ для шалостей ♡> или <приказ для шалостей
@@ -648,12 +648,12 @@ settings:
     3. Войдите в свой аккаунт по полученной ссылке. ♡ 🫦'
   _cfg_rich_mode: Показывать elys как Rich-сообщение. ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   rich_elys_message: <figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table
-    bordered><tr><th>Компонент</th><th>Текущий релиз</th></tr><tr><td><b>Версия</b></td><td><code>{version}</code></td></tr><tr><td><b>Сборка</b></td><td>{build}</td></tr><tr><td><b>Elys
+    bordered><tr><th>Компонент</th><th>Текущий релиз</th></tr><tr><td><b>Версия</b></td><td><code>{version}</code></td></tr><tr><td><b>Сборка</b></td><td>{build}</td></tr><tr><td><b>Gabriel
     TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>Слой API</b></td><td><code>{layer}</code></td></tr><tr><td><b>Текущий
     шалунишка ♡</b></td><td><code>{current_user}</code></td></tr><tr><td><b>Разработчики</b></td><td><a
     href="https://t.me/codrago">@codrago</a>, <a href="https://t.me/gemeguardian">@gemeguardian</a></td></tr></table>
   rich_heroku_message: <figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table
-    bordered><tr><th>Компонент</th><th>Текущий релиз</th></tr><tr><td><b>Версия</b></td><td><code>{version}</code></td></tr><tr><td><b>Сборка</b></td><td>{build}</td></tr><tr><td><b>Elys
+    bordered><tr><th>Компонент</th><th>Текущий релиз</th></tr><tr><td><b>Версия</b></td><td><code>{version}</code></td></tr><tr><td><b>Сборка</b></td><td>{build}</td></tr><tr><td><b>Gabriel
     TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>Слой API</b></td><td><code>{layer}</code></td></tr><tr><td><b>Текущий
     шалунишка ♡</b></td><td><code>{current_user}</code></td></tr><tr><td><b>Разработчики</b></td><td><a
     href="https://t.me/codrago">@codrago</a>, <a href="https://t.me/gemeguardian">@gemeguardian</a></td></tr></table>
@@ -754,7 +754,7 @@ elys_config:
     <code>{}</code><b> сброшен до значения по умолчанию</b>
 
     <b>Текущее: {}</b> ♡ 🫦'
-  _cls_doc: Интерактивный конфигуратор Elys ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
+  _cls_doc: Интерактивный конфигуратор Gabriel ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   args: 🚫 <b>Ты указал неверные аргументы</b> ♡ 🫦
   no_mod: 🚫 <b>модульчик ♡ не существует</b>
   no_option: 🚫 <b>У модуля Не надо, больно~ 🚫 такого значения конфига</b>
@@ -859,7 +859,7 @@ inline_stuff:
     прямо внутри ♡ 🫦. Для их применения нужно Сладенько ребутнуть твоего покорного
     фембойчика ♡</b>'
   this_is_elys: '{} <b>Привет! Это {} — мощный модульный Telegram твой покорный фембойчик
-    Elys ♡. Вы можете установить его на свой аккаунт!</b>'
+    Gabriel ♡. Вы можете установить его на свой аккаунт!</b>'
   support_chat_caption: Чат поддержки ♡ 🫦
   profile_cmd: 'ℹ️ Основная информация об юзерботе
 
@@ -871,7 +871,7 @@ inline_stuff:
     • Использование CPU: {cpu_usage}%
 
     • Хостинг: {host}</blockquote>'
-  restart: '{e:loading} Ваш Elys перезапускается... ♡ 🫦'
+  restart: '{e:loading} Ваш Gabriel перезапускается... ♡ 🫦'
   prefix_reset: 🔀 поводок (префикс) ♡ сброшен!
   _cmd_doc_ch_elys_bot: <юзернейм> - Изменить юзернейм инлайн бота ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   name: InlineStuff ♡ 🫦
@@ -890,7 +890,7 @@ test:
   back: ↩️ Вернуться назад к ласкам ♡
   banner_url: 'Картинка для вашего пинга, для примера: https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/ping_cmd.png
     ♡ 🫦'
-  logs_caption: '{e:star_test} <b>Логи Elys уровня</b> <code>{}</code>
+  logs_caption: '{e:star_test} <b>Логи Gabriel уровня</b> <code>{}</code>
 
 
     {e:white_circle} <b>Версия: {}.{}.{}</b>{} ♡ 🫦'
@@ -915,7 +915,7 @@ test:
   _cmd_doc_logs: <уровень> [-f] - Отправляет лог-файл. Уровни ниже WARNING могут содержать
     личную информацию. ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cmd_doc_suspend: <время> - Заморозить бота на некоторое время ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
-  _cmd_doc_ping: Проверяет скорость отклика твоего покорного фембойчика Elys ♡
+  _cmd_doc_ping: Проверяет скорость отклика твоего покорного фембойчика Gabriel ♡
   _cls_doc: Операции, связанные с самотестированием ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   send_anyway: 📤 Все равно отправить ♡ 🫦
   cancel: 🚫 Ой, не туда~ 🚫
@@ -935,11 +935,11 @@ updater:
     <i>Но модульчики ♡ еще загружаются...</i>
 
     <i>Сладкий ребут ♡ заняла {} сек</i>'
-  full_success: '{e:done} <b>твой покорный фембойчик Elys ♡ полностью загружен! {}</b>
+  full_success: '{e:done} <b>твой покорный фембойчик Gabriel ♡ полностью загружен! {}</b>
 
     <i>Полная Сладкий ребут ♡ заняла {} сек.</i>'
   ub_stop: Твой {emoji} остановлен! ♡ 🫦
-  full_fail: '{e:stop} <b>твой покорный фембойчик Elys ♡ полностью загружен, но произошла
+  full_fail: '{e:stop} <b>твой покорный фембойчик Gabriel ♡ полностью загружен, но произошла
     Ой, ошибочка... накажи меня хорошенько шлепками, папочка~ (｡•́︿•̀｡) 🔞! {}
 
     <i>Полная Сладкий ребут ♡ заняла {} сек
@@ -963,12 +963,12 @@ updater:
   update_confirm: '{e:question} <b>Ты уверен, что хочешь обновиться?
 
 
-    <a href="https://github.com/ZavozDevs/Elys/commit/{}">{}</a> ⤑ <a href="https://github.com/ZavozDevs/Elys/commit/{}">{}</a></b>
+    <a href="https://github.com/Mirezon/Gabriel/commit/{}">{}</a> ⤑ <a href="https://github.com/Mirezon/Gabriel/commit/{}">{}</a></b>
     ♡ 🫦'
   no_update: '{e:star_update} <b>У тебя последняя версия. Обновиться принудительно?</b>
     ♡ 🫦'
   cancel: 🚫 Ой, не туда~ 🚫
-  branch_menu: '<blockquote>{e:gear_branch} <b>Выбор Позы (ветки) 🌿 обновления Elys</b>
+  branch_menu: '<blockquote>{e:gear_branch} <b>Выбор Позы (ветки) 🌿 обновления Gabriel</b>
 
     Текущая Любимая поза (ветка) 🌿 🫦: <code>{current}</code></blockquote>
 
@@ -994,17 +994,17 @@ updater:
   branch_btn_later: Позже ♡ 🫦
   branch_btn_close: Закрыть ♡ 🫦
   stop_ub_confirm: Ваш {} будет остановлен, вы уверены? ♡ 🫦
-  _cls_doc: Обновляет твой покорный фембойчик Elys ♡
+  _cls_doc: Обновляет твой покорный фембойчик Gabriel ♡
   invalid_args: '{e:stop} <b>Вы должны указать количество коммитов для отката!</b>
     ♡ 🫦'
   rollback_too_far: '{e:stop} <b>Вы откатываетесь слишком далеко!</b> ♡ 🫦'
   rollback_confirm: '{e:question} <b>Вы уверены, что хотите откатить {num} коммит(-а,-ов)?</b>
     ♡ 🫦'
   rollback_process: '{e:clock} <b>Откат {num} коммит(-a,-ов)...</b> ♡ 🫦'
-  autoupdate_notifier: '{e:new} Новое Сочная струя обновлений 💦 Elys!
+  autoupdate_notifier: '{e:new} Новое Сочная струя обновлений 💦 Gabriel!
 
 
-    🔮 Новая версия Elys #{} доступна
+    🔮 Новая версия Gabriel #{} доступна
 
 
     <i>Список изменений обновления</i>:
@@ -1032,12 +1032,12 @@ updater:
 
 
     <blockquote>{}</blockquote> ♡ 🫦'
-  update_required: '{e:new} <b>Новое Сочная струя обновлений 💦 Elys!</b>
+  update_required: '{e:new} <b>Новое Сочная струя обновлений 💦 Gabriel!</b>
 
 
-    Выпущена новая версия Elys.
+    Выпущена новая версия Gabriel.
 
-    🔮 <b>Elys <s>{}</s> -> {}</b>
+    🔮 <b>Gabriel <s>{}</s> -> {}</b>
 
 
     {}'
@@ -1052,17 +1052,17 @@ updater:
   _cfg_doc_check_interval: Интервал проверки обновлений (в секундах) ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   changelog: '{e:newspaper} <b>Список изменений последнего масштабного обновления:</b><blockquote
     expandable>{}</blockquote> ♡ 🫦'
-  _cfg_doc_autoupdate: '{e:dizzy_sparkle} Автоматические обновления для вашей Elys
+  _cfg_doc_autoupdate: '{e:dizzy_sparkle} Автоматические обновления для вашей Gabriel
     ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)'
-  _cmd_doc_restart: Перезагружает твой покорный фембойчик Elys ♡
+  _cmd_doc_restart: Перезагружает твой покорный фембойчик Gabriel ♡
   _cmd_doc_source: Показать ссылку на исходный код проекта ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
-  _cmd_doc_update: Скачивает обновления твоего покорного фембойчика Elys ♡
-  _cmd_doc_rollback: Откатывает обновления твоего покорного фембойчика Elys ♡
+  _cmd_doc_update: Скачивает обновления твоего покорного фембойчика Gabriel ♡
+  _cmd_doc_rollback: Откатывает обновления твоего покорного фембойчика Gabriel ♡
   name: Updater ♡ 🫦
   _cmd_doc_autoupdate: Переключить автообновления ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cmd_doc_changelog: Показать changelog последнего крупного обновления ♡ (⁄ ⁄>⁄ ▽
     ⁄<⁄)
-  _cmd_doc_ubstop: Остановить твоего покорного фембойчика Elys ♡
+  _cmd_doc_ubstop: Остановить твоего покорного фембойчика Gabriel ♡
 elys_plugin_security:
   name: HikkaPluginSecurity ♡ 🫦
   no_hash: '{e:stop} <b>Нужно указать название модуля</b> ♡ 🫦'
@@ -1096,10 +1096,10 @@ elys_plugin_security:
 api_protection:
   warning: "{e:warn_security} <b>ВНИМАНИЕ!</b>\n\nАккаунт вышел за лимиты запросов,\
     \ указанные в конфиге. С целью предотвращения флуда Telegram API, твой покорный\
-    \ фембойчик Elys ♡ был <b>полностью заморожен</b> на {} секунд. Дополнительная\
+    \ фембойчик Gabriel ♡ был <b>полностью заморожен</b> на {} секунд. Дополнительная\
     \ информация прикреплена в файле ниже. \n\nРекомендуется обратиться за помощью\
     \ в <code>{prefix}support</code> группу!\n\nЕсли ты считаешь, что это запланированное\
-    \ поведение твоего покорного фембойчика Elys ♡, просто подожди, пока закончится\
+    \ поведение твоего покорного фембойчика Gabriel ♡, просто подожди, пока закончится\
     \ таймер и в следующий раз, когда запланируешь выполнять такую ресурсозатратную\
     \ операцию, используй <code>{prefix}suspend_api_protect</code> &lt;время в секундах&gt;"
   args_invalid: '{e:stop} <b>Неверные аргументы</b> ♡ 🫦'
@@ -1111,7 +1111,7 @@ api_protection:
     ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cfg_threshold: Порог запросов, при котором будет срабатывать защита ♡ (⁄ ⁄>⁄ ▽
     ⁄<⁄)
-  _cfg_local_floodwait: Заморозить твоего покорного фембойчика Elys ♡ на это количество
+  _cfg_local_floodwait: Заморозить твоего покорного фембойчика Gabriel ♡ на это количество
     секунд, если лимит запросов превышен
   _cfg_forbidden_methods: Запретить выполнение указанных методов во всех внешних модулях
     ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
@@ -1146,7 +1146,7 @@ help:
     {e:loudspeaker} <a href="https://t.me/heroku_ub"><b>Официальный канал</b></a>
     ♡ 🫦'
   _cls_doc: Показывает помощь по модулям ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
-  partial_load: '{e:point_up} <b>твой покорный фембойчик Elys ♡ еще не загрузился
+  partial_load: '{e:point_up} <b>твой покорный фембойчик Gabriel ♡ еще не загрузился
     полностью, поэтому показаны не все модульчики ♡</b>'
   not_exact: '{e:point_up} <b>Точного совпадения не нашлось, поэтому было выбрано
     наиболее подходящее</b> ♡ 🫦'
@@ -1244,7 +1244,7 @@ elys_info:
 
     <blockquote>Поддерживаемые форматы -> jpg, jpeg, png, bmp, webp</blockquote> ♡
     🫦'
-  _cmd_doc_ubinfo: Отправить информацию по типу 'Что такое Elys?' ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
+  _cmd_doc_ubinfo: Отправить информацию по типу 'Что такое Gabriel?' ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cmd_doc_info: Отправляет информацию о боте ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cmd_doc_setinfo: <текст> - Изменить текст в .info ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   name: ElysInfo ♡ 🫦
@@ -1314,7 +1314,7 @@ loader:
     <blockquote expandable>{errors}</blockquote> ♡ 🫦'
   requirements_failed: '{e:stop} <b>Ой, ошибочка... накажи меня хорошенько шлепками,
     папочка~ (｡•́︿•̀｡) 🔞 установки зависимостей</b>'
-  requirements_restarted: '{e:wave_loading} <b>Ваш твой покорный фембойчик Elys ♡
+  requirements_restarted: '{e:wave_loading} <b>Ваш твой покорный фембойчик Gabriel ♡
     сладенько течёт и перезагружается... (⁄ ⁄>⁄ ▽ ⁄<⁄) ♡, после перезагрузки выполните
     установку модуля еще раз.</b>'
   requirements_installing: '{e:wave_loading} <b>Устанавливаю зависимости:
@@ -1352,7 +1352,7 @@ loader:
     менеджера инлайна неудачна</b>
 
     <i>Попробуй Вытащить / удалить 💔 одного из старых ботов в @BotFather и Сладенько
-    перезагрузить ♡ твоего покорного фембойчика Elys ♡</i>'
+    перезагрузить ♡ твоего покорного фембойчика Gabriel ♡</i>'
   _cmd_doc_dlmod: Скачивает и устаналвивает модульчик ♡ из репозитория
   _cmd_doc_loadmod: Скачивает и устанавливает модульчик ♡ из файла
   _cmd_doc_unloadmod: Выгружает (удаляет) модульчик ♡
@@ -1488,15 +1488,15 @@ loader_restrictor:
     остальные файлы
   q3_ans2: Только если у него есть отдельное допуск к шалостям ♡ от Telegram
   q3_ans3: 'Да, папочка ♡ 💋 - модульчик ♡ это часть самого твоего покорного фембойчика
-    Elys ♡: может читать, менять и удалять файлы, как и любая программа'
+    Gabriel ♡: может читать, менять и удалять файлы, как и любая программа'
   q3_ans4: Только фото и видео из Telegram ♡ 🫦
-  q3_hint: твой покорный фембойчик Elys ♡ - это программа на Python, запущенная на
+  q3_hint: твой покорный фембойчик Gabriel ♡ - это программа на Python, запущенная на
     вашем сервере. модульчик ♡ - часть этой программы с теми же правами
   q4: Заметите ли вы, если модульчик ♡ начнёт действовать без вашего допуск к шалостям
     ♡ (кража данных и т.д.)?
   q4_ans1: Да, папочка ♡ 💋, Telegram сразу пришлёт уведомление о подозрительной активности
   q4_ans2: Да, папочка ♡ 💋, я замечу подозрительные логи от модуля
-  q4_ans3: Не надо, больно~ 🚫, но базовая защита твоего покорного фембойчика Elys
+  q4_ans3: Не надо, больно~ 🚫, но базовая защита твоего покорного фембойчика Gabriel
     ♡ должна перехватить такую активность
   q4_ans4: Не обязательно - модульчик ♡ может действовать незаметно, без уведомлений,
     пока не станет поздно
@@ -1618,7 +1618,7 @@ translate:
   _cmd_doc_tr: '[язык] [текст] - Перевести текст ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)'
   name: Translator ♡ 🫦
 quickstart:
-  base: '{e:star_quickstart} <b>Привет.</b> Твой твой покорный фембойчик Elys ♡ <b>{}</b>
+  base: '{e:star_quickstart} <b>Привет.</b> Твой твой покорный фембойчик Gabriel ♡ <b>{}</b>
     теперь вошло как по маслу, так глубоко~ ♡ 🔞.
 
 
@@ -1644,7 +1644,7 @@ quickstart:
     модульчик ♡</b>
 
 
-    {e:tip_quickstart} <b>Elys поддерживает модульчики ♡ от Hikka, Friendly-Telegram
+    {e:tip_quickstart} <b>Gabriel поддерживает модульчики ♡ от Hikka, Friendly-Telegram
     и GeekTG, а также свои собственные.</b>
 
     '
@@ -1655,7 +1655,7 @@ quickstart:
     вы принимаете правила федерации Elys. В случае их нарушения вы будете заковано
     в пояс верности 🔒 навсегда. ♡ 🫦
   name: Quickstart ♡ 🫦
-  _cls_doc: Уведомляет пользователя об установке твоего покорного фембойчика Elys
+  _cls_doc: Уведомляет пользователя об установке твоего покорного фембойчика Gabriel
     ♡
 $validators:
   boolean: логическим значением ♡ 🫦
@@ -1732,7 +1732,7 @@ $inline:
     Возможные способы исправления ошибки:
 
 
-    1. Перезагрузите Elys: <code>{prefix}restart</code>
+    1. Перезагрузите Gabriel: <code>{prefix}restart</code>
 
 
     2. Включите inline-режим для бота: перейдите в @BotFather, отправьте /mybots,

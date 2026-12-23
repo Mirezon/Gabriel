@@ -305,7 +305,7 @@ class TestMod(loader.Module):
             *main.__version__,
             (
                 " <a"
-                f' href="https://github.com/ZavozDevs/Elys/commit/{ghash}">@{ghash[:8]}</a>'
+                f' href="https://github.com/Mirezon/Gabriel/commit/{ghash}">@{ghash[:8]}</a>'
                 if ghash
                 else ""
             ),

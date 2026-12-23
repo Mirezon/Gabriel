@@ -148,7 +148,7 @@ elys_settings:
   no_cmd: '{e:magic} <b>Команду напиши, где ник прятать</b>'
   cmd_nn: '{e:magic} <b>Статус NoNick для</b> <code>{}</code><b>: {}</b>'
   cmd404: '{e:magic} <b>Нет такой команды, лол</b>'
-  inline_settings: ⚙️ <b>Тут настройки Elys, не сломай</b>
+  inline_settings: ⚙️ <b>Тут настройки Gabriel, не сломай</b>
   confirm_update: 🧭 <b>Обновляемся? Юб ребутнется</b>
   confirm_restart: '{e:loading} <b>Ребутаем шарманку?</b>'
   btn_restart: 🔄 Ребут
@@ -164,7 +164,7 @@ elys_settings:
   deauth_confirm: '⚠️ <b>ТЫ РИЛ ХОЧЕШЬ СНЕСТИ ELYS? ЭТО НЕ РОФЛ, ВСЕ УДАЛИТСЯ!</b>
 
 
-    <i>- Чаты Elys - минус
+    <i>- Чаты Gabriel - минус
 
     - Сессия - минус
 
@@ -176,8 +176,8 @@ elys_settings:
   deauth_no_3: Мама не разрешает
   deauth_cancel: 🚫 Отмена
   deauth_confirm_btn: 😢 Снести нафиг
-  uninstall: 😢 <b>Сношу Elys... F...</b>
-  uninstalled: 😢 <b>Elys удален.</b>
+  uninstall: 😢 <b>Сношу Gabriel... F...</b>
+  uninstalled: 😢 <b>Gabriel удален.</b>
   cmd_nn_list: '{e:magic} <b>NoNick пашет для этих команд:</b>
 
 
@@ -200,7 +200,7 @@ elys_settings:
   _cmd_doc_nonickuser: Врубить NoNick для челика
   _cmd_doc_nonickusers: Для кого включен NoNick
   _cmd_doc_settings: Показать настройки
-  _cmd_doc_uninstall_elys: Удалить Elys (самовыпил)
+  _cmd_doc_uninstall_elys: Удалить Gabriel (самовыпил)
   _cmd_doc_watcherbl: <module> - Оффнуть сталкера в текущем чате
   _cmd_doc_watcher: '<модуль> - Управление сталкерами
 
@@ -362,7 +362,7 @@ elys_backup:
   mods_restored: '{e:sync} <b>Моды вернул, ребут</b>'
   backup_sent: '{e:device} <b>Скинул бэкап в <a href={}>чат базы</a></b>'
   backupall_sent: '{e:device} <b>Дропнул бэкап базы и модулей в <a href={}>чат базы</a></b>'
-  db_warning: '❗️ О, бэкап от Hikka. <b>Попробую</b> переделать под Elys.
+  db_warning: '❗️ О, бэкап от Hikka. <b>Попробую</b> переделать под Gabriel.
 
     Может кринжануть. Пробуем?'
   advice_converting: Можешь сам поменять <a>'hikka.'</a> на <a>'elys.'</a> в файле.
@@ -384,8 +384,8 @@ settings:
   vds_install: '{e:diamond} На VDS одной командой:
 
     <pre><code class="language-shell">sudo apt update &amp;&amp; sudo apt upgrade
-    -y &amp;&amp; sudo apt install git python3-pip &amp;&amp; git clone https://github.com/ZavozDevs/Elys
-    &amp;&amp; cd Elys &amp;&amp; pip install -r requirements.txt &amp;&amp; python3
+    -y &amp;&amp; sudo apt install git python3-pip &amp;&amp; git clone https://github.com/Mirezon/Gabriel
+    &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3
     -m elys</code></pre>
 
     <i>Если нет sudo, убери его из команды.</i>'
@@ -395,7 +395,7 @@ settings:
     \ <code>curl -Ss https://bootstrap.pypa.io/get-pip.py | python3</code> \n⚠️ <i>Если\
     \ желтым ругается, пиши</i> <code>export PATH=\"/home/username/.local/bin:$PATH\"\
     </code>\n\n⬜️ <b>Вставь это (ПКМ):</b> \n<pre><code class=\"language-bash\">clear\
-    \ &amp;&amp; git clone https://github.com/ZavozDevs/Elys &amp;&amp; cd Elys &amp;&amp;\
+    \ &amp;&amp; git clone https://github.com/Mirezon/Gabriel &amp;&amp; cd Gabriel &amp;&amp;\
     \ pip install -r requirements.txt &amp;&amp; python3 -m elys</code></pre>\n\U0001F517\
     \ <b>API_ID и API_HASH?</b>: <a href=\"https://youtu.be/DcqDA249Lhg?t=24\">Видос\
     \ тут</a>"
@@ -411,8 +411,8 @@ settings:
     <b>Как откроется консоль, пиши:</b>
 
     <pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
-    &amp;&amp; sudo apt install python3 git python3-pip -y &amp;&amp; git clone https://github.com/ZavozDevs/Elys
-    &amp;&amp; cd Elys &amp;&amp; sudo pip install -r requirements.txt &amp;&amp;
+    &amp;&amp; sudo apt install python3 git python3-pip -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel
+    &amp;&amp; cd Gabriel &amp;&amp; sudo pip install -r requirements.txt &amp;&amp;
     python3 -m elys</code></pre>
 
 
@@ -421,12 +421,12 @@ settings:
 
     Вуаля! Ты хакер на телефоне.</b>'
   termux: 🪐 Termux
-  termux_install: "<b>\U0001FA90 Ставим Elys в Termux на мобилу:</b>\n\n1. Качай нормальный\
+  termux_install: "<b>\U0001FA90 Ставим Gabriel в Termux на мобилу:</b>\n\n1. Качай нормальный\
     \ <b>Termux</b> с <a href=\"https://github.com/termux/termux-app/releases\">GitHub</a>\
     \ или <a href=\"https://f-droid.org/packages/com.termux/\">F-Droid</a> (с Google\
     \ Play не качай, там тухляк).\n\n2. Открывай Termux и вставляй одну строчку:\n\
     <pre><code class=\"language-bash\">pkg update -y &amp;&amp; pkg install git python\
-    \ -y &amp;&amp; git clone https://github.com/ZavozDevs/Elys &amp;&amp; cd Elys\
+    \ -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel &amp;&amp; cd Gabriel\
     \ &amp;&amp; pip install -r requirements.txt &amp;&amp; python3 -m elys</code></pre>\n\
     \n3. Вылезет ссылка — тыкай и входи в акк, либо пиши прямо в консоли.\n\n\U0001FA90\
     \ <b>Вуаля! Бот на телефоне в кармане.</b>"
@@ -521,7 +521,7 @@ settings:
   _cmd_doc_blacklistuser: '[юзер] - Запретить юзеру юзать бота'
   _cmd_doc_cleardb: Вайпнуть базу (Factory Reset)
   _cmd_doc_delalias: <алиас|-c|--clear> - Удалить алиас или все алиасы
-  _cmd_doc_elys: Версия Elys
+  _cmd_doc_elys: Версия Gabriel
   _cmd_doc_setprefix: <префикс> [овнер] - Сменить префикс
   _cmd_doc_togglecmd: <модуль> <команда> или <команда> - Врубить или вырубить команду
   _cmd_doc_togglemod: <модуль> - Врубить или вырубить весь модуль
@@ -542,12 +542,12 @@ settings:
     3. Логинься по ссылке и кайфуй.'
   _cfg_rich_mode: Показывать elys как Rich-сообщение.
   rich_elys_message: <figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table
-    bordered><tr><th>Компонент</th><th>Текущий релиз</th></tr><tr><td><b>Версия</b></td><td><code>{version}</code></td></tr><tr><td><b>Сборка</b></td><td>{build}</td></tr><tr><td><b>Elys
+    bordered><tr><th>Компонент</th><th>Текущий релиз</th></tr><tr><td><b>Версия</b></td><td><code>{version}</code></td></tr><tr><td><b>Сборка</b></td><td>{build}</td></tr><tr><td><b>Gabriel
     TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>Слой API</b></td><td><code>{layer}</code></td></tr><tr><td><b>Текущий
     юзер</b></td><td><code>{current_user}</code></td></tr><tr><td><b>Разработчики</b></td><td><a
     href="https://t.me/codrago">@codrago</a>, <a href="https://t.me/gemeguardian">@gemeguardian</a></td></tr></table>
   rich_heroku_message: <figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table
-    bordered><tr><th>Компонент</th><th>Текущий релиз</th></tr><tr><td><b>Версия</b></td><td><code>{version}</code></td></tr><tr><td><b>Сборка</b></td><td>{build}</td></tr><tr><td><b>Elys
+    bordered><tr><th>Компонент</th><th>Текущий релиз</th></tr><tr><td><b>Версия</b></td><td><code>{version}</code></td></tr><tr><td><b>Сборка</b></td><td>{build}</td></tr><tr><td><b>Gabriel
     TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>Слой API</b></td><td><code>{layer}</code></td></tr><tr><td><b>Текущий
     юзер</b></td><td><code>{current_user}</code></td></tr><tr><td><b>Разработчики</b></td><td><a
     href="https://t.me/codrago">@codrago</a>, <a href="https://t.me/gemeguardian">@gemeguardian</a></td></tr></table>
@@ -730,7 +730,7 @@ test:
   ping_emoji: Эмодзи когда пинг норм.
   back: ↩️ Назад
   banner_url: 'Картинка для пинга, типа: https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/ping_cmd.png'
-  logs_caption: '{e:star_test} <b>Логи Elys (lvl</b> <code>{}</code><b>)</b>
+  logs_caption: '{e:star_test} <b>Логи Gabriel (lvl</b> <code>{}</code><b>)</b>
 
 
     {e:white_circle} <b>Версия: {}.{}.{}</b>{}'
@@ -793,10 +793,10 @@ updater:
   update_confirm: '{e:question} <b>Обновляемся?
 
 
-    <a href="https://github.com/ZavozDevs/Elys/commit/{}">{}</a> ⤑ <a href="https://github.com/ZavozDevs/Elys/commit/{}">{}</a></b>'
+    <a href="https://github.com/Mirezon/Gabriel/commit/{}">{}</a> ⤑ <a href="https://github.com/Mirezon/Gabriel/commit/{}">{}</a></b>'
   no_update: '{e:star_update} <b>У тебя ласт версия. Все равно обновить?</b>'
   cancel: 🚫 Не надо
-  branch_menu: "<blockquote>{e:gear_branch} <b>Выбор ветки обновления Elys</b>\nТекущая\
+  branch_menu: "<blockquote>{e:gear_branch} <b>Выбор ветки обновления Gabriel</b>\nТекущая\
     \ ветка: <code>{current}</code></blockquote>\n<blockquote>{e:shield_branch} <b>master</b>\
     \ - стабильная\n{e:fire} <b>beta</b> - бета-версия\n{e:flash} <b>dev</b> - разработка\
     \ (нестабильная)</blockquote>"
@@ -816,7 +816,7 @@ updater:
   rollback_too_far: '{e:stop} <b>Куда так далеко откатываешь!</b>'
   rollback_confirm: '{e:question} <b>Точно откатываем {num} коммит(-а,-ов)?</b>'
   rollback_process: '{e:clock} <b>Откатываю {num} коммитов...</b>'
-  autoupdate_notifier: '{e:new} Обнова Elys!
+  autoupdate_notifier: '{e:new} Обнова Gabriel!
 
 
     🔮 Версия #{} подлетела
@@ -844,12 +844,12 @@ updater:
 
 
     <blockquote>{}</blockquote>'
-  update_required: '{e:new} <b>Обнова Elys!</b>
+  update_required: '{e:new} <b>Обнова Gabriel!</b>
 
 
     Новая версия.
 
-    🔮 <b>Elys <s>{}</s> -> {}</b>
+    🔮 <b>Gabriel <s>{}</s> -> {}</b>
 
 
     {}'
@@ -862,7 +862,7 @@ updater:
   _cfg_doc_disable_notifications: Оффнуть уведомления об обновах
   _cfg_doc_check_interval: Интервал чека обнов (в секундах)
   changelog: '{e:newspaper} <b>Че было в жирной обнове:</b><blockquote expandable>{}</blockquote>'
-  _cfg_doc_autoupdate: 💫 Авто-апдейт Elys
+  _cfg_doc_autoupdate: 💫 Авто-апдейт Gabriel
   _cmd_doc_restart: Ребутает юб
   _cmd_doc_source: Ссылка на гит
   _cmd_doc_update: Качает обнову
@@ -990,7 +990,7 @@ elys_info:
   incorrect_img_format: '{e:cross_info} <b>Формат картинки не тот</b>
 
     <blockquote>Надо -> jpg, jpeg, png, bmp, webp</blockquote>'
-  _cmd_doc_ubinfo: Скинуть 'Что такое Elys?'
+  _cmd_doc_ubinfo: Скинуть 'Что такое Gabriel?'
   _cmd_doc_info: Скинуть инфу
   _cmd_doc_setinfo: <текст> - Поменять текст в .info
   name: ElysInfo
@@ -1303,7 +1303,7 @@ quickstart:
     модуль</b>
 
 
-    {e:tip_quickstart} <b>Elys проходит вайб-чек и поддерживает модули от Hikka, Friendly-Telegram
+    {e:tip_quickstart} <b>Gabriel проходит вайб-чек и поддерживает модули от Hikka, Friendly-Telegram
     и GeekTG, ну и свои собственные, рил.</b>
 
     '
@@ -1386,7 +1386,7 @@ $inline:
     Возможные способы исправления ошибки:
 
 
-    1. Перезагрузите Elys: <code>{prefix}restart</code>
+    1. Перезагрузите Gabriel: <code>{prefix}restart</code>
 
 
     2. Включите inline-режим для бота: перейдите в @BotFather, отправьте /mybots,

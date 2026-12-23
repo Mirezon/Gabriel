@@ -147,7 +147,7 @@ class InlineStuff(loader.Module):
                             [
                                 {
                                     "text": "GitHub",
-                                    "url": "https://github.com/ZavozDevs/Elys",
+                                    "url": "https://github.com/Mirezon/Gabriel",
                                     "emoji_id": "5231065262228250587",
                                 }
                             ],

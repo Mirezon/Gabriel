@@ -162,7 +162,7 @@ elys_settings:
   no_cmd: '{e:magic} <b>NoNick を切り替えるコマンドを指定してください</b>'
   cmd_nn: '{e:magic} <b></b> <code>{}</code> <b>の NoNick は {} になりました</b>'
   cmd404: '{e:magic} <b>コマンドが見つかりません</b>'
-  inline_settings: ⚙️ <b>ここでは Elys の設定を行えます</b>
+  inline_settings: ⚙️ <b>ここでは Gabriel の設定を行えます</b>
   confirm_update: 🧭 <b>アップデートすることを確認してください。ユーザーボットは再起動されます</b>
   confirm_restart: '{e:loading} <b>再起動することを確認してください</b>'
   btn_restart: 🔄 再起動
@@ -171,26 +171,26 @@ elys_settings:
   suggest_subscribe: ✅ チャンネル登録を提案する
   do_not_suggest_subscribe: 🚫 チャンネル登録を提案する
   private_not_allowed: '{e:stop} <b>このコマンドはチャットで実行する必要があります</b>'
-  nonick_warning: 警告！デフォルトのプレフィックスで NoNick を有効にしました！Elys チャットでミュートされる可能性があります。プレフィックスを変更するか、NoNick
+  nonick_warning: 警告！デフォルトのプレフィックスで NoNick を有効にしました！Gabriel チャットでミュートされる可能性があります。プレフィックスを変更するか、NoNick
     を無効にしてください！
   reply_required: '{e:stop} <b>NoNick に追加するユーザーのメッセージに返信してください</b>'
-  deauth_confirm: '⚠️ <b>この操作を行うと、Elys はこのアカウントから完全に削除され、元に戻すことはできません！</b>
+  deauth_confirm: '⚠️ <b>この操作を行うと、Gabriel はこのアカウントから完全に削除され、元に戻すことはできません！</b>
 
 
-    <i>- Elys チャットは削除されます
+    <i>- Gabriel チャットは削除されます
 
     - セッションは終了および削除されます
 
-    - Elys インラインボットは削除されます</i>'
-  deauth_confirm_step2: ⚠️ <b>本当に Elys を削除してもよろしいですか？</b>
+    - Gabriel インラインボットは削除されます</i>'
+  deauth_confirm_step2: ⚠️ <b>本当に Gabriel を削除してもよろしいですか？</b>
   deauth_yes: 削除します
   deauth_no_1: 削除しません
   deauth_no_2: わかりません
   deauth_no_3: 答えるのが難しいです
   deauth_cancel: 🚫 キャンセル
   deauth_confirm_btn: 😢 削除
-  uninstall: 😢 <b>Elys をアンインストールしています...</b>
-  uninstalled: 😢 <b>Elys をアンインストールしました。</b>
+  uninstall: 😢 <b>Gabriel をアンインストールしています...</b>
+  uninstalled: 😢 <b>Gabriel をアンインストールしました。</b>
   cmd_nn_list: '{e:magic} <b>NoNick は以下のコマンドで有効になっています:</b>
 
 
@@ -214,7 +214,7 @@ elys_settings:
   _cmd_doc_nonickuser: 特定のユーザーに対してニックネームなしを許可します
   _cmd_doc_nonickusers: NoNick ユーザーのリストを返します
   _cmd_doc_settings: 設定メニューを表示します
-  _cmd_doc_uninstall_elys: Elys をアンインストールします
+  _cmd_doc_uninstall_elys: Gabriel をアンインストールします
   _cmd_doc_watcherbl: <module> - 現在のチャットでウォッチャーを切り替えます
   _cmd_doc_watcher: '<module> - グローバルなウォッチャールールを切り替えます
 
@@ -371,7 +371,7 @@ elys_backup:
   mods_restored: '{e:sync} <b>モジュールが復元されました。再起動します</b>'
   backup_sent: '{e:device} <b>バックアップは<a href={}>データベースチャット</a>に送信されました</b>'
   backupall_sent: '{e:device} <b>データベースとモジュールのバックアップが<a href={}>「データベースチャット」</a>に送信されました</b>'
-  db_warning: '❗️ Hikka バックアップが検出されました。続行すると、ユーザーボットは Elys に適した形式への変換を<b>試行</b>します。
+  db_warning: '❗️ Hikka バックアップが検出されました。続行すると、ユーザーボットは Gabriel に適した形式への変換を<b>試行</b>します。
 
     変換中にエラーが発生する可能性があります。続行しますか？'
   advice_converting: バックアップコンテンツ内の <a>'hikka.'</a> を <a>'elys.'</a> に手動で置換できます。これは読み込みに必要です。
@@ -393,12 +393,12 @@ settings:
   wsl: 💻 WSL
   userland: 🐧 UserLand
   jamhost: 🧃 JamHost
-  choose_installation: '{e:star_choose} <b>Elys インストールオプションを選択してください:</b>'
+  choose_installation: '{e:star_choose} <b>Gabriel インストールオプションを選択してください:</b>'
   vds_install: '{e:diamond} VDS でのインストールプロセスは単一のコマンドで完了します:
 
     <pre><code class="language-shell">sudo apt update &amp;&amp; sudo apt upgrade
-    -y &amp;&amp; sudo apt install git python3-pip &amp;&amp; git clone https://github.com/ZavozDevs/Elys
-    &amp;&amp; cd Elys &amp;&amp; pip install -r requirements.txt &amp;&amp; python3
+    -y &amp;&amp; sudo apt install git python3-pip &amp;&amp; git clone https://github.com/Mirezon/Gabriel
+    &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3
     -m elys</code></pre>
 
     <i>注: sudo 権限がない場合は、コマンドの該当部分を省略してください。</i>'
@@ -410,8 +410,8 @@ settings:
     \ <code>curl -Ss https://bootstrap.pypa.io/get-pip.py | python3</code> \n⚠️ <i>黄色い警告が表示された場合は、</i>\
     \ <code>export PATH=\"/home/username/.local/bin:$PATH\"</code> <i>と入力し、/home/username/.local/bin\
     \ をメッセージに記載されているパスに置き換えてください</i>\n\n⬜️ <b>コマンドを貼り付けます (右クリック):</b> \n<pre><code\
-    \ class=\"language-bash\">clear &amp;&amp; git clone https://github.com/ZavozDevs/Elys\
-    \ &amp;&amp; cd Elys &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
+    \ class=\"language-bash\">clear &amp;&amp; git clone https://github.com/Mirezon/Gabriel\
+    \ &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
     \ -m elys</code></pre>\n\U0001F517 <b>API_ID と API_HASH はどこで入手できますか？</b>: <a href=\"\
     https://youtu.be/DcqDA249Lhg?t=24\">ビデオ</a>"
   userland_install: '<b>UserLAnd をこの</b> <a href="https://play.google.com/store/apps/details?id=tech.ula">リンク</a><b>からインストールします</b>
@@ -426,24 +426,24 @@ settings:
     <b>インストールが成功するとターミナルが開くので、そこに入力します:</b>
 
     <pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
-    &amp;&amp; sudo apt install python3 git python3-pip -y &amp;&amp; git clone https://github.com/ZavozDevs/Elys
-    &amp;&amp; cd Elys &amp;&amp; sudo pip install -r requirements.txt &amp;&amp;
+    &amp;&amp; sudo apt install python3 git python3-pip -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel
+    &amp;&amp; cd Gabriel &amp;&amp; sudo pip install -r requirements.txt &amp;&amp;
     python3 -m elys</code></pre>
 
 
     <b>インストールの最後にリンクが表示されるので、それに従ってアカウント情報を入力し、ログインします。
 
 
-    これで UserLAnd に Elys がインストールされました。</b>'
+    これで UserLAnd に Gabriel がインストールされました。</b>'
   termux: 🪐 Termux
-  termux_install: "<b>\U0001FA90 Termux (Android) への Elys のインストール:</b>\n\n1. <a href=\"\
+  termux_install: "<b>\U0001FA90 Termux (Android) への Gabriel のインストール:</b>\n\n1. <a href=\"\
     https://github.com/termux/termux-app/releases\">GitHub Releases</a> または <a href=\"\
     https://f-droid.org/packages/com.termux/\">F-Droid</a> から <b>Termux</b> をダウンロードしてインストールします\
     \ (Google Play 版は非推奨です)。\n\n2. Termux を開き、次のコマンドを入力します:\n<pre><code class=\"language-bash\"\
-    >pkg update -y &amp;&amp; pkg install git python -y &amp;&amp; git clone https://github.com/ZavozDevs/Elys\
-    \ &amp;&amp; cd Elys &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
+    >pkg update -y &amp;&amp; pkg install git python -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel\
+    \ &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
     \ -m elys</code></pre>\n\n3. インストールの最後にリンクが表示されるので、それに従ってブラウザでログインするか、ターミナルで認証します。\n\
-    \n\U0001FA90 <b>これで Termux に Elys がインストールされました。</b>"
+    \n\U0001FA90 <b>これで Termux に Gabriel がインストールされました。</b>"
   too_many_args: '{e:stop} <b>引数が多すぎます</b>'
   blacklisted: '{e:thumbup} <b>チャット {} をユーザーボットのブラックリストに追加しました</b>'
   unblacklisted: '{e:thumbup} <b>チャット {} をユーザーボットのブラックリストから削除しました</b>'
@@ -532,7 +532,7 @@ settings:
   _cmd_doc_blacklistuser: '[user_id] - このユーザーによるコマンド実行を禁止します'
   _cmd_doc_cleardb: データベース全体をクリアし、事実上のファクトリーリセットを実行します
   _cmd_doc_delalias: <alias|-c|--clear> - エイリアスまたはすべてのエイリアスを削除します
-  _cmd_doc_elys: Elys バージョンを取得します
+  _cmd_doc_elys: Gabriel バージョンを取得します
   _cmd_doc_setprefix: <prefix> [owner] - コマンドプレフィックスを設定します
   _cmd_doc_togglecmd: <module> <command> または <command> - コマンドを有効化/無効化します
   _cmd_doc_togglemod: <module> - モジュール全体を有効化/無効化します
@@ -554,11 +554,11 @@ settings:
     3. 提供されたリンクからアカウントにログインします。'
   _cfg_rich_mode: ElysをRichメッセージで表示
   rich_elys_message: <figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table
-    bordered><tr><th>コンポーネント</th><th>現在のリリース</th></tr><tr><td><b>バージョン</b></td><td><code>{version}</code></td></tr><tr><td><b>ビルド</b></td><td>{build}</td></tr><tr><td><b>Elys
+    bordered><tr><th>コンポーネント</th><th>現在のリリース</th></tr><tr><td><b>バージョン</b></td><td><code>{version}</code></td></tr><tr><td><b>ビルド</b></td><td>{build}</td></tr><tr><td><b>Gabriel
     TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>APIレイヤー</b></td><td><code>{layer}</code></td></tr><tr><td><b>現在のユーザー</b></td><td><code>{current_user}</code></td></tr><tr><td><b>開発者</b></td><td><a
     href="https://t.me/codrago">@codrago</a>, <a href="https://t.me/gemeguardian">@gemeguardian</a></td></tr></table>
   rich_heroku_message: <figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table
-    bordered><tr><th>コンポーネント</th><th>現在のリリース</th></tr><tr><td><b>バージョン</b></td><td><code>{version}</code></td></tr><tr><td><b>ビルド</b></td><td>{build}</td></tr><tr><td><b>Elys
+    bordered><tr><th>コンポーネント</th><th>現在のリリース</th></tr><tr><td><b>バージョン</b></td><td><code>{version}</code></td></tr><tr><td><b>ビルド</b></td><td>{build}</td></tr><tr><td><b>Gabriel
     TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>APIレイヤー</b></td><td><code>{layer}</code></td></tr><tr><td><b>現在のユーザー</b></td><td><code>{current_user}</code></td></tr><tr><td><b>開発者</b></td><td><a
     href="https://t.me/codrago">@codrago</a>, <a href="https://t.me/gemeguardian">@gemeguardian</a></td></tr></table>
   no_aliases: '{e:stop} <b>保存されたエイリアスはまだありません</b>'
@@ -721,9 +721,9 @@ inline_stuff:
     • CPU 使用率: {cpu_usage}%
 
     • ホスティング: {host}</blockquote>'
-  restart: '{e:loading} Elys を再起動しています...'
+  restart: '{e:loading} Gabriel を再起動しています...'
   prefix_reset: 🔀 プレフィックスをリセットしました！
-  _cmd_doc_ch_elys_bot: <username> - Elys インラインボットのユーザー名を変更します
+  _cmd_doc_ch_elys_bot: <username> - Gabriel インラインボットのユーザー名を変更します
   _cls_doc: インライン機能のサポートを提供します
   _cmd_doc_ch_bot_token: <token> - インラインボットのトークンを変更
 test:
@@ -737,7 +737,7 @@ test:
   ping_emoji: Ping が大幅に増加しない場合に表示される絵文字
   back: ↩️ 戻る
   banner_url: 'Ping 用の画像。例: https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/ping_cmd.png'
-  logs_caption: '{e:star_test} <b>詳細レベル</b> <code>{}</code> <b>の Elys ログ</b>
+  logs_caption: '{e:star_test} <b>詳細レベル</b> <code>{}</code> <b>の Gabriel ログ</b>
 
 
     {e:white_circle} <b>バージョン: {}.{}.{}</b>{}'
@@ -785,10 +785,10 @@ updater:
   update_confirm: '{e:question} <b>本当にアップデートしますか？
 
 
-    <a href="https://github.com/ZavozDevs/Elys/commit/{}">{}</a> ⤑ <a href="https://github.com/ZavozDevs/Elys/commit/{}">{}</a></b>'
+    <a href="https://github.com/Mirezon/Gabriel/commit/{}">{}</a> ⤑ <a href="https://github.com/Mirezon/Gabriel/commit/{}">{}</a></b>'
   no_update: '{e:star_update} <b>最新バージョンですが、とにかくアップデートを取得しますか？</b>'
   cancel: 🚫 キャンセル
-  branch_menu: "<blockquote>{e:gear_branch} <b>Выбор ветки обновления Elys</b>\nТекущая\
+  branch_menu: "<blockquote>{e:gear_branch} <b>Выбор ветки обновления Gabriel</b>\nТекущая\
     \ ветка: <code>{current}</code></blockquote>\n<blockquote>{e:shield_branch} <b>master</b>\
     \ - стабильная\n{e:fire} <b>beta</b> - бета-версия\n{e:flash} <b>dev</b> - разработка\
     \ (нестабильная)</blockquote>"
@@ -824,10 +824,10 @@ updater:
   rollback_too_far: '{e:stop} <b>ロールバックしすぎています！</b>'
   rollback_confirm: '{e:question} <b>本当に {num} コミット分ロールバックしますか？</b>'
   rollback_process: '{e:clock} <b>{num} コミット分ロールバックしています...</b>'
-  autoupdate_notifier: '{e:new} 新しい Elys アップデート！
+  autoupdate_notifier: '{e:new} 新しい Gabriel アップデート！
 
 
-    🔮 新しい Elys バージョン #{} が利用可能です
+    🔮 新しい Gabriel バージョン #{} が利用可能です
 
 
     <i>アップデート変更履歴</i>:
@@ -852,18 +852,18 @@ updater:
 
 
     <blockquote>{}</blockquote>'
-  _cfg_doc_autoupdate: 💫 Elys の自動アップデート
+  _cfg_doc_autoupdate: 💫 Gabriel の自動アップデート
   _cmd_doc_restart: ユーザーボットを再起動します
   _cmd_doc_source: このプロジェクトのソースコードへのリンク
   _cmd_doc_update: ユーザーボットの更新をダウンロードします
   _cmd_doc_rollback: ユーザーボットの更新をロールバックします
-  _cls_doc: 自動更新し、最新の Elys リリースを追跡し、更新が必要な場合に通知します
-  update_required: '{e:new} <b>Elys アップデートが利用可能です！</b>
+  _cls_doc: 自動更新し、最新の Gabriel リリースを追跡し、更新が必要な場合に通知します
+  update_required: '{e:new} <b>Gabriel アップデートが利用可能です！</b>
 
 
-    新しい Elys バージョンがリリースされました。
+    新しい Gabriel バージョンがリリースされました。
 
-    🔮 <b>Elys <s>{}</s> -> {}</b>
+    🔮 <b>Gabriel <s>{}</s> -> {}</b>
 
 
     {}'
@@ -931,7 +931,7 @@ help:
     {e:loudspeaker} <a href="https://t.me/heroku_ub"><b>公式チャンネル</b></a>'
   partial_load: '{e:point_up} <b>ユーザーボットが完全に読み込まれていないため、一部のモジュールは表示されません</b>'
   not_exact: '{e:point_up} <b>完全一致が発生しなかったため、最も近い結果が表示されています</b>'
-  request_join: Elys サポートチャットへのリンクをリクエストしました
+  request_join: Gabriel サポートチャットへのリンクをリクエストしました
   core_notice: '{e:point_up} <b>これはコアモジュールです。アンロードや置換はできません</b>'
   _cls_doc: モジュールとコマンドのヘルプを表示します
   _cmd_doc_help: '[module] - モジュールとコマンドのヘルプを表示'
@@ -995,7 +995,7 @@ elys_info:
   incorrect_img_format: '{e:cross_info} <b>無効な画像形式です</b>
 
     <blockquote>サポートされている形式 -> jpg, jpeg, png, bmp, webp</blockquote>'
-  _cmd_doc_ubinfo: '''Elys とは？''という情報を送信します'
+  _cmd_doc_ubinfo: '''Gabriel とは？''という情報を送信します'
   _cmd_doc_info: ユーザーボット情報を送信します
   _cmd_doc_setinfo: <text> - .info のテキストを変更します
   _ihandle_doc_info: ユーザーボット情報を送信します
@@ -1070,7 +1070,7 @@ loader:
   ihandler: '
 
     {e:bot} <code>{}</code> {}'
-  inline_init_failed: '{e:cross} <b>このモジュールには Elys インライン機能が必要ですが、InlineManager の初期化に失敗しました</b>
+  inline_init_failed: '{e:cross} <b>このモジュールには Gabriel インライン機能が必要ですが、InlineManager の初期化に失敗しました</b>
 
     <i>@BotFather から古いボットの1つを削除し、ユーザーボットを再起動してこのモジュールをロードしてください</i>'
   version_incompatible: '{e:cross} <b>このモジュールには Elys {}+ が必要です

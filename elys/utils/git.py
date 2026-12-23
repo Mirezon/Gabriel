@@ -39,7 +39,7 @@ def get_git_info() -> tuple[str, str]:
     hash_ = get_git_hash() or ""
     return (
         hash_,
-        f"https://github.com/ZavozDevs/Elys/commit/{hash_}" if hash_ else "",
+        f"https://github.com/Mirezon/Gabriel/commit/{hash_}" if hash_ else "",
     )
 
 
@@ -68,7 +68,7 @@ def get_commit_url() -> str:
         hash_ = get_git_hash()
         if not hash_:
             return "Unknown"
-        return f'<a href="https://github.com/ZavozDevs/Elys/commit/{hash_}">#{hash_[:7]}</a>'
+        return f'<a href="https://github.com/Mirezon/Gabriel/commit/{hash_}">#{hash_[:7]}</a>'
     except Exception:  # noqa: BLE001
         return "Unknown"
 

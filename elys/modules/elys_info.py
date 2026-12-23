@@ -307,6 +307,17 @@ class ElysInfoMod(loader.Module):
         )
 
     @loader.command()
+    async def gabrielcmd(self, message: Message):
+        """Показать версию Gabriel и ссылки на исходный код."""
+        release = ".".join(map(str, version.__version__))
+        await utils.answer(
+            message,
+            f"<b>Gabriel</b> · <code>{release}</code>\n"
+            '<a href="https://github.com/Mirezon/Gabriel">Исходный код</a> · '
+            '<a href="https://github.com/ZavozDevs/Elys">Основан на Elys</a>',
+        )
+
+    @loader.command()
     async def infocmd(self, message: Message):
         start = time.perf_counter_ns()
         target_message = None

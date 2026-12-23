@@ -768,7 +768,7 @@ class Elys:
             and not existing
         ):
             print(
-                "You can enter a custom bot username or leave it empty and Elys will generate a random one:",
+                "You can enter a custom bot username or leave it empty and Gabriel will generate a random one:",
                 flush=True,
             )
             while bot := input("> "):
@@ -844,7 +844,7 @@ class Elys:
         await db.init()
 
         print(
-            "You can enter a custom bot username or leave it empty and Elys will generate a random one:",
+            "You can enter a custom bot username or leave it empty and Gabriel will generate a random one:",
             flush=True,
         )
         while bot := input("> "):
@@ -1131,7 +1131,7 @@ class Elys:
             if not self.omit_log:
                 print(logo)
                 logger.debug(
-                    "\n🌟 Elys %s #%s (%s) started",
+                    "\n🌟 Gabriel %s #%s (%s) started",
                     ".".join(list(map(str, list(__version__)))),
                     build[:7],
                     upd,
@@ -1158,7 +1158,7 @@ class Elys:
                             (
                                 utils.get_platform_emoji()
                                 if client.elys_me.premium is True
-                                else "🌟 Elys"
+                                else "🌟 Gabriel"
                             ),
                             ".".join(list(map(str, list(__version__)))),
                             build,

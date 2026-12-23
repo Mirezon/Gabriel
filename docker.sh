@@ -1,7 +1,7 @@
 #!/bin/bash
 
-eval "git clone https://github.com/ZavozDevs/Elys"
-cd Elys
+eval "git clone https://github.com/Mirezon/Gabriel"
+cd Gabriel
 
 touch elys-install.log
 
@@ -45,5 +45,5 @@ printf "\033[0;34mBuilding docker image...\e[0m"
 sudo docker-compose build 1>elys-install.log 2>&1
 printf "\033[0;32m - success\e[0m\n"
 
-printf "\033[0;32mStarting Elys setup in console mode...\e[0m\n"
+printf "\033[0;32mStarting Gabriel setup in console mode...\e[0m\n"
 sudo docker-compose run --rm worker

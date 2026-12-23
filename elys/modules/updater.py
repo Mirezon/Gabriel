@@ -79,7 +79,7 @@ class UpdaterMod(loader.Module):
         self.config = loader.ModuleConfig(
             loader.ConfigValue(
                 "GIT_ORIGIN_URL",
-                "https://github.com/ZavozDevs/Elys",
+                "https://github.com/Mirezon/Gabriel",
                 lambda: self.strings["origin_cfg_doc"],
                 validator=loader.validators.Link(),
             ),
@@ -314,7 +314,7 @@ class UpdaterMod(loader.Module):
                 try:
                     async with aiohttp.ClientSession() as session:
                         r = await session.get(
-                            url=f"https://raw.githubusercontent.com/ZavozDevs/Elys/{version.branch}/elys/version.py",
+                            url=f"https://raw.githubusercontent.com/Mirezon/Gabriel/{version.branch}/elys/version.py",
                             headers={"Accept": "text/plain"},
                             timeout=aiohttp.ClientTimeout(total=10),
                         )
@@ -339,7 +339,7 @@ class UpdaterMod(loader.Module):
                     "https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/updated.png",
                     caption=self.strings["update_required"].format(
                         current[:6],
-                        f'<a href="https://github.com/ZavozDevs/Elys/compare/{current[:12]}...{self._pending[:12]}">{self._pending[:6]}</a>',
+                        f'<a href="https://github.com/Mirezon/Gabriel/compare/{current[:12]}...{self._pending[:12]}">{self._pending[:6]}</a>',
                         changelog,
                     ),
                     reply_markup=self._markup(),
@@ -359,7 +359,7 @@ class UpdaterMod(loader.Module):
                     caption=self.strings["autoupdate_notifier"].format(
                         self._pending[:6],
                         changelog,
-                        '<a href="https://github.com/ZavozDevs/Elys/compare/{}...{}">{}</a>'.format(
+                        '<a href="https://github.com/Mirezon/Gabriel/compare/{}...{}">{}</a>'.format(
                             current[:12],
                             self._pending[:12],
                             "🔎 diff",

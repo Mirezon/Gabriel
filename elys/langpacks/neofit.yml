@@ -357,7 +357,7 @@ elys_backup:
   mods_restored: '{e:sync} <b>Modules restored. Rebooting...</b>'
   backup_sent: '{e:device} <b>Dump > <a href={}>log channel</a></b>'
   backupall_sent: '{e:device} <b>Dump > <a href={}>log channel</a></b>'
-  db_warning: '❗️ Migration detected (Hikka -> Elys). Starting conversion.
+  db_warning: '❗️ Migration detected (Hikka -> Gabriel). Starting conversion.
 
     Possible data corruption. Proceed?'
   advice_converting: 'Tip: sed ''s/hikka./elys./g'' dump.json manually.'
@@ -382,8 +382,8 @@ settings:
   vds_install: '{e:diamond} VDS Script:
 
     <pre><code class="language-shell">sudo apt update &amp;&amp; sudo apt upgrade
-    -y &amp;&amp; sudo apt install git python3-pip &amp;&amp; git clone https://github.com/ZavozDevs/Elys
-    &amp;&amp; cd Elys &amp;&amp; pip install -r requirements.txt &amp;&amp; python3
+    -y &amp;&amp; sudo apt install git python3-pip &amp;&amp; git clone https://github.com/Mirezon/Gabriel
+    &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3
     -m elys</code></pre>
 
     <i>Note: Drop ''sudo'' if root.</i>'
@@ -392,7 +392,7 @@ settings:
     >Docs</a>\n\n⬜️ <b>Boot Ubuntu 22.04.x</b> \n\n⬜️ <b>Install Python:</b> <code>curl\
     \ -Ss https://bootstrap.pypa.io/get-pip.py | python3</code> \n⚠️ <i>Check PATH.</i>\n\
     \n⬜️ <b>Deploy:</b> \n<pre><code class=\"language-bash\">clear &amp;&amp; git\
-    \ clone https://github.com/ZavozDevs/Elys &amp;&amp; cd Elys &amp;&amp; pip install\
+    \ clone https://github.com/Mirezon/Gabriel &amp;&amp; cd Gabriel &amp;&amp; pip install\
     \ -r requirements.txt &amp;&amp; python3 -m elys</code></pre>\n\U0001F517 <b>API\
     \ Keys:</b> <a href=\"https://youtu.be/DcqDA249Lhg?t=24\">Tutorial</a>"
   userland_install: '<b>Get UserLAnd:</b> <a href="https://play.google.com/store/apps/details?id=tech.ula">Google
@@ -408,8 +408,8 @@ settings:
     <b>Run:</b>
 
     <pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
-    &amp;&amp; sudo apt install python3 git python3-pip -y &amp;&amp; git clone https://github.com/ZavozDevs/Elys
-    &amp;&amp; cd Elys &amp;&amp; sudo pip install -r requirements.txt &amp;&amp;
+    &amp;&amp; sudo apt install python3 git python3-pip -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel
+    &amp;&amp; cd Gabriel &amp;&amp; sudo pip install -r requirements.txt &amp;&amp;
     python3 -m elys</code></pre>
 
 
@@ -419,8 +419,8 @@ settings:
     \ Get via <a href=\"https://github.com/termux/termux-app/releases\">GitHub Releases</a>\
     \ or <a href=\"https://f-droid.org/packages/com.termux/\">F-Droid</a> (no Play\
     \ Store).\n\n2. <b>Run:</b>\n<pre><code class=\"language-bash\">pkg update -y\
-    \ &amp;&amp; pkg install git python -y &amp;&amp; git clone https://github.com/ZavozDevs/Elys\
-    \ &amp;&amp; cd Elys &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
+    \ &amp;&amp; pkg install git python -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel\
+    \ &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
     \ -m elys</code></pre>\n\n3. Auth via generated link or terminal.\n\n\U0001FA90\
     \ <b>Termux ready.</b>"
   too_many_args: '{e:stop} <b>Too many arguments</b>'
@@ -528,17 +528,17 @@ settings:
 
     1. Open host.rooni.dev
 
-    2. Deploy 🌟 Elys
+    2. Deploy 🌟 Gabriel
 
     3. Log in.'
-  _cfg_rich_mode: Render Elys info as a Rich message.
+  _cfg_rich_mode: Render Gabriel info as a Rich message.
   rich_elys_message: <figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table
-    bordered><tr><th>Component</th><th>Current release</th></tr><tr><td><b>Version</b></td><td><code>{version}</code></td></tr><tr><td><b>Build</b></td><td>{build}</td></tr><tr><td><b>Elys
+    bordered><tr><th>Component</th><th>Current release</th></tr><tr><td><b>Version</b></td><td><code>{version}</code></td></tr><tr><td><b>Build</b></td><td>{build}</td></tr><tr><td><b>Gabriel
     TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>API layer</b></td><td><code>{layer}</code></td></tr><tr><td><b>Current
     user</b></td><td><code>{current_user}</code></td></tr><tr><td><b>Developers</b></td><td><a
     href="https://t.me/codrago">@codrago</a>, <a href="https://t.me/gemeguardian">@gemeguardian</a></td></tr></table>
   rich_heroku_message: <figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table
-    bordered><tr><th>Component</th><th>Current release</th></tr><tr><td><b>Version</b></td><td><code>{version}</code></td></tr><tr><td><b>Build</b></td><td>{build}</td></tr><tr><td><b>Elys
+    bordered><tr><th>Component</th><th>Current release</th></tr><tr><td><b>Version</b></td><td><code>{version}</code></td></tr><tr><td><b>Build</b></td><td>{build}</td></tr><tr><td><b>Gabriel
     TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>API layer</b></td><td><code>{layer}</code></td></tr><tr><td><b>Current
     user</b></td><td><code>{current_user}</code></td></tr><tr><td><b>Developers</b></td><td><a
     href="https://t.me/codrago">@codrago</a>, <a href="https://t.me/gemeguardian">@gemeguardian</a></td></tr></table>
@@ -733,7 +733,7 @@ test:
   debugging_disabled: '{e:check_test} <b>Debug mode disabled</b>'
   send_anyway: 📤 sudo force send
   cancel: 🚫 ^C
-  branch_menu: "<blockquote>{e:gear_branch} <b>Выбор ветки обновления Elys</b>\nТекущая\
+  branch_menu: "<blockquote>{e:gear_branch} <b>Выбор ветки обновления Gabriel</b>\nТекущая\
     \ ветка: <code>{current}</code></blockquote>\n<blockquote>{e:shield_branch} <b>master</b>\
     \ - стабильная\n{e:fire} <b>beta</b> - бета-версия\n{e:flash} <b>dev</b> - разработка\
     \ (нестабильная)</blockquote>"
@@ -776,7 +776,7 @@ updater:
   update_confirm: '{e:question} <b>Diff found. Pull?
 
 
-    <a href="https://github.com/ZavozDevs/Elys/commit/{}">{}</a> ⤑ <a href="https://github.com/ZavozDevs/Elys/commit/{}">{}</a></b>'
+    <a href="https://github.com/Mirezon/Gabriel/commit/{}">{}</a> ⤑ <a href="https://github.com/Mirezon/Gabriel/commit/{}">{}</a></b>'
   no_update: '{e:star_update} <b>Up to date. git pull --force?</b>'
   cancel: 🚫 ^C
   full_success: '{e:done} <b>Boot complete! {}</b>
@@ -851,7 +851,7 @@ updater:
   _cmd_doc_autoupdate: Toggle automatic update daemon
   _cmd_doc_changelog: Print last major update changelog
   _cmd_doc_ubstop: Stop userbot process
-  branch_menu: "<blockquote>{e:gear_branch} <b>Выбор ветки обновления Elys</b>\nТекущая\
+  branch_menu: "<blockquote>{e:gear_branch} <b>Выбор ветки обновления Gabriel</b>\nТекущая\
     \ ветка: <code>{current}</code></blockquote>\n<blockquote>{e:shield_branch} <b>master</b>\
     \ - стабильная\n{e:fire} <b>beta</b> - бета-версия\n{e:flash} <b>dev</b> - разработка\
     \ (нестабильная)</blockquote>"
@@ -1270,7 +1270,7 @@ quickstart:
     and remove a module from memory</b>
 
 
-    {e:tip_quickstart} <b>Elys is fully POSIX-compliant with modules from Hikka, Friendly-Telegram,
+    {e:tip_quickstart} <b>Gabriel is fully POSIX-compliant with modules from Hikka, Friendly-Telegram,
     and GeekTG, alongside its native repository.</b>
 
     '
@@ -1352,7 +1352,7 @@ $inline:
     Possible ways to fix the error:
 
 
-    1. Restart Elys: <code>{prefix}restart</code>
+    1. Restart Gabriel: <code>{prefix}restart</code>
 
 
     2. Enable inline mode for the bot: go to @BotFather, send /mybots, click Bot Settings

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_NAME="Elys"
+APP_NAME="Gabriel"
 MODULE_NAME="elys"
-REPO_URL="${ELYS_REPO_URL:-https://github.com/ZavozDevs/Elys.git}"
+REPO_URL="${ELYS_REPO_URL:-https://github.com/Mirezon/Gabriel.git}"
 VENV_DIR="${ELYS_VENV_DIR:-.venv}"
 LOG_FILE="elys-install.log"
 

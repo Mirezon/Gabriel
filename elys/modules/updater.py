@@ -17,7 +17,6 @@
 # 🔑 https://www.gnu.org/licenses/agpl-3.0.html
 
 
-import ast
 import asyncio
 import contextlib
 import errno
@@ -29,7 +28,6 @@ import sys
 import time
 import typing
 
-import aiohttp
 import git
 from elystl.tl.functions.messages import (
     GetDialogFiltersRequest,
@@ -42,9 +40,8 @@ from elystl.tl.types import (
     Message,
     TextWithEntities,
 )
-from git import GitCommandError, Repo
 
-from .. import emojis, loader, utils, version
+from .. import emojis, loader, update_git, utils, version
 from .._internal import restart
 from ..inline.types import BotInlineCall, InlineCall
 
@@ -63,21 +60,15 @@ class UpdaterMod(loader.Module):
         "name": "Updater",
         "premium_logo": "{e:gabriel_logo} Gabriel",
     }
-    _GIT_FETCH_INTERVAL = 1800
     _EMFILE_FETCH_BACKOFF = 900
 
     def __init__(self):
+        self._install_lock = asyncio.Lock()
         self._notified = None
         self._last_emfile_warning = 0.0
         self._last_git_fetch = 0.0
         self._git_fetch_backoff_until = 0.0
         self.config = loader.ModuleConfig(
-            loader.ConfigValue(
-                "GIT_ORIGIN_URL",
-                "https://github.com/Mirezon/Gabriel",
-                lambda: self.strings["origin_cfg_doc"],
-                validator=loader.validators.Link(),
-            ),
             loader.ConfigValue(
                 "disable_notifications",
                 doc=lambda: self.strings["_cfg_doc_disable_notifications"],
@@ -107,7 +98,7 @@ class UpdaterMod(loader.Module):
             else self.strings["autoupdate_off"].format(prefix=self.get_prefix())
         )
 
-        await self.inline.bot(call.answer(text, show_alert=True))
+        await call.answer(utils.remove_html(text), show_alert=True)
         await call.delete()
 
     @staticmethod
@@ -140,235 +131,127 @@ class UpdaterMod(loader.Module):
         else:
             logger.exception("Failed to build changelog")
 
-    def _format_changelog(self, commits: list[typing.Any]) -> str:
-        entries = []
-        for commit in commits[:10]:
-            message = commit.message
-            if isinstance(message, bytes):
-                message = message.decode(errors="replace")
+    def _icon(self, name):
+        return emojis.get_emoji(
+            f"gabriel_{name}", use_custom=self._client.elys_me.premium
+        )
 
-            title = message.splitlines()[0] if message.splitlines() else commit.hexsha
-            entries.append(
-                f"<b>{commit.hexsha[:7]}</b>:" f" <i>{utils.escape_html(title)}</i>"
-            )
+    def _button(self, label, icon, **kwargs):
+        emoji_id, fallback = emojis.EMOJI_REGISTRY[f"gabriel_{icon}"]
+        if self._client.elys_me.premium:
+            return {"text": label, "emoji_id": emoji_id, **kwargs}
+        return {"text": f"{fallback} {label}", **kwargs}
 
-        res = "\n".join(entries)
+    def _changes(self, state):
+        lines = [
+            "• " + utils.escape_html(title[:140])
+            for title in state.titles
+        ]
+        if state.count > len(lines):
+            lines.append(f"… ещё {state.count - len(lines)}")
+        return "\n".join(lines)
 
-        if len(commits) > 10:
-            res += self.strings["more"].format(len(commits) - 10)
-
-        return res
+    def _preview(self):
+        return update_git.preview(self._repo_root())
 
     @staticmethod
-    def _get_remote_head_commit(repo_dir: str, branch: str) -> str | None:
-        with contextlib.suppress(Exception):
-            res = subprocess.run(  # nosec B603 B607
-                ["git", "ls-remote", "--heads", "origin", branch],
-                cwd=repo_dir,
-                capture_output=True,
-                text=True,
-                timeout=15,
-                check=False,
-            )
-            if res.returncode == 0 and res.stdout.strip():
-                return res.stdout.strip().split()[0]
-        return None
+    def _repo_root():
+        return os.path.dirname(utils.get_base_dir())
 
-    def _get_update_state(
-        self,
-        force_fetch: bool = False,
-    ) -> tuple[str, str, str | typing.Literal[False]]:
-        with git.Repo() as repo:
-            target_branch = str(version.branch)
-            current = repo.head.commit.hexsha
-            now = time.monotonic()
-            needs_fetch = force_fetch
-
-            if not force_fetch and now >= self._git_fetch_backoff_until:
-                check_interval = max(60, self.config["check_interval"])
-                if now - self._last_git_fetch >= check_interval:
-                    remote_sha = self._get_remote_head_commit(
-                        repo.working_dir,
-                        target_branch,
-                    )
-                    if remote_sha and remote_sha != current:
-                        needs_fetch = True
-                    self._last_git_fetch = now
-
-            if needs_fetch:
-                logger.debug("Fetching changelog from %s", repo.remote("origin").url)
-                subprocess.run(  # nosec B603 B607
-                    ["git", "fetch", "--quiet", "origin", target_branch],
-                    cwd=repo.working_dir,
-                    timeout=60,
-                    check=False,
-                )
-                self._last_git_fetch = now
-
-            try:
-                latest = next(
-                    repo.iter_commits(f"origin/{target_branch}", max_count=1)
-                ).hexsha
-                commits = [*repo.iter_commits(f"HEAD..origin/{target_branch}")]
-                return (
-                    current,
-                    latest,
-                    self._format_changelog(commits) if commits else False,
-                )
-            except Exception:  # noqa: BLE001
-                return current, current, False
-
-    def get_changelog(self) -> str | typing.Literal[False]:
+    def get_changelog(self):
         if NO_GIT:
             return False
         try:
-            return self._get_update_state(force_fetch=True)[2]
-        except Exception as e:  # noqa: BLE001
-            self._log_git_poll_error(e)
+            return self._changes(self._preview()) or False
+        except Exception as exc:
+            self._log_git_poll_error(exc)
             return False
 
-    def get_latest(self) -> str:
+    def get_latest(self):
         if NO_GIT:
             return ""
         try:
-            with git.Repo() as repo:
-                return next(
-                    repo.iter_commits(f"origin/{version.branch}", max_count=1)
-                ).hexsha
-        except Exception:  # noqa: BLE001
+            with git.Repo(self._repo_root()) as repo:
+                return repo.commit(f"origin/{version.branch}").hexsha
+        except Exception:
             return ""
 
     async def check_for_updates(self) -> bool:
         if NO_GIT:
             return False
         try:
-            current, pending, changelog = await asyncio.to_thread(
-                self._get_update_state
-            )
-            return bool(changelog and pending != current)
-        except Exception:  # noqa: BLE001
+            if time.monotonic() - self._last_git_fetch >= self.config["check_interval"]:
+                state = await asyncio.to_thread(self._preview)
+                return bool(state.count)
+            latest = self.get_latest()
+            return bool(latest and latest != utils.get_git_hash())
+        except Exception:
             return False
 
     @loader.loop(interval=60, autostart=True)
     async def poller(self):
-        if NO_GIT:
-            return
-
         now = time.monotonic()
-        if now < self._git_fetch_backoff_until:
+        if NO_GIT or now < self._git_fetch_backoff_until:
             return
         if now - self._last_git_fetch < max(60, self.config["check_interval"]):
             return
-
+        self._last_git_fetch = now
         try:
-            current, self._pending, changelog = await asyncio.to_thread(
-                self._get_update_state
-            )
-        except Exception as e:  # noqa: BLE001
-            self._log_git_poll_error(e)
+            state = await asyncio.to_thread(self._preview)
+        except Exception as exc:
+            self._log_git_poll_error(exc)
             return
-
-        if (
-            self.config["disable_notifications"] and not self.config["autoupdate"]
-        ) or not changelog:
-            return
-
-        if (
-            self.get("ignore_permanent", False)
-            and self.get("ignore_permanent") == self._pending
+        if not state.count or state.target in (
+            self.get("ignore_permanent", False), self._notified
         ):
-            await asyncio.sleep(60)
             return
 
-        if self._pending not in {current, self._notified}:
-            if not self.config["autoupdate"]:
-                manual_update = True
-            else:
-                try:
-                    async with aiohttp.ClientSession() as session:
-                        r = await session.get(
-                            url=f"https://raw.githubusercontent.com/Mirezon/Gabriel/{version.branch}/elys/version.py",
-                            headers={"Accept": "text/plain"},
-                            timeout=aiohttp.ClientTimeout(total=10),
-                        )
-                        text = await r.text()
+        if self.config["autoupdate"] and state.small and not state.dirty:
+            # Automatic installation is an explicit setting, never a form fallback.
+            msg = await self._client.send_message(
+                self.inline.bot_username,
+                self._menu_text(state) + "\n\n<b>Автоматическое обновление</b>",
+                link_preview=False,
+            )
+            await self._install(msg, state.branch, state.current, state.target)
+            self._notified = state.target
+            return
 
-                    new_version = ""
-                    for line in text.splitlines():
-                        if line.strip().startswith("__version__"):
-                            new_version = ast.literal_eval(line.split("=")[1])
-
-                    if version.__version__[0] == new_version[0]:
-                        manual_update = False
-                    else:
-                        logger.info("Got a major update, updating manually")
-                        manual_update = True
-                except Exception:  # noqa: BLE001
-                    manual_update = True
-
-            if manual_update:
-                m = await self.inline.bot.send_photo(
-                    self.tg_id,
-                    "https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png",
-                    caption=self.strings["update_required"].format(
-                        current[:6],
-                        f'<a href="https://github.com/Mirezon/Gabriel/compare/{current[:12]}...{self._pending[:12]}">{self._pending[:6]}</a>',
-                        changelog,
-                    ),
-                    reply_markup=self._markup(),
-                )
-
-                self._notified = self._pending
-                self.set("ignore_permanent", False)
-
-                await self._delete_all_upd_messages()
-
-                self.set("upd_msg", m.message_id)
-
-            else:
-                m = await self.inline.bot.send_photo(
-                    self.tg_id,
-                    "https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png",
-                    caption=self.strings["autoupdate_notifier"].format(
-                        self._pending[:6],
-                        changelog,
-                        '<a href="https://github.com/Mirezon/Gabriel/compare/{}...{}">{}</a>'.format(
-                            current[:12],
-                            self._pending[:12],
-                            "🔎 diff",
-                        ),
-                    ),
-                )
-                await self.invoke("update", "-f", peer=self.inline.bot_username)
+        if self.config["disable_notifications"] and not self.config["autoupdate"]:
+            return
+        notification = await self.inline.bot.send_message(
+            self.tg_id,
+            self._menu_text(state),
+            disable_web_page_preview=True,
+            reply_markup=self.inline.generate_markup([[
+                self._button("Открыть меню", "download", data="gabriel/update"),
+                self._button("Пропустить", "error", data=f"gabriel/skip/{state.target}"),
+            ]]),
+        )
+        self._notified = state.target
+        await self._delete_all_upd_messages()
+        self.set("upd_msg", notification.message_id)
 
     async def _delete_all_upd_messages(self):
-        for client in self.allclients:
+        if previous := self.get("upd_msg"):
             with contextlib.suppress(Exception):
-                await client.loader.inline.bot.delete_message(
-                    client.tg_id,
-                    client.loader.db.get("Updater", "upd_msg"),
-                )
+                await self.inline.bot.delete_message(self.tg_id, previous)
 
     @loader.callback_handler()
     async def update_call(self, call: InlineCall):
-        """Process update buttons clicks"""
-        if NO_GIT:
-            await call.answer("Git is disabled. Start Gabriel without the --no-git option to enable updates.", show_alert=True)
+        """Open the confirmation menu, including for previously sent notifications."""
+        if call.sender_id != self.tg_id:
             return
-        if call.data not in {"elys/update", "elys/ignore_upd"}:
-            return
-
-        if call.data == "elys/ignore_upd":
-            self.set("ignore_permanent", self.get_latest())
-            await self.inline.bot(call.answer(self.strings["latest_disabled"]))
-            return
-
-        await self._delete_all_upd_messages()
-
-        with contextlib.suppress(Exception):
-            await call.delete()
-
-        await self.invoke("update", "-f", peer=self.inline.bot_username)
+        data = call.data or ""
+        if data in {"elys/update", "gabriel/update"}:
+            await call.answer("Открываю меню в Избранном")
+            await self.invoke("update", peer="me")
+        elif data == "elys/ignore_upd" or data.startswith("gabriel/skip/"):
+            target = self.get_latest() if data == "elys/ignore_upd" else data.split("/")[-1]
+            if target:
+                self.set("ignore_permanent", target)
+                await call.answer(self.strings["latest_disabled"], show_alert=True)
+                await call.delete()
 
     @loader.command()
     async def changelog(self, message: Message):
@@ -527,47 +410,6 @@ class UpdaterMod(loader.Module):
         await message.client.disconnect()
         restart()
 
-    async def download_common(self):
-        def _sync():
-            root_repo = os.path.dirname(utils.get_base_dir())
-            try:
-                with Repo(root_repo) as repo:
-                    origin = repo.remote("origin")
-                    logger.debug("Fetching updates from %s", origin.url)
-                    try:
-                        r = origin.pull()
-                    except GitCommandError:
-                        logger.info(
-                            "Fast-forward pull failed, resetting hard to origin/%s...",
-                            version.branch,
-                        )
-                        origin.fetch()
-                        repo.git.reset("--hard", f"origin/{version.branch}")
-                        return True
-
-                    new_commit = repo.head.commit
-                    for info in r:
-                        if info.old_commit:
-                            for d in new_commit.diff(info.old_commit):
-                                if d.b_path == "requirements.txt":
-                                    return True
-                return False
-            except git.exc.InvalidGitRepositoryError:
-                repo = Repo.init(root_repo)
-                with repo:
-                    origin = repo.create_remote("origin", self.config["GIT_ORIGIN_URL"])
-                    logger.debug("Fetching initial updates from %s", origin.url)
-                    origin.fetch()
-                    repo.create_head("master", origin.refs.master)
-                    repo.heads.master.set_tracking_branch(origin.refs.master)
-                    repo.heads.master.checkout(True)
-                return False
-
-        return await asyncio.wait_for(
-            asyncio.to_thread(_sync),
-            timeout=120,
-        )
-
     @staticmethod
     def req_common():
         # Now we have downloaded new code, install requirements
@@ -593,92 +435,137 @@ class UpdaterMod(loader.Module):
                 timeout=600,
                 capture_output=True,
             )
-        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
             logger.exception("Req install failed")
+            return False
+        return True
+
+    def _menu_text(self, state):
+        branch = utils.escape_html(state.branch)
+        lines = [
+            f"{self._icon('logo')} <b>Gabriel · Обновления</b>",
+            "",
+            f'<a href="https://github.com/Mirezon/Gabriel">Mirezon/Gabriel</a> · <code>{branch}</code>',
+            f"Установлено  <code>{state.current[:8]}</code>",
+        ]
+        if state.count:
+            lines += [
+                f"Доступно  <code>{state.target[:8]}</code>",
+                "",
+                f"{self._icon('star')} <b>Что изменилось</b> · {state.count}",
+                self._changes(state),
+            ]
+            if not state.dirty:
+                lines += ["", "После установки Gabriel перезапустится."]
+        else:
+            lines += ["", f"{self._icon('success')} Установлена последняя версия."]
+        if state.dirty:
+            lines += [
+                "",
+                f"{self._icon('warning')} Есть локальные изменения. "
+                "Сохрани их в Git и проверь обновления ещё раз.",
+            ]
+        return "\n".join(lines)
+
+    def _menu_buttons(self, state):
+        rows = []
+        if state.count and not state.dirty:
+            rows.append([self._button(
+                "Установить и перезапустить", "download",
+                callback=self.inline_update,
+                args=(state.branch, state.current, state.target),
+                style="success", force_me=True,
+            )])
+        base = "https://github.com/Mirezon/Gabriel"
+        url = (
+            f"{base}/compare/{state.current}...{state.target}"
+            if state.count else f"{base}/commit/{state.current}"
+        )
+        rows.append([self._button("Изменения на GitHub", "module", url=url)])
+        rows.append([
+            self._button("Проверить ещё раз", "search", callback=self._refresh, force_me=True),
+            self._button("Отмена" if state.count else "Закрыть", "error", action="close"),
+        ])
+        return rows
+
+    async def _show_updates(self, message, *, refresh=False):
+        if NO_GIT:
+            await utils.answer(message, "Запусти Gabriel без --no-git для проверки обновлений.")
+            return
+        try:
+            state = await asyncio.to_thread(self._preview)
+            text = self._menu_text(state)
+            buttons = self._menu_buttons(state)
+            if refresh:
+                await message.edit(text, reply_markup=buttons)
+                return
+            if self.inline.init_complete and await self.inline.form(
+                message=message, text=text, reply_markup=buttons, force_me=True,
+            ):
+                return
+            error = "Не удалось показать кнопки."
+        except update_git.UpdateError as exc:
+            error = utils.escape_html(str(exc))
+        except Exception:
+            logger.exception("Could not display Gabriel update menu")
+            error = "Не удалось открыть меню обновлений."
+        await utils.answer(
+            message,
+            f"{self._icon('warning')} {error}\nОбновление не запущено.",
+        )
 
     @loader.command()
     async def update(self, message: Message):
-        if NO_GIT:
-            await utils.answer(
-                message,
-                "<b>Git is disabled. Start Gabriel without the --no-git option to enable updates.</b>",
-            )
+        """Проверить изменения Gabriel и подтвердить установку."""
+        await self._show_updates(message)
+
+    async def _refresh(self, call: InlineCall):
+        if call.sender_id != self.tg_id:
             return
-        try:
-            args = utils.get_args_raw(message)
-            current = utils.get_git_hash() or ""
+        await call.answer("Проверяю GitHub…")
+        await self._show_updates(call, refresh=True)
 
-            def _fetch_upcoming():
-                with git.Repo() as repo:
-                    subprocess.run(  # nosec B603 B607
-                        ["git", "fetch", "--quiet", "origin", str(version.branch)],
-                        cwd=repo.working_dir,
-                        timeout=60,
-                        capture_output=True,
-                        check=False,
-                    )
-                    return next(
-                        repo.iter_commits(f"origin/{version.branch}", max_count=1)
-                    ).hexsha
+    async def inline_update(self, call: InlineCall, branch: str, current: str, target: str):
+        if call.sender_id != self.tg_id or NO_GIT or current == target:
+            return
+        await self._install(call, branch, current, target)
 
-            upcoming = await asyncio.to_thread(_fetch_upcoming)
-            if (
-                "-f" in args
-                or not self.inline.init_complete
-                or not await self.inline.form(
-                    message=message,
-                    text=(
-                        self.strings["update_confirm"].format(
-                            current, current[:8], upcoming, upcoming[:8]
-                        )
-                        if upcoming != current
-                        else self.strings["no_update"]
-                    ),
-                    reply_markup=[
-                        {
-                            "text": self.strings["btn_update"],
-                            "callback": self.inline_update,
-                            "style": "primary",
-                        },
-                        {
-                            "text": self.strings["cancel"],
-                            "action": "close",
-                            "style": "danger",
-                        },
-                    ],
+    async def _install(self, message, branch, current, target):
+        if self._install_lock.locked():
+            await utils.answer(message, "Gabriel уже устанавливает обновление.")
+            return
+        async with self._install_lock:
+            try:
+                await utils.answer(message, self.strings["downloading"], reply_markup=[])
+                requirements = await asyncio.to_thread(
+                    update_git.apply, self._repo_root(), branch, current, target
                 )
-            ):
-                raise RuntimeError("Form display failed")
-        except Exception:  # noqa: BLE001
-            await self.inline_update(message)
+            except update_git.UpdateError as exc:
+                await utils.answer(
+                    message,
+                    f"{self._icon('warning')} {utils.escape_html(str(exc))}\n"
+                    f"Повтори <code>{self.get_prefix()}update</code>.",
+                )
+                return
+            except Exception:
+                logger.exception("Could not install Gabriel update")
+                await utils.answer(message, "Ошибка при обновлении. Перезапуск отменён.")
+                return
+
+            if requirements:
+                await utils.answer(message, self.strings["installing"])
+                if not await asyncio.to_thread(self.req_common):
+                    await utils.answer(
+                        message,
+                        "Код обновлён, но зависимости не установлены. "
+                        "Проверь requirements.txt перед перезапуском.",
+                    )
+                    return
+            await self.restart_common(message)
 
     async def _git_switch_branch(self, target_branch: str) -> bool:
-        def _sync():
-            root_repo = os.path.dirname(utils.get_base_dir())
-            with git.Repo(root_repo) as repo:
-                origin = repo.remote("origin")
-                logger.info("Fetching origin for branch %s...", target_branch)
-                origin.fetch(prune=True)
-
-                target_ref = f"origin/{target_branch}"
-                if target_ref not in [ref.name for ref in origin.refs]:
-                    raise ValueError(
-                        f"Branch '{target_branch}' not found on remote origin"
-                    )
-
-                old_commit = repo.head.commit
-                repo.git.checkout("-B", target_branch, target_ref)
-                repo.git.reset("--hard", target_ref)
-                new_commit = repo.head.commit
-
-                for d in new_commit.diff(old_commit):
-                    if d.b_path == "requirements.txt":
-                        return True
-            return False
-
-        return await asyncio.wait_for(
-            asyncio.to_thread(_sync),
-            timeout=120,
+        return await asyncio.to_thread(
+            update_git.switch_branch, self._repo_root(), target_branch
         )
 
     async def _branch_same(self, call: InlineCall, b: str):
@@ -696,8 +583,8 @@ class UpdaterMod(loader.Module):
         )
         try:
             req_update = await self._git_switch_branch(target_branch)
-            if req_update:
-                self.req_common()
+            if req_update and not await asyncio.to_thread(self.req_common):
+                raise update_git.UpdateError("Не удалось установить зависимости.")
         except Exception as e:
             logger.exception("Failed to switch branch to %s", target_branch)
             await call.edit(
@@ -777,8 +664,8 @@ class UpdaterMod(loader.Module):
             )
             try:
                 req_update = await self._git_switch_branch(target)
-                if req_update:
-                    self.req_common()
+                if req_update and not await asyncio.to_thread(self.req_common):
+                    raise update_git.UpdateError("Не удалось установить зависимости.")
             except Exception as e:
                 logger.exception("Failed to switch branch to %s", target)
                 await utils.answer(
@@ -873,62 +760,11 @@ class UpdaterMod(loader.Module):
                 message, self.strings["autoupdate_off"].format(prefix=self.get_prefix())
             )
 
-    async def inline_update(
-        self,
-        msg_obj: InlineCall | Message,
-        hard: bool = False,
-    ):
-        if hard:
-            try:
-
-                def _hard_reset():
-                    root_repo = os.path.dirname(utils.get_base_dir())
-                    subprocess.run(  # nosec B603 B607
-                        ["git", "fetch", "origin", str(version.branch)],
-                        cwd=root_repo,
-                        check=False,
-                        capture_output=True,
-                    )
-                    subprocess.run(  # nosec B603 B607
-                        ["git", "reset", "--hard", f"origin/{version.branch}"],
-                        cwd=root_repo,
-                        check=False,
-                        capture_output=True,
-                    )
-
-                await asyncio.to_thread(_hard_reset)
-            except Exception:
-                logger.debug("Hard reset failed", exc_info=True)
-
-        try:
-            with contextlib.suppress(Exception):
-                msg_obj = await utils.answer(msg_obj, self.strings["downloading"])
-
-            try:
-                req_update = await self.download_common()
-            except TimeoutError:
-                logger.exception("Timed out while fetching updates from git remote")
-                return
-
-            with contextlib.suppress(Exception):
-                msg_obj = await utils.answer(msg_obj, self.strings["installing"])
-
-            if req_update:
-                self.req_common()
-
-            await self.restart_common(msg_obj)
-        except GitCommandError:
-            if not hard:
-                await self.inline_update(msg_obj, True)
-                return
-
-            logger.critical("Got update loop. Update manually via .terminal")
-
     @loader.command()
     async def source(self, message: Message):
         await utils.answer(
             message,
-            self.strings["source"].format(self.config["GIT_ORIGIN_URL"]),
+            self.strings["source"].format("https://github.com/Mirezon/Gabriel"),
         )
 
     async def client_ready(self):
@@ -943,21 +779,6 @@ class UpdaterMod(loader.Module):
 
         if not self.get("autoupdate_answered"):
             self.set("autoupdate_answered", self.get("autoupdate", False))
-
-        self._markup = lambda: self.inline.generate_markup(
-            [
-                {
-                    "text": self.strings["update"],
-                    "data": "elys/update",
-                    "style": "primary",
-                },
-                {
-                    "text": self.strings["ignore"],
-                    "data": "elys/ignore_upd",
-                    "style": "danger",
-                },
-            ]
-        )
 
         if not self.get("do_not_create", False):
             try:
@@ -1136,10 +957,11 @@ class UpdaterMod(loader.Module):
 
     async def rollback_confirm(self, call: InlineCall, number: int):
         await utils.answer(call, self.strings["rollback_process"].format(num=number))
-        utils.ensure_child_watcher()
-        await asyncio.create_subprocess_shell(
-            f"git reset --hard HEAD~{number}", stdout=asyncio.subprocess.PIPE
-        )
+        try:
+            await asyncio.to_thread(update_git.rollback, self._repo_root(), int(number))
+        except update_git.UpdateError as exc:
+            await utils.answer(call, utils.escape_html(str(exc)))
+            return
         await self.restart_common(call)
 
     def _gabriel_logo(self):

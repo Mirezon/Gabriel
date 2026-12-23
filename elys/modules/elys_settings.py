@@ -353,32 +353,11 @@ class ElysSettingsMod(loader.Module):
             reply_markup=self._get_settings_markup(),
         )
 
-    async def inline__update(
-        self,
-        call: InlineCall,
-        confirm_required: bool = False,
-    ):
-        if confirm_required:
-            await call.edit(
-                self.strings["confirm_update"],
-                reply_markup=[
-                    {
-                        "text": "🪂 Update",
-                        "callback": self.inline__update,
-                        "style": "primary",
-                    },
-                    {
-                        "text": "🚫 Cancel",
-                        "action": "close",
-                        "style": "danger",
-                    },
-                ],
-            )
+    async def inline__update(self, call: InlineCall):
+        if call.sender_id != self.tg_id:
             return
-
-        await call.answer("You userbot is being updated...", show_alert=True)
-        await call.delete()
-        await self.invoke("update", "-f", peer="me")
+        await call.answer("Открываю меню обновлений в Избранном")
+        await self.invoke("update", peer="me")
 
     async def inline__restart(
         self,
@@ -496,7 +475,6 @@ class ElysSettingsMod(loader.Module):
                     "text": self.strings["btn_update"],
                     "callback": self.inline__update,
                     "style": "primary",
-                    "args": (True,),
                 },
             ],
             [

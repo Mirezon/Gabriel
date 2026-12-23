@@ -373,7 +373,7 @@ class UpdaterMod(loader.Module):
     @loader.command()
     async def changelog(self, message: Message):
         """Shows the changelog of the last major update"""
-        path = os.path.join(os.path.dirname(__file__), "..", "..", "CHANGELOG.md")
+        path = os.path.join(os.path.dirname(utils.get_base_dir()), "CHANGELOG.md")
         with open(path, encoding="utf-8") as f:  # noqa: ASYNC230
             changelog = f.read().split("##")[1].strip()
         changelog = changelog.split("\n# ", 1)[0].strip()

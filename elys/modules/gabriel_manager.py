@@ -120,7 +120,7 @@ class GabrielManagerMod(loader.Module):
             f"<b>Команды · {len(commands)}</b>\n"
         )
         text += "  ".join(f"<code>{prefix}{escape(c[:40])}</code>" for c in commands[:16]) or "—"
-        text += f"\n\nПодробно · <code>{prefix}help {escape(key)}</code>"
+        text += f"\n\nПодробно · <code>{prefix}help {escape(self._name(mod))}</code>"
         rows = [[self._button("Показать в справке" if hidden else "Скрыть из справки",
                               "show" if hidden else "hide", *state, mod)]]
         if getattr(mod, "config", None):

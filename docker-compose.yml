@@ -1,6 +1,6 @@
 services:
   worker:
-    container_name: elys_ub
+    container_name: gabriel_ub
     build:
       context: .
     volumes:

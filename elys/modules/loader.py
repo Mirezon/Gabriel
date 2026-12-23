@@ -660,7 +660,7 @@ class LoaderMod(loader.Module):
         )
         await call.edit(
             text,
-            photo="https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/joined_jr.png",
+            photo="https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png",
         )
 
     async def install_requirements(self, requirements: list):

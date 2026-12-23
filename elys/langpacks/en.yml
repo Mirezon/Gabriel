@@ -1,5 +1,5 @@
 elys_security:
-  name: ElysSecurity
+  name: GabrielSecurity
   invalid_name: '{e:stop} <b>Invalid security group name</b>'
   no_command: 🚫 <b>Command</b> <code>{}</code> <b>not found!</b>
   permissions: 🔐 <b>Here you can configure permissions for</b> <code>{}{}</code>
@@ -199,7 +199,7 @@ elys_plugin_security:
   _cmd_doc_external: <module> - Deny full userbot access for module
   _cmd_doc_unexternal: <module> - Grant full userbot access for module
 elys_settings:
-  name: ElysSettings
+  name: GabrielSettings
   watchers: '{e:wave} <b>Watchers:</b>
 
 
@@ -235,14 +235,14 @@ elys_settings:
   do_not_suggest_subscribe: 🚫 Suggest subscribe to channel
   private_not_allowed: '{e:stop} <b>This command must be executed in chat</b>'
   nonick_warning: Warning! You enabled NoNick with default prefix! You may get muted
-    in Elys chats. Change prefix or disable NoNick!
+    in Gabriel chats. Change prefix or disable NoNick!
   reply_required: '{e:stop} <b>Reply to a message of user, which needs to be added
     to NoNick</b>'
   deauth_confirm: '⚠️ <b>This action will fully remove Gabriel from this account and
     can''t be reverted!</b>
 
 
-    <i>- Elys chats will be removed
+    <i>- Gabriel chats will be removed
 
     - Session will be terminated and removed
 
@@ -294,7 +294,7 @@ elys_settings:
 
     [-i - only incoming]'
   _cmd_doc_watchers: List current watchers
-  _cls_doc: Advanced settings for Elys Userbot
+  _cls_doc: Advanced settings for Gabriel Userbot
   core_protection_already_removed: '{e:lock_protect} <b>Core protection is already
     removed</b>'
   core_protection_already_enabled: '{e:lock_protect} <b>Core protection is already
@@ -416,7 +416,7 @@ elys_web:
     <code>{}switchacc force_insecure</code> to force.
   switch_failed: 🚫 <b>Account transfer failed:</b> <code>{}</code>
   _cmd_doc_switchacc: Transfer userbot to another Telegram account
-  name: ElysAccounts
+  name: GabrielAccounts
   _cls_doc: Inline account management
   _cmd_doc_addacc: '[user/id/reply] - Add another account through inline login'
 elys_backup:
@@ -436,10 +436,10 @@ elys_backup:
   invalid_args: 🚫 <b>Please specify the correct frequency in hours, or `0` to disable</b>
   backup_caption: '{e:hand_up} <b>This is your database backup. Do not share it with
     anyone, it contains personal information. If you need to restore it, use</b> <pre><code
-    class="language-elys">{prefix}restoredb</code></pre> <b>in response to this file.</b>'
+    class="language-gabriel">{prefix}restoredb</code></pre> <b>in response to this file.</b>'
   backupall_info: 👆 <b>This is your backup of the database and modules. Do not give
     it to anyone, it contains personal information. If you need to restore it, use</b>
-    <pre><code class="language-elys">{prefix}restoreall</code></pre> <b>in response
+    <pre><code class="language-gabriel">{prefix}restoreall</code></pre> <b>in response
     to this file.</b>
   restoring_backup: '{e:sync} <b>Restoring backup, installing dependencies and modules...</b>'
   all_restored_bot: Your full backup has been restored, restarting...
@@ -451,7 +451,7 @@ elys_backup:
 
     <b>You can restore it using:</b>
 
-    <pre><code class="language-elys">{}restoremods</code></pre>'
+    <pre><code class="language-gabriel">{}restoremods</code></pre>'
   mods_restored: '{e:sync} <b>Modules restored, restarting</b>'
   backup_sent: '{e:device} <b>Backup has been sent to the <a href={}>database chat</a></b>'
   backupall_sent: '{e:device} <b>Backup of database and modules sent to <a href={}>database
@@ -460,8 +460,7 @@ elys_backup:
     to convert it to a format suitable for Gabriel.
 
     There may be some errors in the conversion. Continue?'
-  advice_converting: You can manually replace <a>'hikka.'</a> with <a>'elys.'</a>
-    in the backup content. This is necessary for loading it.
+  advice_converting: Convert the backup for Gabriel before importing it.
   converting_db: 🔄 Converting...
   probably_zip: '{e:stop} <b>The backup from the file could not be restored. You are
     probably trying to restore a full backup (.zip or .backup). In that case, use</b>
@@ -474,7 +473,7 @@ elys_backup:
   _cmd_doc_set_backup_period: <time in hours> - Set the frequency of backups
   _cmd_doc_backupall: Creates a general backup copy (modules + database)
   _cmd_doc_restoreall: Restores a common backup (base + modules)
-  name: ElysBackup
+  name: GabrielBackup
 settings:
   name: Settings
   vds: 💎 VDS
@@ -488,7 +487,7 @@ settings:
     <pre><code class="language-shell">sudo apt update &amp;&amp; sudo apt upgrade
     -y &amp;&amp; sudo apt install git python3-pip &amp;&amp; git clone https://github.com/Mirezon/Gabriel
     &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3
-    -m elys</code></pre>
+    -m gabriel</code></pre>
 
     <i>Note: If you do not have sudo privileges, omit the corresponding part of the
     command.</i>'
@@ -504,7 +503,7 @@ settings:
     \ with the path mentioned in the message</i>\n\n⬜️ <b>Paste the command (RMB):</b>\
     \ \n<pre><code class=\"language-bash\">clear &amp;&amp; git clone https://github.com/Mirezon/Gabriel\
     \ &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
-    \ -m elys</code></pre>\n\U0001F517 <b>Where to get API_ID and API_HASH?</b>: <a\
+    \ -m gabriel</code></pre>\n\U0001F517 <b>Where to get API_ID and API_HASH?</b>: <a\
     \ href=\"https://youtu.be/DcqDA249Lhg?t=24\">Video</a>"
   userland_install: '<b>Install UserLAnd from this</b> <a href="https://play.google.com/store/apps/details?id=tech.ula">link</a>
 
@@ -520,7 +519,7 @@ settings:
     <pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
     &amp;&amp; sudo apt install python3 git python3-pip -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel
     &amp;&amp; cd Gabriel &amp;&amp; sudo pip install -r requirements.txt &amp;&amp;
-    python3 -m elys</code></pre>
+    python3 -m gabriel</code></pre>
 
 
     <b>At the end of the installation, a link will appear, follow it and enter your
@@ -535,7 +534,7 @@ settings:
     \ (Google Play version is deprecated and unsupported).\n\n2. Open Termux and run:\n\
     <pre><code class=\"language-bash\">pkg update -y &amp;&amp; pkg install git python\
     \ -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel &amp;&amp; cd Gabriel\
-    \ &amp;&amp; pip install -r requirements.txt &amp;&amp; python3 -m elys</code></pre>\n\
+    \ &amp;&amp; pip install -r requirements.txt &amp;&amp; python3 -m gabriel</code></pre>\n\
     \n3. At the end of the installation, a link will appear — follow it to authorize\
     \ via browser or log in directly in the terminal.\n\n\U0001FA90 <b>Voilà! You\
     \ have installed Gabriel on Termux.</b>"
@@ -549,11 +548,11 @@ settings:
   prefix_set: '{} <b>Command prefix updated. Use the following command to change it
     back:</b>
 
-    <pre><code class="language-elys">{newprefix}setprefix {oldprefix}</code></pre>'
+    <pre><code class="language-gabriel">{newprefix}setprefix {oldprefix}</code></pre>'
   entity_prefix_set: '{} <b>Command prefix updated for {entity_name}. Use the following
     command to change it back:</b>
 
-    <pre><code class="language-elys">{newprefix}setprefix {oldprefix} {entity_id}</code></pre>'
+    <pre><code class="language-gabriel">{newprefix}setprefix {oldprefix} {entity_id}</code></pre>'
   id_not_found_scgroup: '{e:stop} This entity does not exist in any security group.
     Therefore, adding a prefix for it is pointless'
   invalid_id_or_username: '{e:stop} Invalid id/username was given'
@@ -604,7 +603,7 @@ settings:
   elys: '{} <b>{}.{}.{}</b> <i>{}</i>
 
 
-    <b>{e:folder_elys} <b>elys-tl:</b> <i>{}</i>
+    <b>{e:folder_elys} <b>Gabriel TL:</b> <i>{}</i>
 
 
     {e:wrench} <b>Developers: {}</b>
@@ -630,7 +629,7 @@ settings:
   _cmd_doc_blacklistuser: '[user_id] - Prevent this user from running any commands'
   _cmd_doc_cleardb: Clear the entire database, effectively performing a factory reset
   _cmd_doc_delalias: <alias|-c|--clear> - Remove an alias or clear all aliases
-  _cmd_doc_elys: Get Gabriel version
+  _cmd_doc_gabrielversion: Get Gabriel version
   _cmd_doc_setprefix: <prefix> [owner] - Sets command prefix
   _cmd_doc_togglecmd: <module> <command> or <command> - Enable or disable a command
   _cmd_doc_togglemod: <module> - Enable or disable an entire module
@@ -643,12 +642,12 @@ settings:
   cmd404: '{e:magic} <b>Command not found</b>'
   mod404: '{e:stop} <b>Watcher {} not found</b>'
   rnhost: ❤️‍🔥 RnHost
-  rnhost_install: '<b>❤️‍🔥 How to install Elys on RnHost?</b>
+  rnhost_install: '<b>❤️‍🔥 How to install Gabriel on RnHost?</b>
 
 
     1. Open <a href="https://host.rooni.dev">host.rooni.dev</a>
 
-    2. Deploy 🌟 Elys Userbot
+    2. Deploy 🌟 Gabriel Userbot
 
     3. Log into your account using the provided link.'
   _cfg_rich_mode: Show Gabriel as a Rich message.
@@ -667,7 +666,7 @@ settings:
   no_aliases: '{e:stop} <b>You have no saved aliases yet</b>'
   emoji_ok: '{e:thumbup}'
 elys_config:
-  name: ElysConfig
+  name: GabrielConfig
   choose_core: '{e:gear} <b>Choose a category</b>'
   configure: '{e:gear} <b>Choose a module to configure</b>'
   configure_lib: 📦 <b>Choose a library to configure</b>
@@ -818,7 +817,7 @@ elys_config:
   _cmd_doc_config: Configure modules
   _cmd_doc_fconfig: <module_name> <property_name> <config_value> - set the config
     value for the module
-  _cls_doc: Interactive configurator for Elys Userbot
+  _cls_doc: Interactive configurator for Gabriel Userbot
   config_option_li: '{e:bullet} <code>{}</code>: {}'
   config_option_li_sub: '∟ {e:bullet} <code>{}</code>: {}'
   folder_mod_li: '{e:bullet} <b>{}</b>'
@@ -846,7 +845,7 @@ inline_stuff:
     • Hosting: {host}</blockquote>'
   restart: '{e:loading} Your Gabriel is being restarted..'
   prefix_reset: 🔀 Prefix reset!
-  _cmd_doc_ch_elys_bot: <username> - Change your Gabriel inline bot username
+  _cmd_doc_ch_gabriel_bot: <username> - Change your Gabriel inline bot username
   _cls_doc: Provides support for inline stuff
   _cmd_doc_ch_bot_token: <token> - Change inline bot token
   premium_logo: '{e:glowing_star}'
@@ -855,7 +854,7 @@ test:
   set_loglevel: '{e:point_up} <b>Please specify verbosity as an integer or string</b>'
   no_logs: "{e:point_up} <b>You don't have any logs at verbosity</b> <code>{}</code><b>.</b>"
   configping: 'Your custom text. You can use placeholders: {ping} - That''s your ping.
-    {uptime} - It''s your uptime. {ping_hint} - This is the same hint as in the elys
+    {uptime} - It''s your uptime. {ping_hint} - This is the same hint as in Gabriel
     module, it is chosen with random chance, also you can specify this hint in the
     config. You can use the {hostname} placeholder if you need the hostname of your
     server'
@@ -863,7 +862,7 @@ test:
   hint: Set a hint
   ping_emoji: Emoji that appears when ping does not increase significantly
   back: ↩️ Back
-  banner_url: 'Image for your ping, for example: https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/ping_cmd.png'
+  banner_url: 'Image for your ping, for example: https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png'
   logs_caption: '{e:star_test} <b>Gabriel logs with verbosity</b> <code>{}</code>
 
 
@@ -971,7 +970,7 @@ updater:
 
 
     <b>Updating...</b>'
-  autoupdate: '🛡 Unit Alpha also allows you to ignore updates and <b>do it automatically</b>!
+  autoupdate: '🛡 Gabriel also allows you to ignore updates and <b>do it automatically</b>!
 
 
     💫 However, major updates such as changing the global version (1.x.x -> 2.x.x)
@@ -1057,7 +1056,7 @@ help:
     {}
 
     {}'
-  offchats: '{e:grey_question} <a href="https://t.me/ElysTalk"><b>Support chat</b></a>
+  offchats: '{e:grey_question} <a href="https://github.com/Mirezon/Gabriel/issues"><b>GitHub Issues</b></a>
 
 
     {e:chat_help} <a href="https://t.me/heroku_offtop"><b>Offtop chat</b></a>
@@ -1068,12 +1067,12 @@ help:
     shown</b>'
   not_exact: '{e:point_up} <b>No exact match occured, so the closest result is shown
     instead</b>'
-  request_join: You requested link for Elys support chat
+  request_join: "https://github.com/Mirezon/Gabriel/issues"
   core_notice: "{e:point_up} <b>This is a core module. You can't unload it nor replace</b>"
   _cls_doc: Shows help for modules and commands
   _cmd_doc_help: '[module] - Show help for modules and commands'
   _cmd_doc_helphide: <module ...> - Hide or show modules in help
-  _cmd_doc_support: Show support chat link
+  _cmd_doc_support: "https://github.com/Mirezon/Gabriel/issues"
   show_preview_in_help: 'Show # meta banner in help preview [module]'
   _cfg_rich_mode: Show help as a Rich message.
   rich_core: Core modules
@@ -1152,7 +1151,7 @@ elys_info:
   _ihandle_doc_info: Send userbot info
   _cls_doc: Show userbot info
   show_preview_in_help: 'Show # meta banner preview in help [module]?'
-  name: ElysInfo
+  name: GabrielInfo
   _cfg_rich_mode: Show info as a Rich message.
   rich_info_message: "<figure><img src=\"{banner_url}\"/></figure><p><b>{gabriel_logo} Gabriel</b>  ·  v{version}  ·  {build}</p><p>Owner  {me}</p><p>Prefix  {prefix}    Python  <code>{python_ver}</code></p><p>Uptime  <code>{uptime}</code></p><p>Memory  <code>{ram_usage}</code>    CPU  <code>{cpu_usage}</code></p><p><a href=\"https://github.com/Mirezon/Gabriel\">GitHub</a>  ·  {upd}</p>"
 loader:
@@ -1221,7 +1220,7 @@ loader:
 
     <i>Please, remove one of your old bots from @BotFather and restart userbot to
     load this module</i>'
-  version_incompatible: '{e:cross} <b>This module requires Elys {}+
+  version_incompatible: '{e:cross} <b>This module requires Gabriel {}+
 
     Please, update with</b> <code>.update</code>'
   ffmpeg_required: '{e:cross} <b>This module requires FFMPEG, which is not installed</b>'
@@ -1503,8 +1502,7 @@ quickstart:
   base: '{e:star_quickstart} <b>Hello.</b> Your <b>{}</b> userbot is now installed.
 
 
-    {e:dizzy} <b>Need help?</b> Join <a href="https://t.me/ElysTalk">our support chat</a>.
-    We help <b>everyone</b>.
+    {e:dizzy} <a href="https://github.com/Mirezon/Gabriel/issues">GitHub Issues</a>
 
 
     {e:tipping_hand} <b>Quick Guide:</b>
@@ -1525,16 +1523,14 @@ quickstart:
     a module</b>
 
 
-    {e:tip_quickstart} <b>Elys supports modules from Hikka, Friendly-Telegram, and
+    {e:tip_quickstart} <b>Gabriel supports modules from Hikka, Friendly-Telegram, and
     GeekTG, as well as its own.</b>
 
     '
   language_saved: 🇬🇧 Language saved!
   language: 🇬🇧 English
   btn_support: 🥷 Support chat
-  support_chat_reason: Elys help is only available in this chat. By agreeing to join
-    the chat, you agree to the Elys federation rules and if you violate them, you
-    will be permanently banned.
+  support_chat_reason: "https://github.com/Mirezon/Gabriel/issues"
   _cls_doc: Notifies user about userbot installation
 format_helper:
   name: FormatHelper
@@ -1620,4 +1616,4 @@ $inline:
     -> Inline Mode -> On
 
 
-    3. Create a new bot: send the command <code>{prefix}ch_elys_bot</code> <@botname>'
+    3. Create a new bot: send the command <code>{prefix}ch_gabriel_bot</code> <@botname>'

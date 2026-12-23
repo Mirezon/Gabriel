@@ -809,7 +809,7 @@ class Help(loader.Module):
                     clean_url,
                     auth=tuple(auth.split(":", 1)) if auth else None,
                     timeout=10,
-                    headers={"User-Agent": "ElysUserbot/1.0"},
+                    headers={"User-Agent": "Gabriel/1.0"},
                 )
                 if not str(res.status_code).startswith("2"):
                     await utils.answer(msg, self.strings["preview_fetch_err"])

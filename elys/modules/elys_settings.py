@@ -41,9 +41,9 @@ ALL_INVOKES = [
 
 @loader.tds
 class ElysSettingsMod(loader.Module):
-    """Advanced settings for Elys Userbot"""
+    """Advanced settings for Gabriel"""
 
-    strings = {"name": "ElysSettings"}  # noqa: RUF012
+    strings = {"name": "GabrielSettings"}  # noqa: RUF012
 
     def get_watchers(self) -> tuple:
         return [

@@ -1101,15 +1101,19 @@ class Modules:
         self,
         modname: str,
     ) -> bool | Module | Library:
+        # Keep legacy module lookups working without exposing old names in menus.
+        original = modname
+        if modname.lower().startswith("elys") and not modname.lower().endswith("mod"):
+            modname = "Gabriel" + modname[4:]
         return next(
-            (lib for lib in self.libraries if lib.name.lower() == modname.lower()),
+            (lib for lib in self.libraries if lib.name.lower() == original.lower()),
             False,
         ) or next(
             (
                 mod
                 for mod in self.modules
-                if mod.__class__.__name__.lower() == modname.lower()
-                or getattr(mod, "name", "").lower() == modname.lower()
+                if mod.__class__.__name__.lower() == original.lower()
+                or getattr(mod, "name", "").lower() in (original.lower(), modname.lower())
             ),
             False,
         )

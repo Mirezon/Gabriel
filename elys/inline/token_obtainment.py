@@ -19,10 +19,11 @@
 import asyncio
 import contextlib
 import logging
-import os
-import random
+import secrets
 import re
+import string
 import typing
+from pathlib import Path
 
 from elystl.errors.rpcerrorlist import YouBlockedUserError
 from elystl.tl.functions.contacts import UnblockRequest
@@ -35,17 +36,25 @@ if typing.TYPE_CHECKING:
     from ..inline.core import InlineManager
 
 logger = logging.getLogger(__name__)
-BOT_BASE_PATTERN = re.compile(r"(\w*)_[0-9a-zA-Z]{6}_bot")
+BOT_BASE_PATTERN = re.compile(r"Gabriel_[0-9A-Z]{6}_bot", re.IGNORECASE)
 
 
 def get_bot_avatar_path():
-    from .. import main
+    return str(Path(__file__).resolve().parents[2] / "assets" / "gabriel-bot.png")
 
-    for name in ("bot_pic.png", "elys.png", "elys_banner_base.png"):
-        path = main.BASE_PATH / "assets" / name
-        if path.exists():
-            return path
-    return "https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/elys.png"
+
+async def available_username(client, preferred=None):
+    for attempt in range(6):
+        if preferred and attempt == 0:
+            username = preferred.lstrip("@")
+        else:
+            code = "".join(secrets.choice(string.ascii_uppercase + string.digits) for _ in range(6))
+            username = f"Gabriel_{code}_bot"
+        try:
+            await client.get_entity("@" + username)
+        except ValueError:
+            return "@" + username
+    raise RuntimeError("Could not find a free Gabriel bot username")
 
 
 class TokenObtainment(InlineUnit):
@@ -56,9 +65,6 @@ class TokenObtainment(InlineUnit):
             m = await conv.send_message("/newbot")
             r = await conv.get_response()
 
-            logger.debug(">> %s", m.raw_text)
-            logger.debug("<< %s", r.raw_text)
-
             if "cannot create new bots" in r.raw_text.lower() or "20" in r.raw_text:
                 prefix = self._client.loader.get_prefix()
 
@@ -68,14 +74,14 @@ class TokenObtainment(InlineUnit):
                     "You can still enable inline features with an existing"
                     " bot:\n\n"
                     "• <b>You already own a bot</b> - attach it:"
-                    f" <code>{prefix}ch_elys_bot &lt;username&gt;</code>"
+                    f" <code>{prefix}ch_gabriel_bot &lt;username&gt;</code>"
                     f" (or paste its token: <code>{prefix}ch_bot_token"
                     " &lt;token&gt;</code>).\n\n"
                     "• <b>You don't</b> - create a bot on another account"
                     " via @BotFather, then transfer it to this account"
                     " (@BotFather > <code>/mybots</code> > the bot >"
                     " <b>Transfer Ownership</b>) and run"
-                    f" <code>{prefix}ch_elys_bot &lt;username&gt;</code>"
+                    f" <code>{prefix}ch_gabriel_bot &lt;username&gt;</code>"
                     " here."
                 )
 
@@ -96,32 +102,17 @@ class TokenObtainment(InlineUnit):
             await m.delete()
             await r.delete()
 
-            from .. import main
-
-            if self._db.get("elys.inline", "custom_bot", False):
-                username = self._db.get("elys.inline", "custom_bot").strip("@")
-                username = f"@{username}"
-                try:
-                    await self._client.get_entity(username)
-                except ValueError:
-                    pass
-                else:
-                    uid = utils.rand(6)
-                    genran = "".join(random.choice(main.LATIN_MOCK))  # nosec B311
-                    username = f"@{genran}_{uid}_bot"
-            else:
-                uid = utils.rand(6)
-                genran = "".join(random.choice(main.LATIN_MOCK))  # nosec B311
-                username = f"@{genran}_{uid}_bot"
-
+            username = await available_username(
+                self._client, self._db.get("elys.inline", "custom_bot", None)
+            )
             self._token = None
 
             for msg in [
-                "🌟 Elys userbot"[:64],
+                "Gabriel",
                 username,
                 "/setinline",
                 username,
-                "user@elys:~$",
+                "Gabriel · Search",
                 "/setinlinefeedback",
                 username,
                 "Enabled",
@@ -132,14 +123,12 @@ class TokenObtainment(InlineUnit):
                 m = await conv.send_message(msg)
                 r = await conv.get_response()
 
-                logger.debug(">> %s", m.raw_text)
-                logger.debug("<< %s", r.raw_text)
-
                 if not self._token and (
                     match := re.search(r"\d{6,}:[A-Za-z0-9_-]{35}", r.raw_text)
                 ):
                     self._token = match.group(0)
                     self._db.set("elys.inline", "bot_token", self._token)
+                    self._db.set("elys.inline", "custom_bot", username.lstrip("@"))
 
                 await fw_protect()
                 await m.delete()
@@ -147,25 +136,14 @@ class TokenObtainment(InlineUnit):
 
             try:
                 await fw_protect()
-                from .. import main
-
-                if "DOCKER" in os.environ:
-                    m = await conv.send_file(
-                        "https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/elys.png"
-                    )
-                else:
-                    m = await conv.send_file(get_bot_avatar_path())
+                m = await conv.send_file(get_bot_avatar_path())
                 r = await conv.get_response()
 
                 logger.debug(">> <Photo>")
-                logger.debug("<< %s", r.raw_text)
             except Exception:  # noqa: BLE001
                 await fw_protect()
                 m = await conv.send_message("/cancel")
                 r = await conv.get_response()
-
-                logger.debug(">> %s", m.raw_text)
-                logger.debug("<< %s", r.raw_text)
 
             await fw_protect()
 
@@ -208,9 +186,6 @@ class TokenObtainment(InlineUnit):
 
             r = await conv.get_response()
 
-            logger.debug(">> %s", m.raw_text)
-            logger.debug("<< %s", r.raw_text)
-
             await fw_protect()
 
             await m.delete()
@@ -221,30 +196,21 @@ class TokenObtainment(InlineUnit):
 
                 return await self._create_bot() if create_new_if_needed else False
 
-            from .. import main
-
             for row in r.reply_markup.rows:
                 for button in row.buttons:
                     btn_text = button.text.strip("@")
 
-                    if self._db.get("elys.inline", "custom_bot", False) and (
-                        self._db.get("elys.inline", "custom_bot", False) != btn_text
-                    ):
-                        continue
-
-                    if not self._db.get("elys.inline", "custom_bot", False) and not (
-                        (match := BOT_BASE_PATTERN.fullmatch(btn_text))
-                        and match.group(1) in main.LATIN_MOCK
-                    ):
+                    custom = self._db.get("elys.inline", "custom_bot", None)
+                    if custom:
+                        if custom.lstrip("@").casefold() != btn_text.casefold():
+                            continue
+                    elif not BOT_BASE_PATTERN.fullmatch(btn_text):
                         continue
 
                     await fw_protect()
 
                     m = await conv.send_message(button.text)
                     r = await conv.get_response()
-
-                    logger.debug(">> %s", m.raw_text)
-                    logger.debug("<< %s", r.raw_text)
 
                     if revoke_token:
                         await fw_protect()
@@ -256,9 +222,6 @@ class TokenObtainment(InlineUnit):
                         m = await conv.send_message("/revoke")
                         r = await conv.get_response()
 
-                        logger.debug(">> %s", m.raw_text)
-                        logger.debug("<< %s", r.raw_text)
-
                         await fw_protect()
 
                         await m.delete()
@@ -268,9 +231,6 @@ class TokenObtainment(InlineUnit):
 
                         m = await conv.send_message(button.text)
                         r = await conv.get_response()
-
-                        logger.debug(">> %s", m.raw_text)
-                        logger.debug("<< %s", r.raw_text)
 
                     token = r.raw_text.splitlines()[1]
 
@@ -285,7 +245,7 @@ class TokenObtainment(InlineUnit):
                     for msg in [
                         "/setinline",
                         button.text,
-                        "user@elys:~$",
+                        "Gabriel · Search",
                         "/setinlinefeedback",
                         button.text,
                         "Enabled",
@@ -295,9 +255,6 @@ class TokenObtainment(InlineUnit):
                         await fw_protect()
                         m = await conv.send_message(msg)
                         r = await conv.get_response()
-
-                        logger.debug(">> %s", m.raw_text)
-                        logger.debug("<< %s", r.raw_text)
 
                         await fw_protect()
 
@@ -311,14 +268,10 @@ class TokenObtainment(InlineUnit):
                         r = await conv.get_response()
 
                         logger.debug(">> <Photo>")
-                        logger.debug("<< %s", r.raw_text)
                     except Exception:  # noqa: BLE001
                         await fw_protect()
                         m = await conv.send_message("/cancel")
                         r = await conv.get_response()
-
-                        logger.debug(">> %s", m.raw_text)
-                        logger.debug("<< %s", r.raw_text)
 
                     await fw_protect()
 
@@ -385,7 +338,7 @@ class TokenObtainment(InlineUnit):
             for msg in [
                 "/setinline",
                 username,
-                "user@elys:~$",
+                "Gabriel · Search",
                 "/setinlinefeedback",
                 username,
                 "Enabled",
@@ -393,9 +346,6 @@ class TokenObtainment(InlineUnit):
                 await fw_protect()
                 m = await conv.send_message(msg)
                 r = await conv.get_response()
-
-                logger.debug(">> %s", m.raw_text)
-                logger.debug("<< %s", r.raw_text)
 
                 await fw_protect()
 

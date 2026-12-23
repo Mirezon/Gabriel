@@ -2,10 +2,10 @@
 set -euo pipefail
 
 APP_NAME="Gabriel"
-MODULE_NAME="elys"
-REPO_URL="${ELYS_REPO_URL:-https://github.com/Mirezon/Gabriel.git}"
-VENV_DIR="${ELYS_VENV_DIR:-.venv}"
-LOG_FILE="elys-install.log"
+MODULE_NAME="gabriel"
+REPO_URL="${GABRIEL_REPO_URL:-https://github.com/Mirezon/Gabriel.git}"
+VENV_DIR="${GABRIEL_VENV_DIR:-.venv}"
+LOG_FILE="gabriel-install.log"
 
 if [ "${SUDO_USER:-}" != "" ] && command -v sudo >/dev/null 2>&1; then
 	RUN_AS_USER=(sudo -u "$SUDO_USER")
@@ -135,7 +135,7 @@ prepare_repo() {
 	fi
 
 	info "Cloning repo..."
-	rm -rf "$APP_NAME"
+	[ ! -e "$APP_NAME" ] || fail "Installation directory already exists." 3
 	"${RUN_AS_USER[@]}" git clone "$REPO_URL" "$APP_NAME" >>"$LOG_FILE" 2>&1 || fail "Clone failed." 3
 	cd "$APP_NAME"
 }
@@ -161,7 +161,7 @@ start_app() {
 }
 
 clear || true
-cat assets/download.txt
+if [ -f assets/banner.txt ]; then cat assets/banner.txt; fi
 printf "\033[3;34;40m Installing %s...\033[0m\n\n" "$APP_NAME"
 
 : >"$LOG_FILE"

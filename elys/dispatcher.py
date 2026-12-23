@@ -362,7 +362,7 @@ class CommandDispatcher:
         switch_layout = True
         with contextlib.suppress(Exception):
             if hasattr(self, "_modules") and self._modules:
-                cfg = self._modules.lookup("ElysConfig")
+                cfg = self._modules.lookup("ElysConfigMod")
                 if cfg and "switch_layout" in cfg.config:
                     switch_layout = bool(cfg.config["switch_layout"])
 

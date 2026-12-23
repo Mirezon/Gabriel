@@ -30,48 +30,17 @@ class Quickstart(loader.Module):
 
     strings = {  # noqa: RUF012
         "name": "Quickstart",
-        "support_chat_reason": (
-            "Elys help is only available in this chat. By agreeing to join the chat,"
-            " you agree to the Elys federation rules and if you violate them, you"
-            " will be permanently banned."
-        ),
     }
 
     async def client_ready(self):
         self.text = lambda: self.strings["base"].format(
             utils.get_platform_emoji()
             if self.client.elys_me.premium is True
-            else "Elys"
+            else "Gabriel"
         )
 
         try:
-            content_channel = None
-            existing_channel_id = self.db.get("elys.forums", "channel_id", None)
-
-            if existing_channel_id:
-                try:
-                    content_channel = await self.client.get_entity(existing_channel_id)
-                    logger.debug(
-                        f"Found existing content channel with ID {existing_channel_id}"
-                    )
-                except Exception as e:  # noqa: BLE001
-                    logger.warning(
-                        f"Saved channel ID {existing_channel_id} not found via get_entity ({e}), checking dialogs..."
-                    )
-                    content_channel = None
-
-            if not content_channel:
-                async for dialog in self.client.iter_dialogs():
-                    if dialog.title and "elys-userbot" in dialog.title.lower():
-                        content_channel = dialog.entity
-                        logger.debug(
-                            f"Found existing channel '{dialog.title}' with ID {dialog.entity.id}"
-                        )
-                        self.db.set("elys.forums", "channel_id", int(dialog.entity.id))
-                        break
-
-            if not content_channel:
-                content_channel = await self.db.ensure_content_channel()
+            content_channel = await self.db.ensure_content_channel()
 
             if not content_channel:
                 raise RuntimeError("Failed to get or create content channel!")
@@ -112,17 +81,17 @@ class Quickstart(loader.Module):
                 (
                     "Logs",
                     "📊 Inline logs and error reports will be stored here",
-                    5877307202888273539,
+                    5287626244895058706,
                 ),
                 (
                     "Assets",
-                    "🌆 Your Elys assets will be stored here",
-                    5877307202888273539,
+                    "🌆 Your Gabriel assets will be stored here",
+                    5285400768935935275,
                 ),
                 (
                     "Backups",
-                    "💾 Your Elys backups will be stored here",
-                    5877307202888273539,
+                    "💾 Your Gabriel backups will be stored here",
+                    5287548720735365173,
                 ),
             ]
 
@@ -151,19 +120,11 @@ class Quickstart(loader.Module):
                 "You can try solving this by leaving some channels/groups"
             )
 
-        try:
-            await self.request_join(
-                "ElysTalk",
-                self.strings["support_chat_reason"],
-            )
-        except Exception:  # noqa: BLE001
-            logger.debug("Support chat @ElysTalk is not available yet")
-
         self.mark = lambda: [
             [
                 {
-                    "text": self.strings["btn_support"],
-                    "url": "https://t.me/ElysTalk",
+                    "text": "Gabriel · GitHub",
+                    "url": "https://github.com/Mirezon/Gabriel/issues",
                 }
             ],
         ] + utils.chunks(

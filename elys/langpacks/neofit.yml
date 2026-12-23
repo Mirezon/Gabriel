@@ -1,5 +1,5 @@
 elys_security:
-  name: ElysSecurity
+  name: GabrielSecurity
   invalid_name: '{e:stop} <b>SyntaxError: Invalid identifier regex</b>'
   no_command: '🚫 <b>/bin/sh:</b> <code>{}</code> <b>: command not found</b>'
   permissions: 🔐 <b>chmod +x for</b> <code>{}{}</code>
@@ -126,7 +126,7 @@ elys_security:
   _cmd_doc_sgroupadd: <name> [uid] - usermod -aG
   _cmd_doc_sgroupdel: <name> [uid] - gpasswd -d
 elys_settings:
-  name: ElysSettings
+  name: GabrielSettings
   watchers: '{e:wave} <b>systemctl list-units --type=service:</b>
 
 
@@ -163,7 +163,7 @@ elys_settings:
   deauth_confirm: '⚠️ <b>Warning! Destructive action: purge instance!
 
 
-    <i>- rm -rf Elys chats
+    <i>- rm -rf Gabriel chats
 
     - killall session
 
@@ -323,7 +323,7 @@ elys_web:
   switch_insecure: 🚫 <b>Нет инлайна:</b> юзай <code>{}switchacc force_insecure</code>.
   switch_failed: 🚫 <b>Switch failed:</b> <code>{}</code>
   _cmd_doc_switchacc: Перенести юзербота на другой аккаунт
-  name: ElysAccounts
+  name: GabrielAccounts
   _cls_doc: Inline account manager
   _cmd_doc_addacc: '[user/id/reply] - Attach another account via inline auth'
 elys_backup:
@@ -340,9 +340,9 @@ elys_backup:
   never_bot: ✅ Cron job disabled. Enable with {prefix}set_backup_period
   invalid_args: '🚫 <b>ValueError: int expected</b>'
   backup_caption: '{e:hand_up} <b>SQL Dump. Contains PII. Restore:</b> <pre><code
-    class="language-elys">{prefix}restoredb</code></pre> <b>(stdin).</b>'
+    class="language-gabriel">{prefix}restoredb</code></pre> <b>(stdin).</b>'
   backupall_info: 👆 <b>Full System Snapshot (DB + Mods). Contains PII. Restore:</b>
-    <pre><code class="language-elys">{prefix}restoreall</code></pre> <b>(stdin).</b>
+    <pre><code class="language-gabriel">{prefix}restoreall</code></pre> <b>(stdin).</b>
   restoring_backup: '{e:sync} <b>Restoring snapshot. Installing deps and modules...</b>'
   all_restored: '{e:sync} <b>Snapshot restored. Rebooting...</b>'
   all_restored_bot: 🔄 Snapshot restored. Rebooting...
@@ -353,14 +353,14 @@ elys_backup:
 
     <b>Restore cmd:</b>
 
-    <pre><code class="language-elys">{}restoremods</code></pre>'
+    <pre><code class="language-gabriel">{}restoremods</code></pre>'
   mods_restored: '{e:sync} <b>Modules restored. Rebooting...</b>'
   backup_sent: '{e:device} <b>Dump > <a href={}>log channel</a></b>'
   backupall_sent: '{e:device} <b>Dump > <a href={}>log channel</a></b>'
   db_warning: '❗️ Migration detected (Hikka -> Gabriel). Starting conversion.
 
     Possible data corruption. Proceed?'
-  advice_converting: 'Tip: sed ''s/hikka./elys./g'' dump.json manually.'
+  advice_converting: Convert the backup for Gabriel before importing it.
   converting_db: 🔄 Migrating schema...
   probably_zip: '{e:stop} <b>Restore failed. File might be zip. Use</b> <code>{}restoreall</code><b>.</b>'
   _cls_doc: Backup & Restore Manager
@@ -371,7 +371,7 @@ elys_backup:
   _cmd_doc_set_backup_period: <hours> - crontab -e
   _cmd_doc_backupall: Make Snapshot
   _cmd_doc_restoreall: Restore Snapshot
-  name: ElysBackup
+  name: GabrielBackup
 settings:
   name: Settings
   vds: 💎 VDS
@@ -384,7 +384,7 @@ settings:
     <pre><code class="language-shell">sudo apt update &amp;&amp; sudo apt upgrade
     -y &amp;&amp; sudo apt install git python3-pip &amp;&amp; git clone https://github.com/Mirezon/Gabriel
     &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3
-    -m elys</code></pre>
+    -m gabriel</code></pre>
 
     <i>Note: Drop ''sudo'' if root.</i>'
   wsl_install: "<b>WSL Setup.</b> PowerShell (Admin): <code>wsl --install -d Ubuntu-22.04</code>\
@@ -393,7 +393,7 @@ settings:
     \ -Ss https://bootstrap.pypa.io/get-pip.py | python3</code> \n⚠️ <i>Check PATH.</i>\n\
     \n⬜️ <b>Deploy:</b> \n<pre><code class=\"language-bash\">clear &amp;&amp; git\
     \ clone https://github.com/Mirezon/Gabriel &amp;&amp; cd Gabriel &amp;&amp; pip install\
-    \ -r requirements.txt &amp;&amp; python3 -m elys</code></pre>\n\U0001F517 <b>API\
+    \ -r requirements.txt &amp;&amp; python3 -m gabriel</code></pre>\n\U0001F517 <b>API\
     \ Keys:</b> <a href=\"https://youtu.be/DcqDA249Lhg?t=24\">Tutorial</a>"
   userland_install: '<b>Get UserLAnd:</b> <a href="https://play.google.com/store/apps/details?id=tech.ula">Google
     Play</a>
@@ -410,7 +410,7 @@ settings:
     <pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
     &amp;&amp; sudo apt install python3 git python3-pip -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel
     &amp;&amp; cd Gabriel &amp;&amp; sudo pip install -r requirements.txt &amp;&amp;
-    python3 -m elys</code></pre>
+    python3 -m gabriel</code></pre>
 
 
     <b>Login via link.</b>'
@@ -421,7 +421,7 @@ settings:
     \ Store).\n\n2. <b>Run:</b>\n<pre><code class=\"language-bash\">pkg update -y\
     \ &amp;&amp; pkg install git python -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel\
     \ &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
-    \ -m elys</code></pre>\n\n3. Auth via generated link or terminal.\n\n\U0001FA90\
+    \ -m gabriel</code></pre>\n\n3. Auth via generated link or terminal.\n\n\U0001FA90\
     \ <b>Termux ready.</b>"
   too_many_args: '{e:stop} <b>Too many arguments</b>'
   blacklisted: '{e:thumbup} <b>Chat {} added to blacklist</b>'
@@ -432,10 +432,10 @@ settings:
   prefix_incorrect: '{e:stop} <b>LengthError: Prefix must be char</b>'
   prefix_set: '{} <b>Prefix updated. Revert:</b>
 
-    <pre><code class="language-elys">{newprefix}setprefix {oldprefix}</code></pre>'
+    <pre><code class="language-gabriel">{newprefix}setprefix {oldprefix}</code></pre>'
   entity_prefix_set: '{} <b>Entity Prefix updated for {entity_name}. Revert:</b>
 
-    <pre><code class="language-elys">{newprefix}setprefix {oldprefix} {entity_id}</code></pre>'
+    <pre><code class="language-gabriel">{newprefix}setprefix {oldprefix} {entity_id}</code></pre>'
   id_not_found_scgroup: '{e:stop} Entity not in sec_group. Prefix ignored.'
   invalid_id_or_username: '{e:stop} NameError: identifier not defined'
   alias_created: '{e:thumbup} <b>Alias defined. Exec with</b> <code>{}</code>'
@@ -485,7 +485,7 @@ settings:
   elys: '{} <b>v{}.{}.{}</b> <i>{}</i>
 
 
-    <b>{e:folder_elys} <b>elys-tl:</b> <i>{}</i>
+    <b>{e:folder_elys} <b>Gabriel TL:</b> <i>{}</i>
 
 
     {e:wrench} <b>Devs: {}</b>
@@ -511,7 +511,7 @@ settings:
   _cmd_doc_blacklistuser: '[user_id] - Deny exec for user'
   _cmd_doc_cleardb: Factory Reset (Flush DB)
   _cmd_doc_delalias: <alias|-c|--clear> - Unbind alias or flush all aliases
-  _cmd_doc_elys: Version info
+  _cmd_doc_gabrielversion: Version info
   _cmd_doc_setprefix: <prefix> [owner] - Set prefix
   _cmd_doc_togglecmd: <mod> <cmd> OR <cmd> - Toggle cmd
   _cmd_doc_togglemod: <mod> - Toggle whole mod
@@ -544,7 +544,7 @@ settings:
     href="https://t.me/codrago">@codrago</a>, <a href="https://t.me/gemeguardian">@gemeguardian</a></td></tr></table>
   no_aliases: '{e:stop} <b>No custom aliases configured</b>'
 elys_config:
-  name: ElysConfig
+  name: GabrielConfig
   choose_core: '{e:gear} <b>Select Category</b>'
   configure: '{e:gear} <b>Select Module</b>'
   configure_lib: 📦 <b>Select Library</b>
@@ -702,7 +702,7 @@ inline_stuff:
     • Host: {host}</blockquote>'
   restart: '{e:loading} Restarting daemon..'
   prefix_reset: 🔀 Prefix reset.
-  _cmd_doc_ch_elys_bot: <username> - Change inline bot username
+  _cmd_doc_ch_gabriel_bot: <username> - Change inline bot username
   _cls_doc: Inline Mode Handler
   _cmd_doc_ch_bot_token: <token> - Replace inline bot token
 test:
@@ -901,7 +901,7 @@ help:
     {}
 
     {}'
-  offchats: '{e:grey_question} <a href="https://t.me/ElysTalk"><b>Support</b></a>
+  offchats: '{e:grey_question} <a href="https://github.com/Mirezon/Gabriel/issues"><b>Support</b></a>
 
 
     {e:chat_help} <a href="https://t.me/heroku_offtop"><b>Offtop</b></a>
@@ -910,12 +910,12 @@ help:
     {e:loudspeaker} <a href="https://t.me/heroku_ub"><b>Channel</b></a>'
   partial_load: '{e:point_up} <b>Partial boot detected. Module list incomplete.</b>'
   not_exact: '{e:point_up} <b>Fuzzy match result.</b>'
-  request_join: Link requested
+  request_join: "https://github.com/Mirezon/Gabriel/issues"
   core_notice: '{e:point_up} <b>Kernel module. Cannot unload/replace.</b>'
   _cls_doc: Prints module and command manuals
   _cmd_doc_help: '[module] - Print help for modules and commands'
   _cmd_doc_helphide: <module ...> - Hide/show modules in help output
-  _cmd_doc_support: Print support chat link
+  _cmd_doc_support: "https://github.com/Mirezon/Gabriel/issues"
   show_preview_in_help: 'Show # meta banner in help preview [module]'
   _cfg_rich_mode: Render help as a Rich message.
   rich_core: Core modules
@@ -976,7 +976,7 @@ elys_info:
   _ihandle_doc_info: SystemInfo
   _cls_doc: System Stats
   show_preview_in_help: Display banner preview in help [module]
-  name: ElysInfo
+  name: GabrielInfo
   _cfg_rich_mode: Render info as a Rich message.
   rich_info_message: <figure><img src="{banner_url}"/></figure><p><b>{gabriel_logo} Gabriel</b></p><details><summary>Overview</summary><table><tr><th>Overview</th><th>Owner</th></tr><tr><td>【{e:user}】
     <b>Owner</b></td><td>{me}</td></tr><tr><td>【{e:bot_info}】 <b>Version</b></td><td>{version}</td></tr><tr><td>【{e:camera}】
@@ -1048,7 +1048,7 @@ loader:
   inline_init_failed: '{e:gabriel_error} <b>InlineManager Init Failed</b>
 
     <i>Clean old bots in BotFather.</i>'
-  version_incompatible: '{e:cross} <b>Version Mismatch. Req: Elys {}+
+  version_incompatible: '{e:cross} <b>Version Mismatch. Req: Gabriel {}+
 
     Update:</b> <code>.update</code>'
   ffmpeg_required: '{e:cross} <b>FFMPEG missing in PATH</b>'
@@ -1247,8 +1247,7 @@ quickstart:
     is now successfully compiled and running.
 
 
-    {e:dizzy} <b>RTFM didn''t help?</b> SSH into <a href="https://t.me/ElysTalk">our
-    support chat</a>. We provide open-source support for <b>all users</b>.
+    {e:dizzy} <a href="https://github.com/Mirezon/Gabriel/issues">GitHub Issues</a>
 
 
     {e:tipping_hand} <b>Quick Manpage (TL;DR):</b>
@@ -1277,8 +1276,7 @@ quickstart:
   language_saved: 🇬🇧 Locale saved!
   language: 🇬🇧 English
   btn_support: 🥷 Support
-  support_chat_reason: Help is only available here. Joining = agreeing to federation
-    rules. Violations lead to permanent ban.
+  support_chat_reason: "https://github.com/Mirezon/Gabriel/issues"
   _cls_doc: Installation Notification
 $validators:
   boolean: bool
@@ -1359,7 +1357,7 @@ $inline:
     -> Inline Mode -> On
 
 
-    3. Create a new bot: send the command <code>{prefix}ch_elys_bot</code> <@botname>'
+    3. Create a new bot: send the command <code>{prefix}ch_gabriel_bot</code> <@botname>'
 elys_plugin_security:
   name: HikkaPluginSecurity
   _cls_doc: Manage external module security flags

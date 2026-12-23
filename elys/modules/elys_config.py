@@ -80,7 +80,7 @@ class ElysConfigMod(loader.Module):
     """Interactive configurator for Elys Userbot"""
 
     strings = {  # noqa: RUF012
-        "name": "ElysConfig",
+        "name": "GabrielConfig",
         "_cfg_chat_input": (
             "Enter config values via regular chat message instead of inline"
             " query (experimental)"

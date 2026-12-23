@@ -126,7 +126,7 @@ class ElysSecurityMod(loader.Module):
         "user_added_to_sgroup": "{e:lock} <b>Пользователь</b> <code>{}</code> <b>добавлен в группу безопасности</b> <code>{}</code>",
         "user_not_in_sgroup": "{e:stop} <b>Пользователь</b> <code>{}</code> <b>не состоит в группе безопасности</b> <code>{}</code>",
         "user_removed_from_sgroup": "{e:lock} <b>Пользователь</b> <code>{}</code> <b>удален из группы</b> <code>{}</code>",
-        "name": "ElysSecurity",
+        "name": "GabrielSecurity",
         "cancel_btn": "🚫 Отмена",
         "confirm_btn": "👑 Подтвердить",
         "li": '{e:bullet} <b><a href="tg://user?id={}">{}</a></b>',

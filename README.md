@@ -2,7 +2,7 @@
 
 # Gabriel
 
-A modular Telegram userbot based on [Elys](https://github.com/ZavozDevs/Elys) by ZavozDevs. [Русский](README_RU.md)
+A modular Telegram userbot. [Русский](README_RU.md)
 
 ## Module manager
 
@@ -17,9 +17,17 @@ cd Gabriel
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m elys
+python -m gabriel
 ```
 
-Run as a regular user. Keep Telegram sessions and login codes private. Only install modules you trust. Use `.gabriel` for the version and source links. The Python package keeps its original name for compatibility.
+Run as a regular user. Keep Telegram sessions and login codes private. Only install modules you trust. Use `.gabriel` for the version and source links.
 
-[AGPL-3.0](LICENSE) · [Elys documentation](https://github.com/ZavozDevs/Elys/blob/master/README.md)
+## Windows
+
+```powershell
+.\start-gabriel.ps1
+```
+
+Run from a Git checkout with dependencies installed. On first setup Gabriel creates an inline bot such as `@Gabriel_A7K2Q9_bot` and a private **Gabriel · Userbot** forum with Logs, Assets and Backups topics. Each bot gets a new random code. Existing bindings are preserved.
+
+[AGPL-3.0](LICENSE) · [Credits](CREDITS.md)

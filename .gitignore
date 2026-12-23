@@ -187,3 +187,5 @@ todo.md
 
 # local tooling, not part of the bot
 tmp/
+!assets/gabriel-bot.png
+!assets/gabriel-channel.png

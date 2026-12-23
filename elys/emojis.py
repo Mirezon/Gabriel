@@ -38,14 +38,19 @@ def _load_registry() -> None:
         if not isinstance(data, dict):
             return
 
+        # Older module aliases keep their Unicode glyph unless Gabriel has matching art.
+        by_symbol = {
+            item["fallback"].replace("\ufe0f", ""): item["id"]
+            for item in data.get("gabriel", {}).values()
+        }
         for entries in data.values():
             if not isinstance(entries, dict):
                 continue
             for primary_alias, info in entries.items():
                 if not isinstance(info, dict):
                     continue
-                eid = str(info.get("id") or "")
                 fb = str(info.get("fallback") or "")
+                eid = str(info.get("id") or by_symbol.get(fb.replace("\ufe0f", ""), ""))
                 aliases = [primary_alias] + list(info.get("aliases") or [])
 
                 for a in aliases:

@@ -352,7 +352,7 @@ elys_web:
     force_insecure</code> 70 f0rc3.
   switch_failed: 🚫 <b>5w17ch 4cc0un7 f41l3d:</b> <code>{}</code>
   _cmd_doc_switchacc: 7r4n5f3r u53rb07 70 4n07h3r 73l3gr4m 4cc0un7
-  name: ElysAccounts
+  name: GabrielAccounts
   _cls_doc: 1nl1n3 4cc0un7 m4n4g3m3n7
   _cmd_doc_addacc: '[u53r/1d/r3ply] - 4dd 4n07h3r 4cc0un7 7hr0ugh 1nl1n3 l0g1n'
 elys_backup:
@@ -371,10 +371,10 @@ elys_backup:
   never_bot: ✅ I w1ll n07 m4k3 4u70 b4ckup5. C4n b3 c4nc3ll3d u51ng {prefix}set_backup_period
   invalid_args: 🚫 <b>Plz sp3c1fy 7h3 c0rr3c7 fr3qu3ncy 1n hr5, 0r `0` 2 d154bl3</b>
   backup_caption: '{e:hand_up} <b>7h15 15 ur DB b4ckup. D0 n07 sh4r3 17 w17h 4ny1,
-    17 c0n741n5 p3r50n4l 1nf0. 1f u n33d 2 r3570r3 17, u53</b> <pre><code class="language-elys">{prefix}restoredb</code></pre>
+    17 c0n741n5 p3r50n4l 1nf0. 1f u n33d 2 r3570r3 17, u53</b> <pre><code class="language-gabriel">{prefix}restoredb</code></pre>
     <b>1n r35p0n53 2 7h15 f1l3.</b>'
   backupall_info: 👆 <b>7h15 15 ur b4ckup 0f DB & m0d5. D0 n07 g1v3 17 2 4ny1, 17 c0n741n5
-    p3r50n4l 1nf0. 1f u n33d 2 r3570r3 17, u53</b> <pre><code class="language-elys">{prefix}restoreall</code></pre>
+    p3r50n4l 1nf0. 1f u n33d 2 r3570r3 17, u53</b> <pre><code class="language-gabriel">{prefix}restoreall</code></pre>
     <b>1n r35p0n53 2 7h15 f1l3.</b>
   restoring_backup: '{e:sync} <b>R3570r1ng b4ckup, 1n574ll1ng d3p5 & m0d5...</b>'
   all_restored: '{e:sync} <b>Ur full b4ckup h45 b33n r3570r3d, r3574r71ng...</b>'
@@ -386,7 +386,7 @@ elys_backup:
 
     <b>U c4n r3570r3 17 u51ng:</b>
 
-    <pre><code class="language-elys">{}restoremods</code></pre>'
+    <pre><code class="language-gabriel">{}restoremods</code></pre>'
   mods_restored: '{e:sync} <b>M0d5 r3570r3d, r3574r71ng</b>'
   backup_sent: '{e:device} <b>B4ckup h45 b33n s3n7 7o 7h3 <a href={}>d474b453 ch47</a></b>'
   backupall_sent: '{e:device} <b>B4ckup 0f th3 d4t4b453 & m0dul35 53n7 2 <a href={}>d4t4b453
@@ -395,8 +395,7 @@ elys_backup:
     2 c0nv3r7 17 2 4 f0rm47 su174bl3 4 3li5.
 
     7h3r3 m4y b3 50m3 3rr0r5 1n 7h3 c0nv3r510n. C0n71nu3?'
-  advice_converting: U c4n m4nu4lly r3pl4c3 <a>'hikka.'</a> w17h <a>'elys.'</a> 1n
-    7h3 b4ckup c0n73n7. 7h15 15 n3c3554ry 4 l04d1ng 17.
+  advice_converting: Convert the backup for Gabriel before importing it.
   converting_db: 🔄 C0nv3r71ng...
   probably_zip: '{e:stop} <b>7h3 b4ckup fr0m 7h3 f1l3 c0uld n07 b3 r3570r3d. U r pr0b4bly
     7ry1ng 2 r3570r3 4 full b4ckup (.zip 0r .backup). 1n 7h47 c453, u53</b> <code>{}restoreall</code>
@@ -409,7 +408,7 @@ elys_backup:
   _cmd_doc_set_backup_period: <time in hours> - S37 7h3 fr3qu3ncy 0f b4ckup5
   _cmd_doc_backupall: Cr34735 4 g3n3r4l b4ckup c0py (m0d5 + DB)
   _cmd_doc_restoreall: R3570r35 4 c0mm0n b4ckup (b453 + m0d5)
-  name: ElysBackup
+  name: GabrielBackup
 settings:
   name: S3771ng5
   vds: 💎 VDS
@@ -422,7 +421,7 @@ settings:
     <pre><code class="language-shell">sudo apt update &amp;&amp; sudo apt upgrade
     -y &amp;&amp; sudo apt install git python3-pip &amp;&amp; git clone https://github.com/Mirezon/Gabriel
     &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3
-    -m elys</code></pre>
+    -m gabriel</code></pre>
 
     <i>N073: 1f u d0 n07 h4v3 sudo pr1v5, 0m17 7h3 c0rr35p0nd1ng p4r7 0f 7h3 cmd.</i>'
   wsl_install: "<b>D0wnl04d WSL.</b> 2 d0 7h15, 0p3n P0w3rSh3ll 45 4dm1n & 7yp3 <code>wsl\
@@ -436,7 +435,7 @@ settings:
     \ w17h 7h3 p47h m3n710n3d 1n 7h3 m5g</i>\n\n⬜️ <b>P4573 7h3 cmd (RMB):</b> \n\
     <pre><code class=\"language-bash\">clear &amp;&amp; git clone https://github.com/Mirezon/Gabriel\
     \ &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
-    \ -m elys</code></pre>\n\U0001F517 <b>Wh3r3 2 g37 API_ID & API_HASH?</b>: <a href=\"\
+    \ -m gabriel</code></pre>\n\U0001F517 <b>Wh3r3 2 g37 API_ID & API_HASH?</b>: <a href=\"\
     https://youtu.be/DcqDA249Lhg?t=24\">V1d30</a>"
   userland_install: '<b>1n574ll Us3rL4nd fr0m 7h15</b> <a href="https://play.google.com/store/apps/details?id=tech.ula">l1nk</a>
 
@@ -452,7 +451,7 @@ settings:
     <pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
     &amp;&amp; sudo apt install python3 git python3-pip -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel
     &amp;&amp; cd Gabriel &amp;&amp; sudo pip install -r requirements.txt &amp;&amp;
-    python3 -m elys</code></pre>
+    python3 -m gabriel</code></pre>
 
 
     <b>47 7h3 3nd 0f 7h3 1n574ll, 4 l1nk w1ll 4pp34r, f0ll0w 17 & 3n73r ur 4cc d3741l5
@@ -467,7 +466,7 @@ settings:
     \ (G00gl3 Pl4y v3r 15 d3pr3c473d).\n\n2. 0p3n T3rmux & run:\n<pre><code class=\"\
     language-bash\">pkg update -y &amp;&amp; pkg install git python -y &amp;&amp;\
     \ git clone https://github.com/Mirezon/Gabriel &amp;&amp; cd Gabriel &amp;&amp; pip\
-    \ install -r requirements.txt &amp;&amp; python3 -m elys</code></pre>\n\n3. 47\
+    \ install -r requirements.txt &amp;&amp; python3 -m gabriel</code></pre>\n\n3. 47\
     \ 7h3 3nd 0f 7h3 1n574ll, 4 l1nk w1ll 4pp34r — f0ll0w 17 2 l0g1n v14 br0w53r 0r\
     \ 4u7h 1n 73rm1n4l.\n\n\U0001FA90 <b>V01là! U h4v3 1n574ll3d 3li5 1n T3rmux.</b>"
   too_many_args: '{e:stop} <b>2 m4ny 4rg5</b>'
@@ -479,11 +478,11 @@ settings:
   prefix_incorrect: '{e:stop} <b>Pr3f1x mu57 b3 1 symb0l 1n l3ng7h</b>'
   prefix_set: '{} <b>Cmd pr3f1x upd473d. U53 7h3 f0ll0w1ng cmd 2 ch4ng3 17 b4ck:</b>
 
-    <pre><code class="language-elys">{newprefix}setprefix {oldprefix}</code></pre>'
+    <pre><code class="language-gabriel">{newprefix}setprefix {oldprefix}</code></pre>'
   entity_prefix_set: '{} <b>Cmd pr3f1x upd473d 4 {entity_name}. U53 7h3 f0ll0w1ng
     cmd 2 ch4ng3 17 b4ck:</b>
 
-    <pre><code class="language-elys">{newprefix}setprefix {oldprefix} {entity_id}</code></pre>'
+    <pre><code class="language-gabriel">{newprefix}setprefix {oldprefix} {entity_id}</code></pre>'
   id_not_found_scgroup: '{e:stop} 7h15 3n717y d035 n07 3x157 1n 4ny s3c gr0up. 7h3r3f0r3,
     4dd1ng 4 pr3f1x 4 17 15 p01n7l355'
   invalid_id_or_username: '{e:stop} 1nv4l1d id/username w45 g1v3n'
@@ -534,7 +533,7 @@ settings:
   elys: '{} <b>{}.{}.{}</b> <i>{}</i>
 
 
-    <b>{e:folder_elys} <b>elys-tl:</b> <i>{}</i>
+    <b>{e:folder_elys} <b>Gabriel TL:</b> <i>{}</i>
 
 
     {e:wrench} <b>D3v5: {}</b>
@@ -560,7 +559,7 @@ settings:
   _cmd_doc_blacklistuser: '[user_id] - Pr3v3n7 7h15 u53r fr0m runn1ng 4ny cmd5'
   _cmd_doc_cleardb: Cl34r 7h3 3n71r3 DB, 3ff3c71v3ly p3rf0rm1ng 4 f4c70ry r3537
   _cmd_doc_delalias: <4l145|-c|--clear> - R3m0v3 4n 4l145 0r 4ll 4l14535
-  _cmd_doc_elys: G37 3li5 v3r510n
+  _cmd_doc_gabrielversion: G37 3li5 v3r510n
   _cmd_doc_setprefix: <prefix> [owner] - S375 cmd pr3f1x
   _cmd_doc_togglecmd: <m0dul3> <cmd> 0r <cmd> - 3n4bl3/d154bl3 cmd
   _cmd_doc_togglemod: <m0dul3> - 3n4bl3/d154bl3 wh0l3 m0dul3
@@ -761,7 +760,7 @@ inline_stuff:
     • H0571ng: {host}</blockquote>'
   restart: '{e:loading} Ur Gabriel 15 b31ng r3574r73d..'
   prefix_reset: 🔀 Pr3f1x r3537!
-  _cmd_doc_ch_elys_bot: <username> - Ch4ng3 ur 3li5 1nl1n3 b07 u53rn4m3
+  _cmd_doc_ch_gabriel_bot: <username> - Ch4ng3 ur 3li5 1nl1n3 b07 u53rn4m3
   _cls_doc: Pr0v1d35 supp0r7 4 1nl1n3 57uff
   _cmd_doc_ch_bot_token: <70k3n> - Ch4ng3 1nl1n3 b07 70k3n
 test:
@@ -776,7 +775,7 @@ test:
   hint: S37 4 h1n7
   ping_emoji: 3m0j1 7h47 4pp34r5 wh3n p1ng d035 n07 1ncr3453 51gn1f1c4n7ly
   back: ↩️ B4ck
-  banner_url: '1m4g3 4 ur p1ng, e.g.: https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/ping_cmd.png'
+  banner_url: '1m4g3 4 ur p1ng, e.g.: https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png'
   logs_caption: '{e:star_test} <b>3li5 l0g5 w17h v3rb0517y</b> <code>{}</code>
 
 
@@ -966,7 +965,7 @@ help:
     {}
 
     {}'
-  offchats: '{e:grey_question} <a href="https://t.me/ElysTalk"><b>Supp0r7 ch47</b></a>
+  offchats: '{e:grey_question} <a href="https://github.com/Mirezon/Gabriel/issues"><b>Supp0r7 ch47</b></a>
 
 
     {e:chat_help} <a href="https://t.me/heroku_offtop"><b>0ff70p ch47</b></a>
@@ -977,13 +976,13 @@ help:
     sh0wn</b>'
   not_exact: '{e:point_up} <b>N0 3x4c7 m47ch 0ccur3d, 50 7h3 cl05357 r35ul7 15 sh0wn
     1n5734d</b>'
-  request_join: U r3qu3573d l1nk 4 3li5 supp0r7 ch47
+  request_join: "https://github.com/Mirezon/Gabriel/issues"
   core_notice: "{e:point_up} <b>7h15 15 4 c0r3 m0dul3. U c4n'7 unl04d 17 n0r r3pl4c3</b>"
   show_preview_in_help: '5h0w # m374 b4nn3r 1n h3lp pr3v13w [m0dul3]'
   _cls_doc: 5h0w5 h3lp f0r m0dul35 4nd c0mm4nd5
   _cmd_doc_help: '[m0dul3] - 5h0w h3lp f0r m0dul35 4nd c0mm4nd5'
   _cmd_doc_helphide: <m0dul3 ...> - h1d3 0r 5h0w m0dul35 1n h3lp
-  _cmd_doc_support: 5h0w 5upp0r7 ch47 l1nk
+  _cmd_doc_support: "https://github.com/Mirezon/Gabriel/issues"
   _cfg_rich_mode: 5h0w h3lp 45 4 R1ch m3554g3.
   rich_core: C0r3 m0dul35
   rich_modules: M0dul35
@@ -1055,7 +1054,7 @@ elys_info:
   _cmd_doc_setinfo: <text> - Ch4ng3 73x7 1n .info
   _ihandle_doc_info: S3nd u53rb07 1nf0
   _cls_doc: Sh0w u53rb07 1nf0
-  name: ElysInfo
+  name: GabrielInfo
   _cfg_rich_mode: 5h0w 1nf0 45 4 R1ch m3554g3.
   rich_info_message: <figure><img src="{banner_url}"/></figure><p><b>{gabriel_logo} Gabriel</b></p><details><summary>0v3rv13w</summary><table><tr><th>0v3rv13w</th><th>0wn3r</th></tr><tr><td>【{e:user}】
     <b>0wn3r</b></td><td>{me}</td></tr><tr><td>【{e:bot_info}】 <b>V3r5i0n</b></td><td>{version}</td></tr><tr><td>【{e:camera}】
@@ -1344,8 +1343,7 @@ quickstart:
   base: '{e:star_quickstart} <b>H3110.</b> Y0ur <b>{}</b> us3rb0t 15 n0w 1n5t4113d.
 
 
-    {e:dizzy} <b>N33d h31p?</b> J01n <a href="https://t.me/ElysTalk">0ur 5upp0rt ch4t</a>.
-    W3 h31p <b>3v3ry0n3</b>.
+    {e:dizzy} <a href="https://github.com/Mirezon/Gabriel/issues">GitHub Issues</a>
 
 
     {e:tipping_hand} <b>Qu1ck Gu1d3:</b>
@@ -1373,8 +1371,7 @@ quickstart:
   language_saved: 🇬🇧 L4ngu4g3 54v3d!
   language: 🇬🇧 3ngl15h
   btn_support: 🥷 Supp0r7 ch47
-  support_chat_reason: Elys h3lp 15 0nly 4v41l4bl3 1n 7h15 ch47. By 4gr331ng 70 j01n,
-    u 4gr33 70 Gabriel f3d3r4710n rul35, v10l4710n = p3rm b4n.
+  support_chat_reason: "https://github.com/Mirezon/Gabriel/issues"
   _cls_doc: N071f135 u53r 4b0u7 u53rb07 1n574ll4710n
 $validators:
   boolean: b00l34n
@@ -1455,7 +1452,7 @@ $inline:
     -> 1NL1N3 M0D3 -> 0N
 
 
-    3. CR34T3 4 N3W B07: 53ND 7H3 C0MM4ND <code>{prefix}ch_elys_bot</code> <@B07N4M3>'
+    3. CR34T3 4 N3W B07: 53ND 7H3 C0MM4ND <code>{prefix}ch_gabriel_bot</code> <@B07N4M3>'
 elys_plugin_security:
   name: HikkaPluginSecurity
   _cls_doc: M4n4g3 3x73rn4l m0dul3 53cur17y 0v3rr1d35

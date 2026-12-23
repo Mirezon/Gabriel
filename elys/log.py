@@ -326,7 +326,7 @@ class TelegramLogsHandler(logging.Handler):
                     allmods.logchat,
                     "Logs",
                     "📊 Inline logs and error reports will be stored here",
-                    5877307202888273539,
+                    5287626244895058706,
                 )
                 topic_id = topic.id
             except Exception as e:  # noqa: BLE001
@@ -413,7 +413,7 @@ class TelegramLogsHandler(logging.Handler):
                     logfile = io.BytesIO(
                         "".join(self._queue[client_id]).encode("utf-8")
                     )
-                    logfile.name = "elys-logs.txt"
+                    logfile.name = "gabriel-logs.txt"
                     logfile.seek(0)
                     await self._mods[client_id].inline.bot.send_document(
                         self._mods[client_id].logchat,

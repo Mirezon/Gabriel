@@ -45,13 +45,13 @@ def _dump_json(obj: object) -> bytes:
 class ElysBackupMod(loader.Module):
     """Handles database and modules backups"""
 
-    strings = {"name": "ElysBackup"}  # noqa: RUF012
+    strings = {"name": "GabrielBackup"}  # noqa: RUF012
 
     async def client_ready(self):
         if not self.get("period"):
             await self.inline.bot.send_photo(
                 self.tg_id,
-                photo="https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/unit_alpha.png",
+                photo="https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png",
                 caption=self.strings["period"],
                 reply_markup=self.inline.generate_markup(
                     utils.chunks(
@@ -172,8 +172,8 @@ class ElysBackupMod(loader.Module):
                 db=self._db,
                 peer=self._content_channel_id,
                 title="Backups",
-                description="💾 Your Elys backups will be stored here",
-                icon_emoji_id=5877307202888273539,
+                description="💾 Your Gabriel backups will be stored here",
+                icon_emoji_id=5287548720735365173,
             )
             return topic.id
         except Exception as e:  # noqa: BLE001
@@ -297,7 +297,7 @@ class ElysBackupMod(loader.Module):
         except loader.StopLoop:
             raise
         except Exception:
-            logger.exception("ElysBackup failed")
+            logger.exception("GabrielBackup failed")
             await asyncio.sleep(60)
 
     @loader.callback_handler()
@@ -625,7 +625,7 @@ class ElysBackupMod(loader.Module):
             z.writestr("db.json", db.getvalue())
             z.writestr("mods.zip", mods.getvalue())
 
-        archive.name = f"elys-{datetime.datetime.now(tz=datetime.timezone.utc):%d-%m-%Y-%H-%M}.backup"
+        archive.name = f"gabriel-{datetime.datetime.now(tz=datetime.timezone.utc):%d-%m-%Y-%H-%M}.backup"
 
         if not getattr(self, "_content_channel_id", None):
             self._content_channel_id = await utils.wait_for_content_channel(self._db)

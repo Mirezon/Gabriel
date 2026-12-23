@@ -1,5 +1,5 @@
 elys_security:
-  name: ElysSecurity
+  name: GabrielSecurity
   invalid_name: '{e:stop} <b>無効なセキュリティグループ名です</b>'
   no_command: 🚫 <b>コマンド</b> <code>{}</code> <b>は見つかりませんでした！</b>
   permissions: 🔐 <b>ここでは</b> <code>{}{}</code> <b>の権限を設定できます</b>
@@ -138,7 +138,7 @@ elys_security:
   _cmd_doc_sgroupadd: <name> [user or reply] - ユーザーをセキュリティグループに追加します
   _cmd_doc_sgroupdel: <name> [user or reply] - ユーザーをセキュリティグループから削除します
 elys_settings:
-  name: ElysSettings
+  name: GabrielSettings
   watchers: '{e:wave} <b>ウォッチャー:</b>
 
 
@@ -228,7 +228,7 @@ elys_settings:
 
     [-i - 受信のみ]'
   _cmd_doc_watchers: 現在のウォッチャーを一覧表示します
-  _cls_doc: Elys Userbot の詳細設定
+  _cls_doc: Gabriel Userbot の詳細設定
   core_protection_already_removed: '{e:lock_protect} <b>コア保護は既に解除されています</b>'
   core_protection_already_enabled: '{e:lock_protect} <b>コア保護は既に設定されています</b>'
   core_protection_confirm: '⚠️ <b>よくお読みください！</b>
@@ -336,7 +336,7 @@ elys_web:
     force_insecure</code> と入力してください。
   switch_failed: 🚫 <b>アカウント移行に失敗しました:</b> <code>{}</code>
   _cmd_doc_switchacc: Userbotを別のTelegramアカウントへ移行する
-  name: ElysAccounts
+  name: GabrielAccounts
   _cls_doc: インラインアカウント管理
   _cmd_doc_addacc: '[user/id/reply] - インラインログインで別アカウントを追加'
 elys_backup:
@@ -354,9 +354,9 @@ elys_backup:
   never_bot: ✅ 自動バックアップは行いません。{prefix}set_backup_period を使用してキャンセルできます
   invalid_args: 🚫 <b>正しい頻度を時間単位で指定するか、無効にする場合は `0` を指定してください</b>
   backup_caption: '{e:hand_up} <b>これはデータベースのバックアップです。個人情報が含まれているため、誰とも共有しないでください。復元する必要がある場合は、このファイルへの返信として</b>
-    <pre><code class="language-elys">{prefix}restoredb</code></pre> <b>を使用してください。</b>'
+    <pre><code class="language-gabriel">{prefix}restoredb</code></pre> <b>を使用してください。</b>'
   backupall_info: 👆 <b>これはデータベースとモジュールのバックアップです。個人情報が含まれているため、誰にも渡さないでください。復元する必要がある場合は、このファイルへの返信として</b>
-    <pre><code class="language-elys">{prefix}restoreall</code></pre> <b>を使用してください。</b>
+    <pre><code class="language-gabriel">{prefix}restoreall</code></pre> <b>を使用してください。</b>
   restoring_backup: '{e:sync} <b>バックアップを復元し、依存関係とモジュールをインストールしています...</b>'
   all_restored: '{e:sync} <b>完全バックアップが復元されました。再起動しています...</b>'
   all_restored_bot: 🔄 完全バックアップが復元されました。再起動しています...
@@ -367,14 +367,14 @@ elys_backup:
 
     <b>以下を使用して復元できます:</b>
 
-    <pre><code class="language-elys">{}restoremods</code></pre>'
+    <pre><code class="language-gabriel">{}restoremods</code></pre>'
   mods_restored: '{e:sync} <b>モジュールが復元されました。再起動します</b>'
   backup_sent: '{e:device} <b>バックアップは<a href={}>データベースチャット</a>に送信されました</b>'
   backupall_sent: '{e:device} <b>データベースとモジュールのバックアップが<a href={}>「データベースチャット」</a>に送信されました</b>'
   db_warning: '❗️ Hikka バックアップが検出されました。続行すると、ユーザーボットは Gabriel に適した形式への変換を<b>試行</b>します。
 
     変換中にエラーが発生する可能性があります。続行しますか？'
-  advice_converting: バックアップコンテンツ内の <a>'hikka.'</a> を <a>'elys.'</a> に手動で置換できます。これは読み込みに必要です。
+  advice_converting: まずバックアップを Gabriel 用に変換してください。
   converting_db: 🔄 変換中...
   probably_zip: '{e:stop} <b>ファイルからのバックアップを復元できませんでした。おそらく完全バックアップ (.zip または .backup)
     を復元しようとしています。その場合は、ファイルへの返信として</b> <code>{}restoreall</code> <b>を使用してください。</b>'
@@ -386,7 +386,7 @@ elys_backup:
   _cmd_doc_set_backup_period: <時間単位> - バックアップの頻度を設定します
   _cmd_doc_backupall: 一般的なバックアップコピー（モジュール + データベース）を作成します
   _cmd_doc_restoreall: 共通バックアップ（ベース + モジュール）を復元します
-  name: ElysBackup
+  name: GabrielBackup
 settings:
   name: Settings
   vds: 💎 VDS
@@ -399,7 +399,7 @@ settings:
     <pre><code class="language-shell">sudo apt update &amp;&amp; sudo apt upgrade
     -y &amp;&amp; sudo apt install git python3-pip &amp;&amp; git clone https://github.com/Mirezon/Gabriel
     &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3
-    -m elys</code></pre>
+    -m gabriel</code></pre>
 
     <i>注: sudo 権限がない場合は、コマンドの該当部分を省略してください。</i>'
   wsl_install: "<b>WSL をダウンロードします。</b> これを行うには、PowerShell を管理者として開き、<code>wsl --install\
@@ -412,7 +412,7 @@ settings:
     \ をメッセージに記載されているパスに置き換えてください</i>\n\n⬜️ <b>コマンドを貼り付けます (右クリック):</b> \n<pre><code\
     \ class=\"language-bash\">clear &amp;&amp; git clone https://github.com/Mirezon/Gabriel\
     \ &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
-    \ -m elys</code></pre>\n\U0001F517 <b>API_ID と API_HASH はどこで入手できますか？</b>: <a href=\"\
+    \ -m gabriel</code></pre>\n\U0001F517 <b>API_ID と API_HASH はどこで入手できますか？</b>: <a href=\"\
     https://youtu.be/DcqDA249Lhg?t=24\">ビデオ</a>"
   userland_install: '<b>UserLAnd をこの</b> <a href="https://play.google.com/store/apps/details?id=tech.ula">リンク</a><b>からインストールします</b>
 
@@ -428,7 +428,7 @@ settings:
     <pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
     &amp;&amp; sudo apt install python3 git python3-pip -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel
     &amp;&amp; cd Gabriel &amp;&amp; sudo pip install -r requirements.txt &amp;&amp;
-    python3 -m elys</code></pre>
+    python3 -m gabriel</code></pre>
 
 
     <b>インストールの最後にリンクが表示されるので、それに従ってアカウント情報を入力し、ログインします。
@@ -442,7 +442,7 @@ settings:
     \ (Google Play 版は非推奨です)。\n\n2. Termux を開き、次のコマンドを入力します:\n<pre><code class=\"language-bash\"\
     >pkg update -y &amp;&amp; pkg install git python -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel\
     \ &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
-    \ -m elys</code></pre>\n\n3. インストールの最後にリンクが表示されるので、それに従ってブラウザでログインするか、ターミナルで認証します。\n\
+    \ -m gabriel</code></pre>\n\n3. インストールの最後にリンクが表示されるので、それに従ってブラウザでログインするか、ターミナルで認証します。\n\
     \n\U0001FA90 <b>これで Termux に Gabriel がインストールされました。</b>"
   too_many_args: '{e:stop} <b>引数が多すぎます</b>'
   blacklisted: '{e:thumbup} <b>チャット {} をユーザーボットのブラックリストに追加しました</b>'
@@ -453,10 +453,10 @@ settings:
   prefix_incorrect: '{e:stop} <b>プレフィックスの長さは1文字である必要があります</b>'
   prefix_set: '{} <b>コマンドプレフィックスが更新されました。元に戻すには以下のコマンドを使用してください:</b>
 
-    <pre><code class="language-elys">{newprefix}setprefix {oldprefix}</code></pre>'
+    <pre><code class="language-gabriel">{newprefix}setprefix {oldprefix}</code></pre>'
   entity_prefix_set: '{} <b>{entity_name} 用のコマンドプレフィックスが更新されました。元に戻すには以下のコマンドを使用してください:</b>
 
-    <pre><code class="language-elys">{newprefix}setprefix {oldprefix} {entity_id}</code></pre>'
+    <pre><code class="language-gabriel">{newprefix}setprefix {oldprefix} {entity_id}</code></pre>'
   id_not_found_scgroup: '{e:stop} このエンティティはいずれのセキュリティグループにも存在しません。したがって、プレフィックスを追加しても意味がありません'
   invalid_id_or_username: '{e:stop} 無効な id/username が指定されました'
   alias_created: '{e:thumbup} <b>エイリアスが作成されました。</b> <code>{}</code> <b>でアクセスできます</b>'
@@ -506,7 +506,7 @@ settings:
   elys: '{} <b>{}.{}.{}</b> <i>{}</i>
 
 
-    <b>{e:folder_elys} <b>elys-tl:</b> <i>{}</i>
+    <b>{e:folder_elys} <b>Gabriel TL:</b> <i>{}</i>
 
 
     {e:wrench} <b>開発者: {}</b>
@@ -532,7 +532,7 @@ settings:
   _cmd_doc_blacklistuser: '[user_id] - このユーザーによるコマンド実行を禁止します'
   _cmd_doc_cleardb: データベース全体をクリアし、事実上のファクトリーリセットを実行します
   _cmd_doc_delalias: <alias|-c|--clear> - エイリアスまたはすべてのエイリアスを削除します
-  _cmd_doc_elys: Gabriel バージョンを取得します
+  _cmd_doc_gabrielversion: Gabriel バージョンを取得します
   _cmd_doc_setprefix: <prefix> [owner] - コマンドプレフィックスを設定します
   _cmd_doc_togglecmd: <module> <command> または <command> - コマンドを有効化/無効化します
   _cmd_doc_togglemod: <module> - モジュール全体を有効化/無効化します
@@ -544,15 +544,15 @@ settings:
   cmd404: '{e:magic} <b>コマンドが見つかりません</b>'
   mod404: '{e:stop} <b>ウォッチャー {} が見つかりません</b>'
   rnhost: ❤️‍🔥 RnHost
-  rnhost_install: '<b>❤️‍🔥 RnHost に Elys をインストールするには？</b>
+  rnhost_install: '<b>❤️‍🔥 RnHost に Gabriel をインストールするには？</b>
 
 
     1. <a href="https://host.rooni.dev">host.rooni.dev</a> にアクセスします
 
-    2. 🌟 Elys Userbot をデプロイします
+    2. 🌟 Gabriel Userbot をデプロイします
 
     3. 提供されたリンクからアカウントにログインします。'
-  _cfg_rich_mode: ElysをRichメッセージで表示
+  _cfg_rich_mode: GabrielをRichメッセージで表示
   rich_elys_message: <figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table
     bordered><tr><th>コンポーネント</th><th>現在のリリース</th></tr><tr><td><b>バージョン</b></td><td><code>{version}</code></td></tr><tr><td><b>ビルド</b></td><td>{build}</td></tr><tr><td><b>Gabriel
     TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>APIレイヤー</b></td><td><code>{layer}</code></td></tr><tr><td><b>現在のユーザー</b></td><td><code>{current_user}</code></td></tr><tr><td><b>開発者</b></td><td><a
@@ -563,7 +563,7 @@ settings:
     href="https://t.me/codrago">@codrago</a>, <a href="https://t.me/gemeguardian">@gemeguardian</a></td></tr></table>
   no_aliases: '{e:stop} <b>保存されたエイリアスはまだありません</b>'
 elys_config:
-  name: ElysConfig
+  name: GabrielConfig
   choose_core: '{e:gear} <b>カテゴリを選択してください</b>'
   configure: '{e:gear} <b>設定するモジュールを選択してください</b>'
   configure_lib: 📦 <b>設定するライブラリを選択してください</b>
@@ -702,7 +702,7 @@ elys_config:
   cancel_btn: 🚫 キャンセル
   _cmd_doc_config: モジュールを設定します
   _cmd_doc_fconfig: <module_name> <property_name> <config_value> - モジュールの設定値を設定します
-  _cls_doc: Elys Userbot 用のインタラクティブな設定ツール
+  _cls_doc: Gabriel Userbot 用のインタラクティブな設定ツール
 inline_stuff:
   name: InlineStuff
   bot_username_invalid: '{e:stop} <b>指定されたボットのユーザー名が無効です。</b> <code>bot</code> <b>で終わり、少なくとも4文字以上である必要があります</b>'
@@ -723,7 +723,7 @@ inline_stuff:
     • ホスティング: {host}</blockquote>'
   restart: '{e:loading} Gabriel を再起動しています...'
   prefix_reset: 🔀 プレフィックスをリセットしました！
-  _cmd_doc_ch_elys_bot: <username> - Gabriel インラインボットのユーザー名を変更します
+  _cmd_doc_ch_gabriel_bot: <username> - Gabriel インラインボットのユーザー名を変更します
   _cls_doc: インライン機能のサポートを提供します
   _cmd_doc_ch_bot_token: <token> - インラインボットのトークンを変更
 test:
@@ -736,7 +736,7 @@ test:
   hint: ヒントを設定
   ping_emoji: Ping が大幅に増加しない場合に表示される絵文字
   back: ↩️ 戻る
-  banner_url: 'Ping 用の画像。例: https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/ping_cmd.png'
+  banner_url: 'Ping 用の画像。例: https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png'
   logs_caption: '{e:star_test} <b>詳細レベル</b> <code>{}</code> <b>の Gabriel ログ</b>
 
 
@@ -838,7 +838,7 @@ updater:
 
 
     <b>アップデート中...</b>'
-  autoupdate: '🛡 Unit Alpha では、アップデートを無視して<b>自動的に行う</b>こともできます！
+  autoupdate: '🛡 Gabriel では、アップデートを無視して<b>自動的に行う</b>こともできます！
 
 
     💫 ただし、グローバルバージョンの変更（1.x.x -> 2.x.x）などのメジャーアップデートは自動アップデートでは無視されるため、手動でアップデートする必要があります'
@@ -922,7 +922,7 @@ help:
     {}
 
     {}'
-  offchats: '{e:grey_question} <a href="https://t.me/ElysTalk"><b>サポートチャット</b></a>
+  offchats: '{e:grey_question} <a href="https://github.com/Mirezon/Gabriel/issues"><b>サポートチャット</b></a>
 
 
     {e:chat_help} <a href="https://t.me/heroku_offtop"><b>オフトピックチャット</b></a>
@@ -931,12 +931,12 @@ help:
     {e:loudspeaker} <a href="https://t.me/heroku_ub"><b>公式チャンネル</b></a>'
   partial_load: '{e:point_up} <b>ユーザーボットが完全に読み込まれていないため、一部のモジュールは表示されません</b>'
   not_exact: '{e:point_up} <b>完全一致が発生しなかったため、最も近い結果が表示されています</b>'
-  request_join: Gabriel サポートチャットへのリンクをリクエストしました
+  request_join: "https://github.com/Mirezon/Gabriel/issues"
   core_notice: '{e:point_up} <b>これはコアモジュールです。アンロードや置換はできません</b>'
   _cls_doc: モジュールとコマンドのヘルプを表示します
   _cmd_doc_help: '[module] - モジュールとコマンドのヘルプを表示'
   _cmd_doc_helphide: <module ...> - help でモジュールを非表示/表示
-  _cmd_doc_support: サポートチャットのリンクを表示
+  _cmd_doc_support: "https://github.com/Mirezon/Gabriel/issues"
   show_preview_in_help: 'helpプレビューに # meta banner を表示 [module]'
   _cfg_rich_mode: helpをRichメッセージで表示
   rich_core: コアモジュール
@@ -994,7 +994,7 @@ elys_info:
   _ihandle_doc_info: ユーザーボット情報を送信します
   _cls_doc: ユーザーボット情報を表示します
   show_preview_in_help: help [module] でモジュールバナーのプレビューを表示しますか？
-  name: ElysInfo
+  name: GabrielInfo
   _cfg_rich_mode: infoをRichメッセージで表示
   rich_info_message: "<figure><img src=\"{banner_url}\"/></figure><p><b>{gabriel_logo} Gabriel</b>  ·  v{version}  ·  {build}</p><p>所有者  {me}</p><p>接頭辞  {prefix}    Python  <code>{python_ver}</code></p><p>稼働時間  <code>{uptime}</code></p><p>メモリ  <code>{ram_usage}</code>    CPU  <code>{cpu_usage}</code></p><p><a href=\"https://github.com/Mirezon/Gabriel\">GitHub</a>  ·  {upd}</p>"
 loader:
@@ -1059,7 +1059,7 @@ loader:
   inline_init_failed: '{e:gabriel_error} <b>このモジュールには Gabriel インライン機能が必要ですが、InlineManager の初期化に失敗しました</b>
 
     <i>@BotFather から古いボットの1つを削除し、ユーザーボットを再起動してこのモジュールをロードしてください</i>'
-  version_incompatible: '{e:cross} <b>このモジュールには Elys {}+ が必要です
+  version_incompatible: '{e:cross} <b>このモジュールには Gabriel {}+ が必要です
 
     </b> <code>.update</code> <b>で更新してください</b>'
   ffmpeg_required: '{e:cross} <b>このモジュールには FFMPEG が必要ですが、インストールされていません</b>'
@@ -1264,7 +1264,7 @@ quickstart:
   base: '{e:star_quickstart} <b>こんにちは。</b> あなたの <b>{}</b> ユーザーボットがインストールされました。
 
 
-    {e:dizzy} <b>お困りですか？</b> <a href="https://t.me/ElysTalk">サポートチャット</a>にご参加ください。私たちは<b>誰でも</b>サポートします。
+    {e:dizzy} <a href="https://github.com/Mirezon/Gabriel/issues">GitHub Issues</a>
 
 
     {e:tipping_hand} <b>クイックガイド:</b>
@@ -1281,13 +1281,13 @@ quickstart:
     {e:num_5} モジュールをアンロードするには <code>.unloadmod &lt;モジュール名&gt;</code> と<b>書いてください</b>
 
 
-    {e:tip_quickstart} <b>Elysは、独自のモジュールに加えて、Hikka、Friendly-Telegram、GeekTGのモジュールをサポートしています。</b>
+    {e:tip_quickstart} <b>Gabrielは、独自のモジュールに加えて、Hikka、Friendly-Telegram、GeekTGのモジュールをサポートしています。</b>
 
     '
   language_saved: 🇯🇵 言語が保存されました！
   language: 🇯🇵 日本語
   btn_support: 🥷 サポートチャット
-  support_chat_reason: Elysのヘルプはこのチャットでのみ利用可能です。参加に同意することにより、Elys連邦のルールに同意したことになり、違反した場合は永久BANされます。
+  support_chat_reason: "https://github.com/Mirezon/Gabriel/issues"
   _cls_doc: ユーザーボットのインストールについてユーザーに通知します
 $validators:
   boolean: 真偽値
@@ -1361,13 +1361,13 @@ $inline:
     エラー修正の可能な方法:
 
 
-    1. Elysを再起動: <code>{prefix}restart</code>
+    1. Gabrielを再起動: <code>{prefix}restart</code>
 
 
     2. ボットのインラインモードを有効化: @BotFatherに移動、/mybotsを送信、Bot Settings -> Inline Mode -> Onをクリック
 
 
-    3. 新しいボットを作成: コマンド <code>{prefix}ch_elys_bot</code> <@ボット名> を送信'
+    3. 新しいボットを作成: コマンド <code>{prefix}ch_gabriel_bot</code> <@ボット名> を送信'
 elys_plugin_security:
   name: HikkaPluginSecurity
   _cls_doc: 外部モジュールのセキュリティ上書きを管理します

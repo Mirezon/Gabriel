@@ -3,7 +3,7 @@
 eval "git clone https://github.com/Mirezon/Gabriel"
 cd Gabriel
 
-touch elys-install.log
+touch gabriel-install.log
 
 if ! [ -x "$(command -v docker-compose)" ]; then
     printf "\033[0;34mInstalling docker...\e[0m"
@@ -13,28 +13,28 @@ if ! [ -x "$(command -v docker-compose)" ]; then
             ca-certificates \
             curl \
             gnupg-agent \
-            software-properties-common -y 1>elys-install.log 2>&1
+            software-properties-common -y 1>gabriel-install.log 2>&1
         curl -fsSL https://download.docker.com/linux/ubuntu/gpg |
-            sudo apt-key add - 1>elys-install.log 2>&1
+            sudo apt-key add - 1>gabriel-install.log 2>&1
         sudo add-apt-repository \
             "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
             $(lsb_release -cs) \
-            stable" 1>elys-install.log 2>&1
-        sudo apt-get update -y 1>elys-install.log 2>&1
-        sudo apt-get install docker-ce docker-ce-cli containerd.io -y 1>elys-install.log 2>&1
+            stable" 1>gabriel-install.log 2>&1
+        sudo apt-get update -y 1>gabriel-install.log 2>&1
+        sudo apt-get install docker-ce docker-ce-cli containerd.io -y 1>gabriel-install.log 2>&1
     elif [ -f /etc/arch-release ]; then
-        sudo pacman -Syu docker --noconfirm 1>elys-install.log 2>&1
+        sudo pacman -Syu docker --noconfirm 1>gabriel-install.log 2>&1
     elif [ -f /etc/redhat-release ]; then
-        sudo yum install -y yum-utils 1>elys-install.log 2>&1
+        sudo yum install -y yum-utils 1>gabriel-install.log 2>&1
         sudo yum-config-manager \
             --add-repo \
             https://download.docker.com/linux/centos/docker-ce.repo
-        sudo yum install docker-ce docker-ce-cli containerd.io -y 1>elys-install.log 2>&1
+        sudo yum install docker-ce docker-ce-cli containerd.io -y 1>gabriel-install.log 2>&1
     fi
     printf "\033[0;32m - success\e[0m\n"
-    # Elys uses docker-compose so we need to install that too
+    # Gabriel uses docker-compose so we need to install that too
     printf "\033[0;34mInstalling docker-compose...\e[0m"
-    pip install -U docker-compose 1>elys-install.log 2>&1
+    pip install -U docker-compose 1>gabriel-install.log 2>&1
     chmod +x /usr/local/bin/docker-compose
     printf "\033[0;32m - success\e[0m\n"
 else
@@ -42,7 +42,7 @@ else
 fi
 
 printf "\033[0;34mBuilding docker image...\e[0m"
-sudo docker-compose build 1>elys-install.log 2>&1
+sudo docker-compose build 1>gabriel-install.log 2>&1
 printf "\033[0;32m - success\e[0m\n"
 
 printf "\033[0;32mStarting Gabriel setup in console mode...\e[0m\n"

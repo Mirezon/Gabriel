@@ -2,7 +2,7 @@
 
 # Gabriel
 
-Модульный юзербот Telegram на основе [Elys](https://github.com/ZavozDevs/Elys) от ZavozDevs. [English](README.md)
+Модульный юзербот Telegram. [English](README.md)
 
 ## Менеджер модулей
 
@@ -17,9 +17,17 @@ cd Gabriel
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m elys
+python -m gabriel
 ```
 
-Запускайте от обычного пользователя. Храните файлы сессий и коды входа в секрете. Устанавливайте только проверенные модули. Команда `.gabriel` показывает версию и ссылки на исходники. Имя пакета `elys` сохранено для совместимости.
+Запускайте от обычного пользователя. Храните файлы сессий и коды входа в секрете. Устанавливайте только проверенные модули. Команда `.gabriel` показывает версию и ссылки на исходники.
 
-[AGPL-3.0](LICENSE) · [Elys documentation](https://github.com/ZavozDevs/Elys/blob/master/README_RU.md)
+## Windows
+
+```powershell
+.\start-gabriel.ps1
+```
+
+Запускайте из клона Git с установленными зависимостями. При первой настройке Gabriel создаёт инлайн-бота с именем вида `@Gabriel_A7K2Q9_bot` и закрытый форум **Gabriel · Userbot** с темами Logs, Assets и Backups. Код генерируется отдельно для каждого бота. Существующие привязки сохраняются.
+
+[AGPL-3.0](LICENSE) · [Credits](CREDITS.md)

@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 custom_placeholders = {}
 
-LOADING_EMOJI_PREMIUM = "<tg-emoji emoji-id=5345778951031658558>😭</tg-emoji>"
+LOADING_EMOJI_PREMIUM = "<tg-emoji emoji-id=5287626244895058706>⚙️</tg-emoji>"
 LOADING_EMOJI_PLAIN = ">_<"
 
 
@@ -59,7 +59,7 @@ def is_async_enabled(client=None) -> bool:
     """
     with contextlib.suppress(Exception):
         if client and hasattr(client, "loader"):
-            cfg = client.loader.lookup("ElysConfig")
+            cfg = client.loader.lookup("ElysConfigMod")
             if cfg and "async_placeholders" in cfg.config:
                 return bool(cfg.config["async_placeholders"])
 
@@ -67,7 +67,7 @@ def is_async_enabled(client=None) -> bool:
         instance = ph_data.get("module_instance")
         if instance and hasattr(instance, "lookup"):
             with contextlib.suppress(Exception):
-                cfg = instance.lookup("ElysConfig")
+                cfg = instance.lookup("ElysConfigMod")
                 if cfg and "async_placeholders" in cfg.config:
                     return bool(cfg.config["async_placeholders"])
 

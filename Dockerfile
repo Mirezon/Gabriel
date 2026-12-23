@@ -29,9 +29,9 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
 WORKDIR /data
 RUN mkdir -p /data/private
 
-WORKDIR /data/Elys
-COPY . /data/Elys
+WORKDIR /data/Gabriel
+COPY . /data/Gabriel
 
 RUN pip install --no-cache-dir --no-warn-script-location --disable-pip-version-check --upgrade -r requirements.txt
 
-CMD ["python", "-m", "elys", "--root"]
+CMD ["python", "-m", "gabriel", "--root"]

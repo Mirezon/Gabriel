@@ -33,6 +33,7 @@ except ImportError:
 
 
 import typing
+from pathlib import Path
 
 from elystl.tl.types import Message, User
 
@@ -145,28 +146,16 @@ class Database(dict):
                 content_channel = None
 
         if not content_channel:
-            async for dialog in self._client.iter_dialogs():
-                if dialog.title and "elys-userbot" in dialog.title.lower():
-                    content_channel = dialog.entity
-                    logger.debug(
-                        "Found existing channel '%s' with ID %s",
-                        dialog.title,
-                        dialog.entity.id,
-                    )
-                    self.set("elys.forums", "channel_id", int(dialog.entity.id))
-                    break
-
-        if not content_channel:
             content_channel, _ = await utils.asset_channel(
                 client=self._client,
-                title="elys-userbot",
-                description="🌟 Content related to Elys will be here",
+                title="Gabriel · Userbot",
+                description="Gabriel · Logs, assets and backups",
                 silent=True,
                 invite_bot=True,
-                avatar="https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/elys.png",
+                avatar=(Path(__file__).resolve().parents[1] / "assets" / "gabriel-channel.png").read_bytes(),
                 forum=True,
                 hide_general=True,
-                _folder="elys",
+                private_owner_only=True,
             )
             self.set("elys.forums", "channel_id", int(content_channel.id))
             self.set("elys.forums", "forums_cache", {"elys-userbot": {}})
@@ -438,8 +427,8 @@ class Database(dict):
                     db=self,
                     peer=_content_channel_id,
                     title="Assets",
-                    description="🌆 Your Elys assets will be stored here",
-                    icon_emoji_id=5877307202888273539,
+                    description="🌆 Your Gabriel assets will be stored here",
+                    icon_emoji_id=5285400768935935275,
                 )
                 return topic.id
             except Exception:

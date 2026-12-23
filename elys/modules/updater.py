@@ -57,16 +57,11 @@ os.environ["GIT_ASKPASS"] = "echo"
 
 @loader.tds
 class UpdaterMod(loader.Module):
-    """Updates itself, tracks latest Elys releases, and notifies you, if update is required"""
+    """Updates itself, tracks latest Gabriel releases, and notifies you, if update is required"""
 
     strings = {  # noqa: RUF012
         "name": "Updater",
-        "premium_logo": (
-            "{e:star}"
-            "{e:star}"
-            "{e:star}"
-            "{e:star}"
-        ),
+        "premium_logo": "{e:gabriel_logo} Gabriel",
     }
     _GIT_FETCH_INTERVAL = 1800
     _EMFILE_FETCH_BACKOFF = 900
@@ -254,28 +249,6 @@ class UpdaterMod(loader.Module):
         except Exception:  # noqa: BLE001
             return False
 
-    @loader.loop(interval=1800, autostart=True)
-    async def poller_announcement(self):
-        async with aiohttp.ClientSession() as session:
-            try:
-                url = "https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/announcment.txt"
-                r = await session.get(
-                    url,
-                    timeout=aiohttp.ClientTimeout(total=10),
-                )
-
-                if r.status == 200:
-                    announcement = (await r.text()).strip()
-                    previous = self.get("announcement", "")
-                    if announcement and announcement != previous:
-                        await self.inline.bot.send_message(
-                            self.tg_id,
-                            self.strings["announcement"].format(announcement),
-                        )
-                        self.set("announcement", announcement)
-            except Exception:
-                logger.debug("Failed to check announcements", exc_info=True)
-
     @loader.loop(interval=60, autostart=True)
     async def poller(self):
         if NO_GIT:
@@ -336,7 +309,7 @@ class UpdaterMod(loader.Module):
             if manual_update:
                 m = await self.inline.bot.send_photo(
                     self.tg_id,
-                    "https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/updated.png",
+                    "https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png",
                     caption=self.strings["update_required"].format(
                         current[:6],
                         f'<a href="https://github.com/Mirezon/Gabriel/compare/{current[:12]}...{self._pending[:12]}">{self._pending[:6]}</a>',
@@ -355,7 +328,7 @@ class UpdaterMod(loader.Module):
             else:
                 m = await self.inline.bot.send_photo(
                     self.tg_id,
-                    "https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/updated.png",
+                    "https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png",
                     caption=self.strings["autoupdate_notifier"].format(
                         self._pending[:6],
                         changelog,
@@ -380,7 +353,7 @@ class UpdaterMod(loader.Module):
     async def update_call(self, call: InlineCall):
         """Process update buttons clicks"""
         if NO_GIT:
-            await call.answer("Git disabled via --no-git.", show_alert=True)
+            await call.answer("Git is disabled. Start Gabriel without the --no-git option to enable updates.", show_alert=True)
             return
         if call.data not in {"elys/update", "elys/ignore_upd"}:
             return
@@ -629,7 +602,7 @@ class UpdaterMod(loader.Module):
         if NO_GIT:
             await utils.answer(
                 message,
-                "<b>Git disabled via --no-git.</b>",
+                "<b>Git is disabled. Start Gabriel without the --no-git option to enable updates.</b>",
             )
             return
         try:
@@ -773,7 +746,7 @@ class UpdaterMod(loader.Module):
         if NO_GIT:
             await utils.answer(
                 message,
-                "<b>Git disabled via --no-git.</b>",
+                "<b>Git is disabled. Start Gabriel without the --no-git option to enable updates.</b>",
             )
             return
 
@@ -987,20 +960,18 @@ class UpdaterMod(loader.Module):
             ]
         )
 
-        if self.get("do_not_create", False):
-            pass
-        else:
+        if not self.get("do_not_create", False):
             try:
                 await self._add_folder()
             except Exception:
                 logger.exception("Failed to add folder!")
-
-            self.set("do_not_create", True)
+            else:
+                self.set("do_not_create", True)
 
         if not self.config["autoupdate"] and not self.get("autoupdate_answered", False):
             await self.inline.bot.send_photo(
                 self.tg_id,
-                photo="https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/unit_alpha.png",
+                photo="https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png",
                 caption=self.strings["autoupdate"],
                 reply_markup=self.inline.generate_markup(
                     [
@@ -1025,96 +996,28 @@ class UpdaterMod(loader.Module):
             )
 
     async def _add_folder(self):
-        folders = await self._client(GetDialogFiltersRequest())
+        filters = (await self._client(GetDialogFiltersRequest())).filters
+        for folder in filters:
+            title = getattr(folder, "title", None)
+            if getattr(title, "text", title) == "Gabriel":
+                return
 
-        try:
-            folder_id = (
-                max(
-                    (folder for folder in folders.filters if hasattr(folder, "id")),
-                    key=lambda x: x.id,
-                ).id
-                + 1
-            )
-        except ValueError:
-            folder_id = 2
-
-        folders = await self._client(GetDialogFiltersRequest())
-        filters = getattr(folders, "filters", folders)
-        elys_f = False
-
-        if filters:
-
-            for folder in filters:
-                title = getattr(folder, "title", None)
-
-                if title:
-                    raw_title = getattr(title, "text", title)
-
-                    if str(raw_title).strip() == "Elys":
-                        elys_f = True
-
-        if elys_f is True:
-            return
-        else:
-            try:
-                await self._client(
-                    UpdateDialogFilterRequest(
-                        folder_id,
-                        DialogFilter(
-                            folder_id,
-                            title=TextWithEntities(text="Elys", entities=[]),
-                            pinned_peers=(
-                                [
-                                    await self._client.get_input_entity(
-                                        self._client.loader.inline.bot_id
-                                    )
-                                ]
-                                if self._client.loader.inline.init_complete
-                                else []
-                            ),
-                            include_peers=[
-                                await self._client.get_input_entity(dialog.entity)
-                                async for dialog in self._client.iter_dialogs(
-                                    None,
-                                    ignore_migrated=True,
-                                )
-                                if "elys" in dialog.name
-                                or "heroku" in dialog.name
-                                or "Elys" in dialog.name
-                                and dialog.is_channel
-                                or (
-                                    self._client.loader.inline.init_complete
-                                    and dialog.entity.id
-                                    == self._client.loader.inline.bot_id
-                                )
-                                or dialog.entity.id
-                                in [
-                                    2445389036,
-                                    2341345589,
-                                    2410964167,
-                                ]  # official heroku chats
-                            ],
-                            emoticon="🐱",
-                            exclude_peers=[],
-                            contacts=False,
-                            non_contacts=False,
-                            groups=False,
-                            broadcasts=False,
-                            bots=False,
-                            exclude_muted=False,
-                            exclude_read=False,
-                            exclude_archived=False,
-                        ),
-                    )
-                )
-            except Exception:
-                logger.critical(
-                    "Can't create Elys folder. Possible reasons are:\n"
-                    "- User reached the limit of folders in Telegram\n"
-                    "- User got floodwait\n"
-                    "Ignoring error and adding folder addition to ignore list\n",
-                    exc_info=True,
-                )
+        next_id = max([1, *(getattr(f, "id", 0) for f in filters)]) + 1
+        pinned = []
+        if self.inline.init_complete:
+            pinned.append(await self._client.get_input_entity(self.inline.bot_id))
+        channel = await self._db.ensure_content_channel()
+        service = await self._client.get_input_entity(channel)
+        await self._client(UpdateDialogFilterRequest(
+            next_id,
+            DialogFilter(
+                next_id,
+                title=TextWithEntities(text="Gabriel", entities=[]),
+                pinned_peers=pinned,
+                include_peers=[service],
+                exclude_peers=[],
+            ),
+        ))
 
     async def update_complete(self):
         ms = self.get("selfupdatemsg")

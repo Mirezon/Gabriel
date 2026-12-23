@@ -26,7 +26,7 @@ import importlib
 import json
 import logging
 import os
-import random
+import platform
 import shutil
 import signal
 import sqlite3
@@ -48,16 +48,15 @@ from elystl.errors import (
 )
 from elystl.errors.rpcerrorlist import (
     AuthKeyUnregisteredError,
+    SrpIdInvalidError,
+    SrpPasswordChangedError,
     YouBlockedUserError,
 )
 from elystl.network.connection import (
     ConnectionTcpFull,
     ConnectionTcpMTProxyRandomizedIntermediate,
 )
-from elystl.password import compute_check
 from elystl.sessions import MemorySession, SQLiteSession
-from elystl.tl.functions.account import GetPasswordRequest
-from elystl.tl.functions.auth import CheckPasswordRequest
 from elystl.tl.functions.contacts import UnblockRequest
 
 sys.modules.setdefault("herokutl", elystl)
@@ -153,217 +152,9 @@ SESSIONS_DIR = os.path.join(BASE_DIR, "sessions")
 _CONFIG_CACHE: dict | None = None
 _CONFIG_MTIME_NS: int | None = None
 
-# fmt: off
-LATIN_MOCK = [
-    "Amor", "Arbor", "Astra", "Aurum", "Bellum", "Caelum",
-    "Calor", "Candor", "Carpe", "Celer", "Certo", "Cibus",
-    "Civis", "Clemens", "Coetus", "Cogito", "Conexus",
-    "Consilium", "Cresco", "Cura", "Cursus", "Decus",
-    "Deus", "Dies", "Digitus", "Discipulus", "Dominus",
-    "Donum", "Dulcis", "Durus", "Elementum", "Emendo",
-    "Ensis", "Equus", "Espero", "Fidelis", "Fides",
-    "Finis", "Flamma", "Flos", "Fortis", "Frater", "Fuga",
-    "Fulgeo", "Genius", "Gloria", "Gratia", "Gravis",
-    "Habitus", "Honor", "Hora", "Ignis", "Imago",
-    "Imperium", "Inceptum", "Infinitus", "Ingenium",
-    "Initium", "Intra", "Iunctus", "Iustitia", "Labor",
-    "Laurus", "Lectus", "Legio", "Liberi", "Libertas",
-    "Lumen", "Lux", "Magister", "Magnus", "Manus",
-    "Memoria", "Mens", "Mors", "Mundo", "Natura",
-    "Nexus", "Nobilis", "Nomen", "Novus", "Nox",
-    "Oculus", "Omnis", "Opus", "Orbis", "Ordo", "Os",
-    "Pax", "Perpetuus", "Persona", "Petra", "Pietas",
-    "Pons", "Populus", "Potentia", "Primus", "Proelium",
-    "Pulcher", "Purus", "Quaero", "Quies", "Ratio",
-    "Regnum", "Sanguis", "Sapientia", "Sensus", "Serenus",
-    "Sermo", "Signum", "Sol", "Solus", "Sors", "Spes",
-    "Spiritus", "Stella", "Summus", "Teneo", "Terra",
-    "Tigris", "Trans", "Tribuo", "Tristis", "Ultimus",
-    "Unitas", "Universus", "Uterque", "Valde", "Vates",
-    "Veritas", "Verus", "Vester", "Via", "Victoria",
-    "Vita", "Vox", "Vultus", "Zephyrus", "Bimbalas", "Nywuctuu",
-    "Anyone", "Draher", "Hackimo", "Silvyr",
-
-]
-# fmt: on
-
-
-def generate_app_name() -> str:
-    """
-    Generate random app name
-    :return: Random app name
-    :example: "Cresco Cibus Consilium"
-    """
-    return " ".join(random.choices(LATIN_MOCK, k=3))  # nosec B311
-
-
 def get_app_name() -> str:
-    """
-    Generates random app name or gets the saved one of present
-    :return: App name
-    :example: "Cresco Cibus Consilium"
-    """
-    if not (app_name := get_config_key("app_name")):
-        app_name = generate_app_name()
-        save_config_key("app_name", app_name)
-
-    return app_name
-
-
-def generate_random_system_version():
-    """
-    Generates a random system version string similar to those used by Windows or Linux.
-
-    This function generates a random version string that follows the format used by operating systems
-    like Windows or Linux. The version string includes the major version, minor version, patch number,
-    and build number, each of which is randomly generated within specified ranges. Additionally, it
-    includes a random operating system name and version.
-
-    :return: A randomly generated system version string.
-    :example: "Windows 10.0.19042.1234" or "Ubuntu 20.04.19042.1234"
-    """
-    os_choices = [
-        ("Windows", "3.1"),
-        ("Windows", "95"),
-        ("Windows", "98"),
-        ("Windows", "ME"),
-        ("Windows", "NT 4.0"),
-        ("Windows", "2000"),
-        ("Windows", "XP"),
-        ("Windows", "Server 2003"),
-        ("Windows", "Vista"),
-        ("Windows", "7"),
-        ("Windows", "8"),
-        ("Windows", "8.1"),
-        ("Windows", "10"),
-        ("Windows", "11"),
-        ("Windows", "Server 2016"),
-        ("Windows", "Server 2019"),
-        ("Windows", "Server 2022"),
-        ("macOS", "10.9 Mavericks"),
-        ("macOS", "10.10 Yosemite"),
-        ("macOS", "10.11 El Capitan"),
-        ("macOS", "10.12 Sierra"),
-        ("macOS", "10.13 High Sierra"),
-        ("macOS", "10.14 Mojave"),
-        ("macOS", "10.15 Catalina"),
-        ("macOS", "11 Big Sur"),
-        ("macOS", "12 Monterey"),
-        ("macOS", "13 Ventura"),
-        ("macOS", "14 Sonoma"),
-        ("iOS", "12.5.7"),
-        ("iOS", "13.7"),
-        ("iOS", "14.8"),
-        ("iOS", "15.7"),
-        ("iOS", "16.6"),
-        ("iOS", "17.4"),
-        ("iPadOS", "16.4"),
-        ("Android", "4.4 KitKat"),
-        ("Android", "5.0 Lollipop"),
-        ("Android", "6.0 Marshmallow"),
-        ("Android", "7.0 Nougat"),
-        ("Android", "8.0 Oreo"),
-        ("Android", "9 Pie"),
-        ("Android", "10"),
-        ("Android", "11"),
-        ("Android", "12"),
-        ("Android", "13"),
-        ("Android", "14"),
-        ("Android", "15"),
-        ("Android", "16"),
-        ("ChromeOS", "89"),
-        ("ChromeOS", "96"),
-        ("ChromeOS", "100"),
-        ("ChromeOS", "110"),
-        ("Ubuntu", "14.04"),
-        ("Ubuntu", "16.04"),
-        ("Ubuntu", "18.04"),
-        ("Ubuntu", "19.10"),
-        ("Ubuntu", "20.04"),
-        ("Ubuntu", "21.04"),
-        ("Ubuntu", "21.10"),
-        ("Ubuntu", "22.04"),
-        ("Ubuntu", "22.10"),
-        ("Ubuntu", "23.04"),
-        ("Ubuntu", "23.10"),
-        ("Ubuntu", "24.04"),
-        ("Debian", "7 wheezy"),
-        ("Debian", "8 jessie"),
-        ("Debian", "9 stretch"),
-        ("Debian", "10 buster"),
-        ("Debian", "11 bullseye"),
-        ("Debian", "12 bookworm"),
-        ("Fedora", "28"),
-        ("Fedora", "29"),
-        ("Fedora", "30"),
-        ("Fedora", "31"),
-        ("Fedora", "32"),
-        ("Fedora", "33"),
-        ("Fedora", "34"),
-        ("Fedora", "35"),
-        ("Fedora", "36"),
-        ("Fedora", "37"),
-        ("Fedora", "38"),
-        ("Fedora", "39"),
-        ("CentOS", "6"),
-        ("CentOS", "7"),
-        ("CentOS", "8"),
-        ("CentOS Stream", "8"),
-        ("CentOS Stream", "9"),
-        ("AlmaLinux", "8.6"),
-        ("AlmaLinux", "9.1"),
-        ("Rocky Linux", "8.6"),
-        ("Rocky Linux", "9.0"),
-        ("Arch Linux", "rolling-2021.05.01"),
-        ("Arch Linux", "rolling-2022.11.01"),
-        ("Manjaro", "21.0"),
-        ("Manjaro", "22.0"),
-        ("Linux Mint", "18 Sarah"),
-        ("Linux Mint", "19 Tara"),
-        ("Linux Mint", "20 Ulyana"),
-        ("Linux Mint", "21 Vanessa"),
-        ("elementary OS", "5 Hera"),
-        ("elementary OS", "6 Odin"),
-        ("Pop!_OS", "20.04"),
-        ("Pop!_OS", "22.04"),
-        ("openSUSE Leap", "15.0"),
-        ("openSUSE Leap", "15.3"),
-        ("SUSE Enterprise", "15 SP1"),
-        ("FreeBSD", "11.4"),
-        ("FreeBSD", "12.3"),
-        ("FreeBSD", "13.0"),
-        ("FreeBSD", "14.0"),
-        ("OpenBSD", "6.7"),
-        ("OpenBSD", "7.0"),
-        ("NetBSD", "9.2"),
-        ("Solaris", "10"),
-        ("Solaris", "11.4"),
-        ("Haiku", "R1/beta3"),
-        ("BeOS", "R5"),
-        ("MorphOS", "3.18"),
-        ("AROS", "2019"),
-        ("ReactOS", "0.4.13"),
-        ("QNX", "7.0"),
-        ("Tizen", "5.5"),
-        ("HarmonyOS", "2.0"),
-        ("KaiOS", "2.5"),
-        ("Raspberry Pi OS", "9 stretch"),
-        ("Raspberry Pi OS", "10 buster"),
-        ("Raspberry Pi OS", "11 bullseye"),
-        ("Puppy Linux", "9.5"),
-        ("Alpine Linux", "3.18.0"),
-        ("Gentoo", "2023.0"),
-        ("Slackware", "14.2"),
-        ("TV OS", "Samsung Tizen 6"),
-        ("Amazon Fire OS", "7"),
-        ("MS-DOS", "6.22"),
-        ("AmigaOS", "3.1"),
-        ("Commodore", "64 OS"),
-    ]
-    os_name, os_version = random.choice(os_choices)  # nosec B311
-
-    version = f"{os_name} {os_version}"
-    return version
+    """Identify Gabriel in the Telegram devices list."""
+    return "Gabriel"
 
 
 def run_config():
@@ -768,7 +559,7 @@ class Elys:
             and not existing
         ):
             print(
-                "You can enter a custom bot username or leave it empty and Gabriel will generate a random one:",
+                "You can enter a custom bot username or leave it empty and Gabriel will generate Gabriel_XXXXXX_bot:",
                 flush=True,
             )
             while bot := input("> "):
@@ -844,7 +635,7 @@ class Elys:
         await db.init()
 
         print(
-            "You can enter a custom bot username or leave it empty and Gabriel will generate a random one:",
+            "You can enter a custom bot username or leave it empty and Gabriel will generate Gabriel_XXXXXX_bot:",
             flush=True,
         )
         while bot := input("> "):
@@ -912,7 +703,7 @@ class Elys:
             proxy=self.proxy,
             connection_retries=None,
             device_model=get_app_name(),
-            system_version=generate_random_system_version(),
+            system_version=f"{platform.system()} {platform.release()}",
             app_version=".".join(map(str, __version__)) + " x64",
             lang_code="en",
             system_lang_code="en-US",
@@ -971,36 +762,22 @@ class Elys:
 
             return False
 
+        print_qr()
         match await qr_login_poll():
             case None:
                 return await self._phone_login(client)
 
             case True:
                 print_banner("2fa.txt")
-                password = await client(GetPasswordRequest())
-                hint_str = f" ({password.hint})" if getattr(password, "hint", None) else ""
                 while True:
-                    print(
-                        f"\033[0;96mEnter 2FA password{hint_str}:\033[0m"
-                        if self.arguments.tty
-                        else f"Enter 2FA password{hint_str}:",
-                        flush=True,
-                    )
+                    password = getpass("Telegram 2FA password (Enter to cancel): ")
+                    if not password:
+                        return False
                     try:
-                        _2fa = getpass("> ")
-                    except Exception:  # noqa: BLE001
-                        _2fa = input("> ")
-
-                    try:
-                        await client._on_login(
-                            (
-                                await client(
-                                    CheckPasswordRequest(
-                                        compute_check(password, _2fa.strip())
-                                    )
-                                )
-                            ).user
-                        )
+                        # sign_in requests fresh parameters after the user enters the password.
+                        await client.sign_in(password=password)
+                    except (SrpPasswordChangedError, SrpIdInvalidError):
+                        print("Telegram requested a new password check. Enter your current 2FA password again.", flush=True)
                     except PasswordHashInvalidError:
                         print("\033[0;91mInvalid 2FA password!\033[0m", flush=True)
                     except FloodWaitError as e:
@@ -1021,6 +798,8 @@ class Elys:
                         return False
                     else:
                         break
+                    finally:
+                        del password
             case False:
                 pass
 
@@ -1046,7 +825,7 @@ class Elys:
                     proxy=self.proxy,
                     connection_retries=None,
                     device_model=get_app_name(),
-                    system_version=generate_random_system_version(),
+                    system_version=f"{platform.system()} {platform.release()}",
                     app_version=".".join(map(str, __version__)) + " x64",
                     lang_code="en",
                     system_lang_code="en-US",

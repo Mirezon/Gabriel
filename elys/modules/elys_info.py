@@ -43,7 +43,7 @@ logger = logging.getLogger(__name__)
 class ElysInfoMod(loader.Module):
     """Show userbot info"""
 
-    strings = {"name": "ElysInfo"}  # noqa: RUF012
+    strings = {"name": "GabrielInfo"}  # noqa: RUF012
 
     def __init__(self):
         self.config = loader.ModuleConfig(
@@ -314,8 +314,8 @@ class ElysInfoMod(loader.Module):
         await utils.answer(
             message,
             f"<b>Gabriel</b> · <code>{release}</code>\n"
-            '<a href="https://github.com/Mirezon/Gabriel">Исходный код</a> · '
-            '<a href="https://github.com/ZavozDevs/Elys">Основан на Elys</a>',
+            '<a href="https://github.com/Mirezon/Gabriel">Source</a> · '
+            '<a href="https://github.com/Mirezon/Gabriel/issues">Support</a>',
         )
 
     @loader.command()

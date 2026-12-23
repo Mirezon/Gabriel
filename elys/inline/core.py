@@ -39,13 +39,9 @@ from elystl.errors.rpcerrorlist import (
 from elystl.sessions import SQLiteSession
 from elystl.tl.functions.contacts import UnblockRequest
 from elystl.tl.functions.messages import (
-    GetDialogFiltersRequest,
     SetTypingRequest,
-    UpdateDialogFilterRequest,
 )
 from elystl.tl.types import (
-    DialogFilter,
-    InputPeerUser,
     Message,
     SendMessageTypingAction,
     UpdateBotChatBoost,
@@ -351,36 +347,6 @@ class InlineManager(
         if result is not True:
             return result
 
-        _folders = await self._client(GetDialogFiltersRequest())
-        for folder in _folders.filters:
-            if getattr(folder, "title", None) == "Elys":
-                if any(
-                    isinstance(peer, InputPeerUser) and peer.user_id == self.bot_id
-                        for peer in folder.include_peer
-                ):
-                    break
-
-                pinned = [await self._client.get_input_entity(self.bot_id)]
-                include = folder.include_peers
-                exclude = folder.exclude_peers
-                emoticon = folder.emoticon
-                color = folder.color
-
-                await self._client(
-                    UpdateDialogFilterRequest(
-                        folder.id,
-                        DialogFilter(
-                            folder.id,
-                            pinned_peers=pinned,
-                            include_peers=include,
-                            exclude_peers=exclude,
-                            emoticon=emoticon,
-                            color=color,
-                        ),
-                    )
-                )
-                break
-
         self._cleaner_task = asyncio.ensure_future(self._cleaner())
 
     async def _ping_bot(
@@ -399,7 +365,7 @@ class InlineManager(
             logger.debug("Ping bot via typing action failed", exc_info=True)
 
         try:
-            m = await self._client.send_message(self.bot_username, "/start elys init")
+            m = await self._client.send_message(self.bot_username, "/start gabriel init")
         except (InputUserDeactivatedError, ValueError):
             self._db.set("elys.inline", "bot_token", None)
             self._token = False
@@ -413,7 +379,7 @@ class InlineManager(
             await self._client(UnblockRequest(id=self.bot_username))
             try:
                 m = await self._client.send_message(
-                    self.bot_username, "/start elys init"
+                    self.bot_username, "/start gabriel init"
                 )
             except Exception:
                 logger.critical("Can't unblock users bot", exc_info=True)

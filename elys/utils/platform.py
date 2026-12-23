@@ -135,30 +135,10 @@ def get_named_platform_emoji() -> str:
 
 
 def get_platform_emoji() -> str:
-    """
-    Returns custom emoji for current platform + Elys logo
-    :return: Emoji entity in string
-    """
+    """Return the Gabriel wordmark with the project emoji."""
     from .. import emojis
 
-    ELYS_LOGO = emojis.render_emojis(
-        "{e:logo_star_1}{e:logo_star_2}{e:logo_star_3}{e:logo_star_4}"
-    )
-
-    platform_prefix = ""
-    match True:
-        case _ if IS_HIKKAHOST:
-            platform_prefix = emojis.render_emojis("{e:platform_termux}")
-        case _ if IS_USERLAND:
-            platform_prefix = emojis.render_emojis("{e:platform_linux}")
-        case _ if IS_TERMUX:
-            platform_prefix = emojis.render_emojis("{e:platform_wsl}")
-        case _ if IS_RNHOST:
-            platform_prefix = emojis.render_emojis("{e:platform_android}")
-        case _ if IS_DOCKER:
-            platform_prefix = emojis.render_emojis("{e:platform_docker}")
-
-    return f"{platform_prefix}{ELYS_LOGO}"
+    return f"{emojis.get_emoji('gabriel_logo')} Gabriel"
 
 
 def uptime() -> int:

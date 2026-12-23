@@ -49,9 +49,9 @@ logger = logging.getLogger(__name__)
 
 @loader.tds
 class ElysWebMod(loader.Module):
-    """Elys Accounts and Web Interface Manager"""
+    """Gabriel Accounts and Web Interface Manager"""
 
-    strings = {"name": "ElysAccounts"}  # noqa: RUF012
+    strings = {"name": "GabrielAccounts"}  # noqa: RUF012
 
     @loader.command()
     async def addacc(self, message: Message):

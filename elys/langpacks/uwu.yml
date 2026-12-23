@@ -1,5 +1,5 @@
 elys_security:
-  name: ElysSecuwity
+  name: GabrielSecuwity
   invalid_name: '{e:stop} <b>Invawid secuwity gwoup nyame >w<</b>'
   no_command: 🚫 <b>Command</b> <code>{}</code> <b>nyot found! UwU</b>
   permissions: 🔐 <b>Hewe you can configuwe pewmissions fow</b> <code>{}{}</code> :3
@@ -144,7 +144,7 @@ elys_security:
   _cmd_doc_sgroupadd: <name> [user ow wepwy] - Add usew to secuwity gwoup
   _cmd_doc_sgroupdel: <name> [user ow wepwy] - Wemove usew fwom secuwity gwoup
 elys_settings:
-  name: ElysSettings
+  name: GabrielSettings
   watchers: '{e:wave} <b>Watchews:</b>
 
 
@@ -180,14 +180,14 @@ elys_settings:
   do_not_suggest_subscribe: 🚫 Suggest subscwibe to channyew
   private_not_allowed: '{e:stop} <b>Dis command must be executed in chat</b>'
   nonick_warning: Wawning! You enyabwed NyoNick with defauwt pwefix! You may get muted
-    in Elys chats. Change pwefix ow disabwe NyoNick! >~<
+    in Gabriel chats. Change pwefix ow disabwe NyoNick! >~<
   reply_required: '{e:stop} <b>Wepwy to a message of usew, which nyeeds to be added
     to NyoNick</b>'
   deauth_confirm: '⚠️ <b>Dis action wiww fuwwy wemove Gabriel fwom dis account and can''t
     be wevewted!
 
 
-    <i>- Elys chats wiww be wemoved
+    <i>- Gabriel chats wiww be wemoved
 
     - Session wiww be tewminyated and wemoved
 
@@ -362,7 +362,7 @@ elys_web:
     force_insecure</code> to fowce.
   switch_failed: 🚫 <b>Switch account faiwed:</b> <code>{}</code>
   _cmd_doc_switchacc: Twansfew usewbot to anothew Tewegwam account
-  name: ElysAccounts
+  name: GabrielAccounts
   _cls_doc: Inwine account management
   _cmd_doc_addacc: '[usew/id/wepwy] - Add anyothew account thwough inwine wogin'
 elys_backup:
@@ -382,11 +382,11 @@ elys_backup:
   invalid_args: 🚫 <b>Pwease specify da cowwect fwequency in houws, ow `0` to disabwe</b>
   backup_caption: '{e:hand_up} <b>Dis is youw database backup. Do nyot shawe it with
     anyonye, it contains pewsonaw info. If you nyeed to westowe it, use</b> <pre><code
-    class="language-elys">{prefix}restoredb</code></pre> <b>in wesponse to dis fiwe.
+    class="language-gabriel">{prefix}restoredb</code></pre> <b>in wesponse to dis fiwe.
     Shhh! It is a secwet! &gt;///&lt;</b>'
   backupall_info: 👆 <b>Dis is youw backup of da database and moduwes. Do nyot give
     it to anyonye, it contains pewsonaw info. If you nyeed to westowe it, use</b>
-    <pre><code class="language-elys">{prefix}restoreall</code></pre> <b>in wesponse
+    <pre><code class="language-gabriel">{prefix}restoreall</code></pre> <b>in wesponse
     to dis fiwe.</b>
   restoring_backup: '{e:sync} <b>Westowing backup, instawwing dependencies and moduwes...</b>'
   all_restored: '{e:sync} <b>Youw fuww backup has been westowed, westawting....</b>'
@@ -398,7 +398,7 @@ elys_backup:
 
     <b>You can westowe it using:</b>
 
-    <pre><code class="language-elys">{}restoremods</code></pre>'
+    <pre><code class="language-gabriel">{}restoremods</code></pre>'
   mods_restored: '{e:sync} <b>Moduwes westowed, westawting</b>'
   backup_sent: '{e:device} <b>Backup sent twoo <a href={}>databwase chat</a> ( ˘ ³˘)</b>'
   backupall_sent: '{e:device} <b>Backup of databwase an moduwules sent twoo <a href={}>databwase
@@ -407,8 +407,7 @@ elys_backup:
     to convewt it to a fowmat suitabwe fow Gabriel.
 
     Thewe may be some ewwows in da convewsion. Continyue?'
-  advice_converting: You can manyuawwy wepwace <a>'hikka.'</a> with <a>'elys.'</a>
-    in da backup content. Dis is nyecessawy fow woading it.
+  advice_converting: Convert the backup for Gabriel before importing it.
   converting_db: 🔄 Convewting...
   probably_zip: '{e:stop} <b>Da backup fwom da fiwe couwd nyot be westowed. You awe
     pwobabwy twying to westowe a fuww backup (.zip ow .backup). In dat case, use</b>
@@ -421,7 +420,7 @@ elys_backup:
   _cmd_doc_set_backup_period: <time in houws> - Set da fwequency of backups
   _cmd_doc_backupall: Cweates a genyewaw backup copy (moduwes + database)
   _cmd_doc_restoreall: Westowes a common backup (base + moduwes)
-  name: ElysBackup
+  name: GabrielBackup
 settings:
   name: Settings
   vds: 💎 VDS
@@ -435,7 +434,7 @@ settings:
     <pre><code class="language-shell">sudo apt update &amp;&amp; sudo apt upgrade
     -y &amp;&amp; sudo apt install git python3-pip &amp;&amp; git clone https://github.com/Mirezon/Gabriel
     &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3
-    -m elys</code></pre>
+    -m gabriel</code></pre>
 
     <i>Nyote: If you do nyot have sudo pwiviweges, omit da cowwesponding pawt of da
     command.</i>'
@@ -451,7 +450,7 @@ settings:
     \ with da pad mentioned in da message</i>\n\n⬜️ <b>Paste da command (WMB):</b>\
     \ \n<pre><code class=\"language-bash\">clear &amp;&amp; git clone https://github.com/Mirezon/Gabriel\
     \ &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
-    \ -m elys</code></pre>\n\U0001F517 <b>Whewe to get API_ID and API_HASH?</b>: <a\
+    \ -m gabriel</code></pre>\n\U0001F517 <b>Whewe to get API_ID and API_HASH?</b>: <a\
     \ href=\"https://youtu.be/DcqDA249Lhg?t=24\">Video</a>"
   userland_install: '<b>Instaww UsewWAnd fwom dis</b> <a href="https://play.google.com/store/apps/details?id=tech.ula">wink</a>
 
@@ -468,7 +467,7 @@ settings:
     <pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
     &amp;&amp; sudo apt install python3 git python3-pip -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel
     &amp;&amp; cd Gabriel &amp;&amp; sudo pip install -r requirements.txt &amp;&amp;
-    python3 -m elys</code></pre>
+    python3 -m gabriel</code></pre>
 
 
     <b>At da end of da instawwation, a wink wiww appeaw, fowwow it and entew youw
@@ -483,7 +482,7 @@ settings:
     \ (Googwe Pway vewsion is bwoken >w<).\n\n2. Open Tewmux and wun dis command:\n\
     <pre><code class=\"language-bash\">pkg update -y &amp;&amp; pkg install git python\
     \ -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel &amp;&amp; cd Gabriel\
-    \ &amp;&amp; pip install -r requirements.txt &amp;&amp; python3 -m elys</code></pre>\n\
+    \ &amp;&amp; pip install -r requirements.txt &amp;&amp; python3 -m gabriel</code></pre>\n\
     \n3. At da end a wink wiww appeaw — fowwow it to wogin nya!\n\n\U0001FA90 <b>Voiwà!\
     \ Gabriel is wunning in Tewmux! ✨</b>"
   too_many_args: '{e:stop} <b>Too many awgs >w<</b>'
@@ -496,11 +495,11 @@ settings:
   prefix_set: '{} <b>Command pwefix updated. Use da fowwowing command to change it
     back:</b>
 
-    <pre><code class="language-elys">{newprefix}setprefix {oldprefix}</code></pre>'
+    <pre><code class="language-gabriel">{newprefix}setprefix {oldprefix}</code></pre>'
   entity_prefix_set: '{} <b>Command pwefix updated fow {entity_name}. Use da fowwowing
     command to change it back:</b>
 
-    <pre><code class="language-elys">{newprefix}setprefix {oldprefix} {entity_id}</code></pre>'
+    <pre><code class="language-gabriel">{newprefix}setprefix {oldprefix} {entity_id}</code></pre>'
   id_not_found_scgroup: '{e:stop} Dis entity does nyot exist in any secuwity gwoup.
     Thewefowe, adding a pwefix fow it is pointwess'
   invalid_id_or_username: '{e:stop} Invawid id/usewnyame was given'
@@ -551,7 +550,7 @@ settings:
   elys: '{} <b>{}.{}.{}</b> <i>{}</i>
 
 
-    <b>{e:folder_elys} <b>elys-tl:</b> <i>{}</i>
+    <b>{e:folder_elys} <b>Gabriel TL:</b> <i>{}</i>
 
 
     {e:wrench} <b>Devewopews: {}</b>
@@ -577,7 +576,7 @@ settings:
   _cmd_doc_blacklistuser: '[user_id] - Pwevent dis usew fwom wunnying any commands'
   _cmd_doc_cleardb: Cweaw da entiwe database, effectivewy pewfowming a factowy weset
   _cmd_doc_delalias: <awias|-c|--clear> - Wemove an awias ow aww awiases
-  _cmd_doc_elys: Get Gabriel vewsion
+  _cmd_doc_gabrielversion: Get Gabriel vewsion
   _cmd_doc_setprefix: <prefix> [owner] - Sets command pwefix
   _cmd_doc_togglecmd: <moduwe> <command> ow <command> - Enabwe ow disabwe a command
   _cmd_doc_togglemod: <moduwe> - Enabwe ow disabwe a whole moduwe
@@ -590,7 +589,7 @@ settings:
   cmd404: '{e:magic} <b>Command nyot found</b>'
   mod404: '{e:stop} <b>Watchew {} nyot found</b>'
   rnhost: ❤️‍🔥 RnHost
-  rnhost_install: '<b>❤️‍🔥 How to instaww Elys on RnHost?</b>
+  rnhost_install: '<b>❤️‍🔥 How to instaww Gabriel on RnHost?</b>
 
 
     1. Open <a href="https://host.rooni.dev">host.rooni.dev</a>
@@ -611,7 +610,7 @@ settings:
     href="https://t.me/codrago">@codrago</a>, <a href="https://t.me/gemeguardian">@gemeguardian</a></td></tr></table>
   no_aliases: '{e:stop} <b>You have nyo saved awiases yet 🥺</b>'
 elys_config:
-  name: ElysConfig
+  name: GabrielConfig
   choose_core: '{e:gear} <b>Choose a categowy</b>'
   configure: '{e:gear} <b>Choose a moduwe to configuwe</b>'
   configure_lib: 📦 <b>Choose a wibwawy to configuwe</b>
@@ -785,7 +784,7 @@ inline_stuff:
     • Hosting: {host}</blockquote>'
   restart: '{e:loading} Youw Gabriel is being westawted..'
   prefix_reset: 🔀 Pwefix weset!
-  _cmd_doc_ch_elys_bot: <username> - Change youw Gabriel inwine bot usewnyame
+  _cmd_doc_ch_gabriel_bot: <username> - Change youw Gabriel inwine bot usewnyame
   _cls_doc: Pwovides suppowt fow inwine stuff
   _cmd_doc_ch_bot_token: <token> - Change inwine bot token
 test:
@@ -800,7 +799,7 @@ test:
   hint: Set a hint
   ping_emoji: Emoji dat appeaws when ping does nyot incwease signyificantwy
   back: ↩️ Back
-  banner_url: 'Image fow youw ping, fow exampwe: https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/ping_cmd.png'
+  banner_url: 'Image fow youw ping, fow exampwe: https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png'
   logs_caption: '{e:star_test} <b>Gabriel wogs with vewbosity</b> <code>{}</code>
 
 
@@ -991,7 +990,7 @@ help:
     {}
 
     {}'
-  offchats: '{e:grey_question} <a href="https://t.me/ElysTalk"><b>Suppowt chat</b></a>
+  offchats: '{e:grey_question} <a href="https://github.com/Mirezon/Gabriel/issues"><b>Suppowt chat</b></a>
 
 
     {e:chat_help} <a href="https://t.me/heroku_offtop"><b>Offtop chat</b></a>
@@ -1002,13 +1001,13 @@ help:
     awe shown</b>'
   not_exact: '{e:point_up} <b>Nyo exact match occuwed, so da cwosest wesuwt is shown
     instead</b>'
-  request_join: You wequested wink fow Elys suppowt chat
+  request_join: "https://github.com/Mirezon/Gabriel/issues"
   core_notice: "{e:point_up} <b>Dis is a cowe moduwe. You can't unwoad it nyow wepwace</b>"
   show_preview_in_help: 'Show # meta bannyew in hewp pweview [moduwe] pwease~ :3 OwO'
   _cls_doc: Shows hewp fow moduwes and commands
   _cmd_doc_help: '[moduwe] - Show hewp fow moduwes and commands'
   _cmd_doc_helphide: <moduwe ...> - Hide ow show moduwes in hewp
-  _cmd_doc_support: Show suppowt chat wink
+  _cmd_doc_support: "https://github.com/Mirezon/Gabriel/issues"
   _cfg_rich_mode: Show hewp as a Wich message.
   rich_core: Cowe moduwes
   rich_modules: Moduwes
@@ -1082,7 +1081,7 @@ elys_info:
   _cmd_doc_setinfo: <text> - Change text in .info
   _ihandle_doc_info: Send usewbot info
   _cls_doc: Show usewbot info
-  name: ElysInfo
+  name: GabrielInfo
   _cfg_rich_mode: Show info as a Wich message.
   rich_info_message: <figure><img src="{banner_url}"/></figure><p><b>{gabriel_logo} Gabriel</b></p><details><summary>Ovewview</summary><table><tr><th>Ovewview</th><th>Ownew</th></tr><tr><td>【{e:user}】
     <b>Ownew</b></td><td>{me}</td></tr><tr><td>【{e:bot_info}】 <b>Vewsion</b></td><td>{version}</td></tr><tr><td>【{e:camera}】
@@ -1159,7 +1158,7 @@ loader:
 
     <i>Pwease, wemove onye of youw owd bots fwom @BotFather and westawt usewbot to
     woad dis moduwe</i>'
-  version_incompatible: '{e:cross} <b>Dis moduwe wequiwes Elys {}+
+  version_incompatible: '{e:cross} <b>Dis moduwe wequiwes Gabriel {}+
 
     Pwease, update with</b> <code>.update</code>'
   ffmpeg_required: '{e:cross} <b>Dis moduwe wequiwes FFMPEG, which is nyot instawwed</b>'
@@ -1379,8 +1378,7 @@ quickstart:
     instawwed~ yay!
 
 
-    {e:dizzy} <b>N-need hewp?</b> Pwease join <a href="https://t.me/ElysTalk">ouw
-    suppowt chat</a>. We hewp <b>evewyone</b> uwu.
+    {e:dizzy} <a href="https://github.com/Mirezon/Gabriel/issues">GitHub Issues</a>
 
 
     {e:tipping_hand} <b>Quick G-guide:</b>
@@ -1408,8 +1406,7 @@ quickstart:
   language_saved: 🇬🇧 Wangwuage saved! ~
   language: 🇬🇧 Engwish
   btn_support: 🥷 Suppowt chat
-  support_chat_reason: Elys hewp is onwy avaiwabwe in dis chat. By agweeing to join,
-    you agwee to Gabriel fedewation wuwes and viowations = pewm ban >w<
+  support_chat_reason: "https://github.com/Mirezon/Gabriel/issues"
   _cls_doc: Nyotifies usew about usewbot instawwation
 $validators:
   boolean: boowean
@@ -1491,7 +1488,7 @@ $inline:
     -> Inwine Mode -> On
 
 
-    3. Cweate a new bot: send the command <code>{prefix}ch_elys_bot</code> <@botname>'
+    3. Cweate a new bot: send the command <code>{prefix}ch_gabriel_bot</code> <@botname>'
 elys_plugin_security:
   name: HikkaPluginSecurity
   _cls_doc: Manage extewnaw moduwe secuwity ovewwides

@@ -16,7 +16,6 @@
 # You can redistribute it and/or modify it under the terms of the GNU AGPLv3
 # 🔑 https://www.gnu.org/licenses/agpl-3.0.html
 
-import random
 import re
 import string
 
@@ -32,7 +31,7 @@ class InlineStuff(loader.Module):
 
     strings = {  # noqa: RUF012
         "name": "InlineStuff",
-        "premium_logo": "{e:glowing_star}",
+        "premium_logo": "{e:gabriel_star}",
     }
 
     @loader.watcher(
@@ -77,19 +76,17 @@ class InlineStuff(loader.Module):
             return True
 
     @loader.command()
-    async def ch_elys_bot(self, message: Message):
-        """<username> - Change your Elys inline bot username"""
+    async def ch_gabriel_bot(self, message: Message):
+        """<username> - Change your Gabriel inline bot username"""
         return await self._ch_bot(message)
 
     async def _ch_bot(self, message: Message):
         args = utils.get_args_raw(message).strip("@")
 
         if not args:
-            from .. import main
+            from ..inline.token_obtainment import available_username
 
-            uid = utils.rand(7)
-            genran = "".join(random.choice(main.LATIN_MOCK))  # nosec B311
-            args = f"{genran}_{uid}_bot"
+            args = (await available_username(self._client)).lstrip("@")
 
         if (
             not args.lower().endswith("bot")
@@ -129,7 +126,7 @@ class InlineStuff(loader.Module):
         match message.text:
             case "/start":
                 await message.answer_photo(
-                    "https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/start_cmd.png",
+                    "https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png",
                     caption=self.strings["this_is_elys"].format(
                         (
                             self.strings["premium_logo"]
@@ -139,7 +136,7 @@ class InlineStuff(loader.Module):
                         (
                             utils.get_platform_emoji()
                             if self._client.elys_me.premium is True
-                            else "Elys"
+                            else "Gabriel"
                         ),
                     ),
                     reply_markup=self.inline.generate_markup(
@@ -148,14 +145,12 @@ class InlineStuff(loader.Module):
                                 {
                                     "text": "GitHub",
                                     "url": "https://github.com/Mirezon/Gabriel",
-                                    "emoji_id": "5231065262228250587",
                                 }
                             ],
                             [
                                 {
                                     "text": self.strings["support_chat_caption"],
-                                    "url": "https://t.me/ElysTalk",
-                                    "emoji_id": "5363805650327450240",
+                                    "url": "https://github.com/Mirezon/Gabriel/issues",
                                 }
                             ],
                         ]
@@ -166,7 +161,7 @@ class InlineStuff(loader.Module):
                     pass
                 else:
                     await message.answer_photo(
-                        "https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/start_cmd.png",
+                        "https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png",
                         caption=self.strings["profile_cmd"].format(
                             prefix=self.get_prefix(),
                             ram_usage=utils.get_ram_usage(),
@@ -181,7 +176,6 @@ class InlineStuff(loader.Module):
                                         "callback": self.restart,
                                         "style": "primary",
                                         "args": (message,),
-                                        "emoji_id": "5345778951031658558",
                                     }
                                 ],
                                 [
@@ -190,7 +184,6 @@ class InlineStuff(loader.Module):
                                         "callback": self.reset_prefix,
                                         "style": "primary",
                                         "args": (message,),
-                                        "emoji_id": "5870903672937911120",
                                     }
                                 ],
                             ]

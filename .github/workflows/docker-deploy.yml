@@ -39,11 +39,14 @@ jobs:
 
       - name: Determine tags
         id: meta
+        env:
+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+          HAS_PASSWORD: ${{ secrets.DOCKER_PASSWORD != '' }}
         run: |
           REPO_LOWER=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
           TAGS="ghcr.io/${REPO_LOWER}:latest"
-          if [ -n "${{ secrets.DOCKER_USERNAME }}" ] && [ -n "${{ secrets.DOCKER_PASSWORD }}" ]; then
-            TAGS="${TAGS},zavozdevs/elys:latest"
+          if [ -n "$DOCKER_USERNAME" ] && [ "$HAS_PASSWORD" = true ]; then
+            TAGS="${TAGS},${DOCKER_USERNAME}/gabriel:latest"
           fi
           echo "tags=${TAGS}" >> "$GITHUB_OUTPUT"
 

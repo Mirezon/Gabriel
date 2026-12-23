@@ -19,7 +19,6 @@
 import contextlib
 import getpass
 import logging
-import random
 
 import elystl
 from elystl.tl.types import Message, User
@@ -32,7 +31,7 @@ logger = logging.getLogger(__name__)
 
 @loader.tds
 class Settings(loader.Module):
-    """Elys settings & info module"""
+    """Gabriel settings & info module"""
 
     strings = {  # noqa: RUF012
         "name": "Settings",
@@ -78,7 +77,7 @@ class Settings(loader.Module):
         val = bool(self.config["alt_emoji_format"])
         emojis.set_alt_emoji_format(val)
         with contextlib.suppress(Exception):
-            cfg = self.lookup("ElysConfig")
+            cfg = self.lookup("ElysConfigMod")
             if (
                 cfg
                 and "alt_emoji_format" in cfg.config
@@ -134,13 +133,13 @@ class Settings(loader.Module):
         return f"{chatid!s}.{module}" if module else chatid
 
     @loader.command(
-        ru_doc="Информация об Elys",
-        en_doc="Information of Elys",
-        ua_doc="Інформація про Elys",
-        de_doc="Informationen über Elys",
+        ru_doc="Информация о Gabriel",
+        en_doc="Information about Gabriel",
+        ua_doc="Інформація про Gabriel",
+        de_doc="Informationen über Gabriel",
     )
-    async def elyscmd(self, message: Message):
-        """Information about Elys"""
+    async def gabrielversioncmd(self, message: Message):
+        """Information about Gabriel"""
         branch_name = str(version.branch)
         if branch_name == "master":
             branch_text = self.strings["stable_branch"].format(branch_name)
@@ -149,20 +148,8 @@ class Settings(loader.Module):
         else:
             branch_text = self.strings["unstable"].format(branch_name)
 
-        devs = [
-            '<a href="https://t.me/gemeguardian">@gemeguardian</a>',
-            '<a href="https://t.me/top1skiper">@top1skiper</a>',
-            '<a href="https://t.me/YouRooni">@YouRooni</a>',
-        ]
-        random.shuffle(devs)
-        devs_str = ", ".join(devs)
-
-        designers = [
-            '<a href="https://t.me/YouRooni">@YouRooni</a>',
-            '<a href="https://t.me/Rom4ik_212">@Rom4ik_212</a>',
-        ]
-        random.shuffle(designers)
-        designers_str = ", ".join(designers)
+        devs_str = '<a href="https://github.com/Mirezon/Gabriel">Gabriel</a>'
+        designers_str = '<a href="https://t.me/addemoji/GabrielUserbot">Gabriel Emoji</a>'
 
         if self.config["rich_mode"]:
             rich_message = self.strings.get(
@@ -176,7 +163,7 @@ class Settings(loader.Module):
                 current_user=getpass.getuser(),
                 devs_str=devs_str,
                 designers_str=designers_str,
-                banner_url="https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/elys_cmd.png",
+                banner_url="https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png",
             )
             await utils.answer(
                 message,
@@ -191,7 +178,7 @@ class Settings(loader.Module):
                 (
                     utils.get_platform_emoji()
                     if self._client.elys_me.premium
-                    else "🌟 <b>Elys userbot</b>"
+                    else "🌟 <b>Gabriel</b>"
                 ),
                 *version.__version__,
                 utils.get_commit_url(),
@@ -200,7 +187,7 @@ class Settings(loader.Module):
                 designers_str,
             )
             + (branch_text),
-            file="https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/elys_cmd.png",
+            file="https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png",
             reply_to=getattr(message, "reply_to_msg_id", None),
         )
 
@@ -766,13 +753,13 @@ class Settings(loader.Module):
                 self.strings["choose_installation"],
                 message,
                 reply_markup=self._markup(),
-                photo="https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/elys_installation.png",
+                photo="https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png",
             )
         ):
 
             await self.client.send_file(
                 message.peer_id,
-                "https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/elys_installation.png",
+                "https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png",
                 caption=self.strings["vds_install"],
                 reply_to=getattr(message, "reply_to_msg_id", None),
             )

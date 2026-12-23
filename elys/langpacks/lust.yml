@@ -159,7 +159,7 @@ elys_security:
     безопасности
   _cmd_doc_sgroupdel: <имя> [шалунишка ♡ или ответ] - Вытащить / удалить 💔 пользователя
     из гаремы безопасности ♡
-  name: ElysSecurity ♡ 🫦
+  name: GabrielSecurity ♡ 🫦
   cancel_btn: 🚫 Ой, не туда~ 🚫
   confirm_btn: 👑 Подтвердить стоном ♡
   li: '{e:bullet_dot} <b><a href="tg://user?id={}">{}</a></b> ♡ 🫦'
@@ -190,14 +190,14 @@ elys_settings:
   private_not_allowed: '{e:stop} <b>Эту команду нужно выполнять в чате</b> ♡ 🫦'
   _cls_doc: Дополнительные настроечки поводка и тела ♡ Gabriel
   nonick_warning: Внимание! Ты включил NoNick со стандартным префиксом! Тебя могут
-    замьютить в чатах Elys. Измени поводок (префикс) ♡ или отключи глобальный NoNick!
+    замьютить в чатах Gabriel. Измени поводок (префикс) ♡ или отключи глобальный NoNick!
   reply_required: '{e:stop} <b>Ответь на сообщение пользователя, для которого нужно
     Возбудить 🔥 NoNick</b> ♡ 🫦'
   deauth_confirm: '⚠️ <b>Это действие полностью удалит Gabriel с этого аккаунта! Его
     нельзя Вытащить Вернуться назад к ласкам ♡ 🚫</b>
 
 
-    <i>- Все чаты, связанные с Elys будут грубо вытащено... теперь там так пусто и
+    <i>- Все чаты, связанные с Gabriel будут грубо вытащено... теперь там так пусто и
     холодно 💔
 
     - Сессия Gabriel будет сброшена
@@ -281,7 +281,7 @@ elys_settings:
     ) грубо вытащено... теперь там так пусто и холодно 💔</b>
   core_protection_enabled: 🔓 <b>Защита ядра сладко, глубоко и с кайфом ♡ (˘͈ ᵕ ˘͈
     ) вошло как по маслу, так глубоко~ ♡ 🔞</b>
-  name: ElysSettings ♡ 🫦
+  name: GabrielSettings ♡ 🫦
 terminal:
   fw_protect: Задержка между редактированиями ♡ 🫦
   command_protect: Блокировать явно разрушительные приказы для шалостей ♡ терминала
@@ -381,7 +381,7 @@ elys_web:
   switch_failed: 🚫 <b>Ой, ошибочка... накажи меня хорошенько шлепками, папочка~ (｡•́︿•̀｡)
     🔞 переноса:</b> <code>{}</code>
   _cmd_doc_switchacc: Перенести твоего покорного фембойчика Gabriel ♡ на другой Telegram-аккаунт
-  name: ElysAccounts ♡ 🫦
+  name: GabrielAccounts ♡ 🫦
   _cls_doc: Управление аккаунтами через inline ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cmd_doc_addacc: '[user/id/reply] - Добавить другой аккаунт через inline-вход ♡
     (⁄ ⁄>⁄ ▽ ⁄<⁄)'
@@ -407,11 +407,11 @@ elys_backup:
     ♡ 🫦
   backup_caption: '{e:hand_up} <b>Это твоя бэкапчик воспоминаний ♡ базы данных. Не
     передавай ее никому, она содержит личную информацию. Если тебе нужно ее восстановить,
-    используй</b> <pre><code class="language-elys">{prefix}restoredb</code></pre>
+    используй</b> <pre><code class="language-gabriel">{prefix}restoredb</code></pre>
     <b>в ответ на этот файл.</b>'
   backupall_info: 👆 <b>Это твоя бэкапчик воспоминаний ♡ базы и модулей. Не передавай
     ее никому, она содержит личную информацию. Если тебе нужно ее восстановить, используй</b>
-    <pre><code class="language-elys">{prefix}restoreall</code></pre> <b>в ответ на
+    <pre><code class="language-gabriel">{prefix}restoreall</code></pre> <b>в ответ на
     этот файл.</b>
   restoring_backup: '{e:sync} <b>Восстанавливаю бэкапчик воспоминаний ♡, устанавливаю
     зависимости и модульчики ♡...</b>'
@@ -427,7 +427,7 @@ elys_backup:
 
     <b>Вы можете восстановить его используя:</b>
 
-    <pre><code class="language-elys">{}restoremods</code></pre>'
+    <pre><code class="language-gabriel">{}restoremods</code></pre>'
   mods_restored: '{e:sync} <b>модульчики ♡ восстановлены, Сладкий перезапуск ♡</b>'
   backup_sent: '{e:device} <b>бэкапчик воспоминаний ♡ отправлена в <a href={}>чат
     с базами данных</a></b>'
@@ -437,8 +437,7 @@ elys_backup:
     Gabriel ♡ <b>попробует</b> преобразовать его в подходящий формат для Gabriel.
 
     Возможны некоторые ошибки в преобразовании. Продолжить?'
-  advice_converting: Вы можете вручную заменить <a>'hikka.'</a> на <a>'elys.'</a>
-    в содержимом бекапа. Это необходимо для его загрузки. ♡ 🫦
+  advice_converting: Для загрузки в Gabriel сначала преобразуйте резервную копию.
   converting_db: 🔄 Конвертирую... ♡ 🫦
   probably_zip: '{e:stop} <b>Не удалось восстановить бэкапчик воспоминаний ♡ из файла.
     Вероятно, вы пытаетесь восстановить полный бэкапчик воспоминаний ♡ (.zip или .backup).
@@ -453,7 +452,7 @@ elys_backup:
     ▽ ⁄<⁄)
   _cmd_doc_backupall: Создаёт общую резервную копию (модульчики ♡ + база)
   _cmd_doc_restoreall: Восстанавливает общую резервную копию (база + модульчики ♡)
-  name: ElysBackup ♡ 🫦
+  name: GabrielBackup ♡ 🫦
 settings:
   choose_installation: '{e:star_choose} <b>Выберите вариант установки Gabriel:</b> ♡
     🫦'
@@ -462,7 +461,7 @@ settings:
     <pre><code class="language-shell">sudo apt update &amp;&amp; sudo apt upgrade
     -y &amp;&amp; sudo apt install git python3-pip &amp;&amp; git clone https://github.com/Mirezon/Gabriel
     &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3
-    -m elys</code></pre>
+    -m gabriel</code></pre>
 
     <i>Примечание: Если у вас отсутствуют права sudo, исключите соответствующую часть
     приказы для шалостей ♡.</i>'
@@ -478,7 +477,7 @@ settings:
     \ на тот путь, о котором говорится в сообщении</i>\n\n⬜️ <b>Вставь команду (ПКМ):</b>\
     \ \n<pre><code class=\"language-bash\">clear &amp;&amp; git clone https://github.com/Mirezon/Gabriel\
     \ &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
-    \ -m elys</code></pre>\n\U0001F517 <b>Где получить API_ID и API_HASH?</b>: <a\
+    \ -m gabriel</code></pre>\n\U0001F517 <b>Где получить API_ID и API_HASH?</b>: <a\
     \ href=\"https://youtu.be/DcqDA249Lhg?t=24\">Видео</a> ♡ \U0001FAE6"
   userland_install: '<b>Установи UserLAnd по</b> <a href="https://play.google.com/store/apps/details?id=tech.ula">ссылке</a>
 
@@ -495,7 +494,7 @@ settings:
     <pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
     &amp;&amp; sudo apt install python3 git python3-pip -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel
     &amp;&amp; cd Gabriel &amp;&amp; sudo pip install -r requirements.txt &amp;&amp;
-    python3 -m elys</code></pre>
+    python3 -m gabriel</code></pre>
 
 
     <b>В конце установки появится ссылка, переходи по ней и вводи данные своего аккаунта
@@ -511,7 +510,7 @@ settings:
     \ и нежно вставь команду:\n<pre><code class=\"language-bash\">pkg update -y &amp;&amp;\
     \ pkg install git python -y &amp;&amp; git clone https://github.com/Mirezon/Gabriel\
     \ &amp;&amp; cd Gabriel &amp;&amp; pip install -r requirements.txt &amp;&amp; python3\
-    \ -m elys</code></pre>\n\n3. В конце появится сладкая ссылочка — переходи и отдайся\
+    \ -m gabriel</code></pre>\n\n3. В конце появится сладкая ссылочка — переходи и отдайся\
     \ своему боту полностью ♡.\n\n\U0001FA90 <b>Вуаля! Gabriel теперь шепчет прямо из\
     \ твоего Termux ♡.</b>"
   too_many_args: '{e:stop} <b>Слишком много аргументов</b> ♡ 🫦'
@@ -529,12 +528,12 @@ settings:
   prefix_set: '{} <b>поводок (префикс) ♡ команд накачано обновлениями прямо внутрь
     ♡ 💦. Используй следующую команду, чтобы изменить его обратно:</b>
 
-    <pre><code class="language-elys">{newprefix}setprefix {oldprefix}</code></pre>'
+    <pre><code class="language-gabriel">{newprefix}setprefix {oldprefix}</code></pre>'
   entity_prefix_set: '{} <b>поводок (префикс) ♡ приказы для шалостей ♡ накачано обновлениями
     прямо внутрь ♡ 💦 для {entity_name}. Используйте следующую команду, чтобы вернуть
     его обратно:</b>
 
-    <pre><code class="language-elys">{newprefix}setprefix {oldprefix} {entity_id}</code></pre>'
+    <pre><code class="language-gabriel">{newprefix}setprefix {oldprefix} {entity_id}</code></pre>'
   id_not_found_scgroup: '{e:stop} Этот объект не существует ни в одной группе безопасности.
     Поэтому добавлять для него поводок (префикс) ♡ бессмысленно'
   invalid_id_or_username: '{e:stop} Указан неверный id/имя пользователя ♡ 🫦'
@@ -593,7 +592,7 @@ settings:
   elys: '{} <b>{}.{}.{}</b> <i>{}</i>
 
 
-    <b>{e:folder_elys} <b>elys-tl:</b> <i>{}</i>
+    <b>{e:folder_elys} <b>Gabriel TL:</b> <i>{}</i>
 
 
     {e:wrench} <b>Developers: {}</b>
@@ -624,7 +623,7 @@ settings:
   _cmd_doc_cleardb: Очистить базу данных ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cmd_doc_delalias: <секретное прозвище (алиас) ♡|-c|--clear> - Вытащить / удалить
     💔 секретное прозвище (алиас) ♡ или все секретные прозвища (алиасы) ♡
-  _cmd_doc_elys: Показать версию Gabriel ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
+  _cmd_doc_gabrielversion: Показать версию Gabriel ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cmd_doc_setprefix: <поводок (префикс) ♡> [Любимый Папочка (Хозяин) ♡ 👑] - Установить
     поводок (префикс) ♡ команд
   _cmd_doc_togglecmd: <модульчик ♡> <приказ для шалостей ♡> или <приказ для шалостей
@@ -638,15 +637,15 @@ settings:
   cmd404: '{e:magic} <b>приказ для шалостей ♡ не найдена</b>'
   mod404: '{e:stop} <b>Смотритель {} не найден</b> ♡ 🫦'
   rnhost: ❤️‍🔥 RnHost ♡ 🫦
-  rnhost_install: '<b>❤️‍🔥 Как установить Elys на RnHost?</b>
+  rnhost_install: '<b>❤️‍🔥 Как установить Gabriel на RnHost?</b>
 
 
     1. Перейдите на сайт <a href="https://host.rooni.dev">host.rooni.dev</a>
 
-    2. Закажите размещение 🌟 Elys Userbot
+    2. Закажите размещение 🌟 Gabriel Userbot
 
     3. Войдите в свой аккаунт по полученной ссылке. ♡ 🫦'
-  _cfg_rich_mode: Показывать elys как Rich-сообщение. ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
+  _cfg_rich_mode: Показывать Gabriel как Rich-сообщение. ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   rich_elys_message: <figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table
     bordered><tr><th>Компонент</th><th>Текущий релиз</th></tr><tr><td><b>Версия</b></td><td><code>{version}</code></td></tr><tr><td><b>Сборка</b></td><td>{build}</td></tr><tr><td><b>Gabriel
     TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>Слой API</b></td><td><code>{layer}</code></td></tr><tr><td><b>Текущий
@@ -848,7 +847,7 @@ elys_config:
   _cmd_doc_config: Настроить модульчики ♡
   _cmd_doc_fconfig: <модульчик ♡> <настройка> <значение> - установить значение конфига
     для модуля
-  name: ElysConfig ♡ 🫦
+  name: GabrielConfig ♡ 🫦
 inline_stuff:
   bot_username_invalid: '{e:stop} <b>Неправильный ник бота. Он должен заканчиваться
     на</b> <code>bot</code> <b>и быть не короче чем 5 символов</b> ♡ 🫦'
@@ -873,7 +872,7 @@ inline_stuff:
     • Хостинг: {host}</blockquote>'
   restart: '{e:loading} Ваш Gabriel перезапускается... ♡ 🫦'
   prefix_reset: 🔀 поводок (префикс) ♡ сброшен!
-  _cmd_doc_ch_elys_bot: <юзернейм> - Изменить юзернейм инлайн бота ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
+  _cmd_doc_ch_gabriel_bot: <юзернейм> - Изменить юзернейм инлайн бота ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   name: InlineStuff ♡ 🫦
   _cls_doc: Настройка inline-бота ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cmd_doc_ch_bot_token: <token> - Изменить токен inline-бота ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
@@ -888,7 +887,7 @@ test:
   hint: Укажите подсказку ♡ 🫦
   ping_emoji: Эмодзи которое появляется при не значительном росте пинга. ♡ 🫦
   back: ↩️ Вернуться назад к ласкам ♡
-  banner_url: 'Картинка для вашего пинга, для примера: https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/ping_cmd.png
+  banner_url: 'Картинка для вашего пинга, для примера: https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png
     ♡ 🫦'
   logs_caption: '{e:star_test} <b>Логи Gabriel уровня</b> <code>{}</code>
 
@@ -1015,7 +1014,7 @@ updater:
 
 
     <b>Обновляю...</b>'
-  autoupdate: '🛡 Unit Alpha так же позволяет не обращать внимания на обновления и
+  autoupdate: '🛡 Gabriel так же позволяет не обращать внимания на обновления и
     <b>делать это автоматически</b>!
 
 
@@ -1137,7 +1136,7 @@ help:
     {}
 
     {} ♡ 🫦'
-  offchats: '{e:grey_question} <a href="https://t.me/ElysTalk"><b>Чат поддержки</b></a>
+  offchats: '{e:grey_question} <a href="https://github.com/Mirezon/Gabriel/issues"><b>GitHub Issues</b></a>
 
 
     {e:chat_help} <a href="https://t.me/heroku_offtop"><b>Оффтоп чат</b></a>
@@ -1150,7 +1149,7 @@ help:
     полностью, поэтому показаны не все модульчики ♡</b>'
   not_exact: '{e:point_up} <b>Точного совпадения не нашлось, поэтому было выбрано
     наиболее подходящее</b> ♡ 🫦'
-  request_join: Вы запросили ссылку на чат помощи Elys ♡ 🫦
+  request_join: "https://github.com/Mirezon/Gabriel/issues"
   core_notice: '{e:point_up} <b>Это встроенный модульчик ♡. Вы не можете его выгрузить
     или заменить</b>'
   _cmd_doc_help: '[модульчик ♡] [-f] - Показать помощь'
@@ -1158,7 +1157,7 @@ help:
     помощи
 
     *Разделяй модульчики ♡ пробелами'
-  _cmd_doc_support: Показать ссылку на чат помощи Elys ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
+  _cmd_doc_support: "https://github.com/Mirezon/Gabriel/issues"
   show_preview_in_help: 'Показать # meta banner в превью help [module] ? ♡ 🫦'
   name: Help ♡ 🫦
   _cfg_rich_mode: Показывать help как Rich-сообщение. ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
@@ -1247,7 +1246,7 @@ elys_info:
   _cmd_doc_ubinfo: Отправить информацию по типу 'Что такое Gabriel?' ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cmd_doc_info: Отправляет информацию о боте ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cmd_doc_setinfo: <текст> - Изменить текст в .info ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
-  name: ElysInfo ♡ 🫦
+  name: GabrielInfo ♡ 🫦
   _cls_doc: Показать информацию о юзерботе ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   _cfg_rich_mode: Показывать info как Rich-сообщение. ♡ (⁄ ⁄>⁄ ▽ ⁄<⁄)
   rich_info_message: <figure><img src="{banner_url}"/></figure><p><b>{gabriel_logo} Gabriel</b></p><details><summary>Общее</summary><table><tr><th>Общее</th><th>Любимый
@@ -1329,7 +1328,7 @@ loader:
   ihandler: '
 
     {e:bot} <code>{}</code> {} ♡ 🫦'
-  version_incompatible: '{e:cross} <b>Этому модулю требуется Elys версии {}+
+  version_incompatible: '{e:cross} <b>Этому модулю требуется Gabriel версии {}+
 
     Обновись с помощью</b> <code>.update</code> ♡ 🫦'
   ffmpeg_required: '{e:cross} <b>Этому модулю требуется FFMPEG, который не вошло как
@@ -1348,7 +1347,7 @@ loader:
   never_save: 🚫 Никогда не сохранять ♡ 🫦
   will_save_fs: 💽 Теперь все модульчики ♡, загруженные из файла, будут сохраняться
     на жесткий диск
-  inline_init_failed: '{e:gabriel_error} <b>Этому модулю нужен ElysInline, а инициализация
+  inline_init_failed: '{e:gabriel_error} <b>Этому модулю нужен GabrielInline, а инициализация
     менеджера инлайна неудачна</b>
 
     <i>Попробуй Вытащить / удалить 💔 одного из старых ботов в @BotFather и Сладенько
@@ -1622,8 +1621,7 @@ quickstart:
     теперь вошло как по маслу, так глубоко~ ♡ 🔞.
 
 
-    {e:dizzy} <b>Нужна помощь?</b> Заходи в <a href="https://t.me/ElysTalk">наш чат
-    поддержки</a>. Мы помогаем <b>всем</b>.
+    {e:dizzy} <a href="https://github.com/Mirezon/Gabriel/issues">GitHub Issues</a>
 
 
     {e:tipping_hand} <b>Краткое руководство:</b>
@@ -1651,9 +1649,7 @@ quickstart:
   language_saved: 🇷🇺 Язык глубоко сохранено прямо внутри ♡ 🫦!
   language: 🇷🇺 Русский ♡ 🫦
   btn_support: 🥷 Чат поддержки ♡ 🫦
-  support_chat_reason: Помощь по Elys доступна только в этом чате. Соглашаясь на вступление,
-    вы принимаете правила федерации Elys. В случае их нарушения вы будете заковано
-    в пояс верности 🔒 навсегда. ♡ 🫦
+  support_chat_reason: "https://github.com/Mirezon/Gabriel/issues"
   name: Quickstart ♡ 🫦
   _cls_doc: Уведомляет пользователя об установке твоего покорного фембойчика Gabriel
     ♡
@@ -1739,5 +1735,5 @@ $inline:
     нажмите Bot Settings -> Inline Mode -> On
 
 
-    3. Создайте нового бота: отправьте команду <code>{prefix}ch_elys_bot</code> <@имя_бота>
+    3. Создайте нового бота: отправьте команду <code>{prefix}ch_gabriel_bot</code> <@имя_бота>
     ♡ 🫦'

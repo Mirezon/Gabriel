@@ -68,7 +68,7 @@ class Utils(InlineUnit):
             if (
                 hasattr(self, "_client")
                 and hasattr(self._client, "loader")
-                and (mod := self._client.loader.lookup("ElysConfig"))
+                and (mod := self._client.loader.lookup("ElysConfigMod"))
                 and (emoji := mod.config.get("cfg_emoji"))
             ):
                 return str(emoji)

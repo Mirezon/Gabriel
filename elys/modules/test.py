@@ -62,11 +62,11 @@ class TestMod(loader.Module):
                 False,
                 (
                     "⚠️ Do not touch, if you don't know what it does!\nBy default, "
-                    " Elys will try to determine, which client caused logs. E.g. there"
+                    " Gabriel will try to determine, which client caused logs. E.g. there"
                     " is a module TestModule installed on Client1 and TestModule2 on"
                     " Client2. By default, Client2 will get logs from TestModule2, and"
                     " Client1 will get logs from TestModule. If this option is enabled,"
-                    " Elys will send all logs to Client1 and Client2, even if it is"
+                    " Gabriel will send all logs to Client1 and Client2, even if it is"
                     " not the one that caused the log."
                 ),
                 validator=loader.validators.Boolean(),
@@ -297,7 +297,7 @@ class TestMod(loader.Module):
         logs = self.lookup("evaluator").censor(logs)
 
         logs = BytesIO(logs.encode("utf-8"))
-        logs.name = "elys-logs.txt"
+        logs.name = "gabriel-logs.txt"
 
         ghash = utils.get_git_hash()
 

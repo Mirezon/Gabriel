@@ -253,11 +253,12 @@ async def asset_channel(
     silent: bool = False,
     archive: bool = False,
     invite_bot: bool = False,
-    avatar: str | None = None,
+    avatar: str | bytes | None = None,
     ttl: int | None = None,
     forum: bool = False,
     hide_general: bool = False,
     _folder: str | None = None,
+    private_owner_only: bool = False,
 ) -> tuple[Channel, bool]:
     """
     Create new channel (if needed) and return its entity
@@ -285,6 +286,12 @@ async def asset_channel(
         return client._channels_cache[title]["peer"], False
 
     async for d in client.iter_dialogs():
+        if private_owner_only and not (
+            getattr(d.entity, "creator", False)
+            and getattr(d.entity, "megagroup", False)
+            and not getattr(d.entity, "username", None)
+        ):
+            continue
         if d.title == title:
             client._channels_cache[title] = {"peer": d.entity, "exp": int(time.time())}
             if forum and not getattr(d.entity, "forum", False):
@@ -344,7 +351,10 @@ async def asset_channel(
 
     if avatar:
         await fw_protect()
-        await set_avatar(client, peer, avatar)
+        try:
+            await set_avatar(client, peer, avatar)
+        except Exception:
+            logger.warning("Could not set service chat avatar", exc_info=True)
 
     if hide_general and forum:
         await fw_protect()
@@ -615,7 +625,7 @@ async def get_topic_id(db: "Database", topic_name: str) -> int | None:
 async def set_avatar(
     client: CustomTelegramClient,
     peer: hints.Entity,
-    avatar: str,
+    avatar: str | bytes,
 ) -> bool:
     """
     Sets an entity avatar

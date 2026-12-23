@@ -42,7 +42,7 @@ class Events(InlineUnit):
         match True:
             case _ if (
                 wrapped_message.chat.type != "private"
-                or wrapped_message.text == "/start elys init"
+                or wrapped_message.text == "/start gabriel init"
             ):
                 return
 

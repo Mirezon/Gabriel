@@ -463,7 +463,7 @@ class Database(dict):
                     _content_channel_id,
                     file=message,
                     force_document=True,
-                    message_thread_id=_assets_topic_id,
+                    reply_to=_assets_topic_id,
                 )
             ).id
         )

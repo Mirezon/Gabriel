@@ -182,10 +182,12 @@ system:
     aliases:
     - white_small_square
   flash_ping:
+    id: "5284996848736578373"
     fallback: ⚡️
     aliases:
     - lightning_ping
   clock_uptime:
+    id: "5285256921891255980"
     fallback: 🕓
     aliases:
     - clock_four

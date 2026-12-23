@@ -894,14 +894,9 @@ class Elys:
                 upd = "Update required" if diff else "Up-to-date"
             pref = client.elys_db.get("elys.main", "command_prefix", None)
 
+            banner = Path(__file__).resolve().parents[1] / "assets" / "banner.txt"
             logo = (
-                " _____ __    __ __ _____ \n"
-                r"|   __|  |  |  |  |   __|"
-                "\n"
-                r"|   __|  |__|_   _|__   |"
-                "\n"
-                r"|_____|_____| |_| |_____|"
-                "\n\n"
+                f"{banner.read_text(encoding='utf-8').rstrip()}\n\n"
                 f"• Build: {build[:7]}\n"
                 f"• Version: {'.'.join(list(map(str, list(__version__))))}\n"
                 f"• {upd}\n"

@@ -83,13 +83,13 @@ class Help(loader.Module):
             ),
             loader.ConfigValue(
                 "banner_url",
-                None,
+                "https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png",
                 lambda: "Banner for .help",
                 validator=loader.validators.RandomLink(),
             ),
             loader.ConfigValue(
                 "media_quote",
-                "False",
+                True,
                 lambda: "quote a banner in help",
                 validator=loader.validators.Boolean(),
             ),
@@ -1071,12 +1071,12 @@ class Help(loader.Module):
         banner = str(self.config["banner_url"])
 
         if self.config["banner_url"] and self.config["media_quote"] is True:
-            banner = InputMediaWebPage(str(self.config["banner_url"]))
+            banner = InputMediaWebPage(str(self.config["banner_url"]), optional=True)
 
         if (
             self.config["banner_url"] and self.client.elys_me.premium is False
         ):  # bcs non-premium users can add in caption only 1024 symbols
-            banner = InputMediaWebPage(str(self.config["banner_url"]))
+            banner = InputMediaWebPage(str(self.config["banner_url"]), optional=True)
 
         if not self.config["banner_url"]:
             banner = None
@@ -1104,16 +1104,11 @@ class Help(loader.Module):
 
         hidden = self.get("hide", [])
 
-        reply = self.strings["all_header"].format(
-            len(self.allmodules.modules),
-            (
-                0
-                if force
-                else sum(
-                    module.__class__.__name__ in hidden
-                    for module in self.allmodules.modules
-                )
-            ),
+        prefix = utils.escape_html(self.get_prefix())
+        reply = (
+            '<b>Gabriel</b>  ·  <a href="https://github.com/Mirezon/Gabriel">GitHub</a>\n'
+            f"<code>{prefix}help info</code>  ·  <code>{prefix}help -c</code>  ·  "
+            f"<code>{prefix}help -l</code>"
         )
         shown_warn = False
 
@@ -1126,7 +1121,7 @@ class Help(loader.Module):
                 logger.debug("Module %s is not inited yet", mod.__class__.__name__)
                 continue
 
-            if mod.__class__.__name__ in self.get("hide", []) and not force:
+            if mod.__class__.__name__ in hidden and not force:
                 continue
 
             tmp = ""
@@ -1136,6 +1131,7 @@ class Help(loader.Module):
             except KeyError:
                 name = getattr(mod, "name", "ERROR")
 
+            name = utils.escape_html(str(name))
             placeholders = utils.module_placeholders(mod.__class__.__name__)
 
             if (
@@ -1154,20 +1150,11 @@ class Help(loader.Module):
             tmp += "\n{} <code>{}</code>".format(
                 self.config["core_emoji"] if core else self.config["plain_emoji"], name
             )
-            first = True
-
             commands = [
                 name
                 for name, func in mod.commands.items()
                 if await self.allmodules.check_security(message, func) or force
             ]
-
-            for cmd in commands:
-                if first:
-                    tmp += f": ( {cmd}"
-                    first = False
-                else:
-                    tmp += f" | {cmd}"
 
             icommands = []
 
@@ -1194,22 +1181,11 @@ class Help(loader.Module):
                     if passed is True
                 ]
 
-            for cmd in icommands:
-                if first:
-                    tmp += f": ( 🤖 {cmd}"
-                    first = False
-                else:
-                    tmp += f" | 🤖 {cmd}"
-
-            for placeholder in placeholders:
-                if first:
-                    tmp += f": ( {{{placeholder}}}"
-                    first = False
-                else:
-                    tmp += f" | {{{placeholder}}}"
-
-            if commands or icommands or placeholders:
-                tmp += " )"
+            entries = [prefix + utils.escape_html(cmd) for cmd in commands]
+            entries.extend("🤖 " + utils.escape_html(cmd) for cmd in icommands)
+            entries.extend("{" + utils.escape_html(key) + "}" for key in placeholders)
+            if entries:
+                tmp += "  ·  " + "  ".join(entries)
                 if core:
                     core_ += [tmp]
                 else:
@@ -1264,40 +1240,24 @@ class Help(loader.Module):
             else f"\n<blockquote expandable>{self.strings['partial_load']}</blockquote>"
         )
 
-        match True:
-            case _ if only_core:
-                await utils.answer(
-                    message,
-                    (
-                        self.config["desc_icon"]
-                        + f" {reply}\n<blockquote expandable>{core_text}</blockquote>"
-                        + partial_notice
-                    ),
-                    file=banner,
-                    invert_media=self.config["invert_media"],
-                )
-            case _ if only_loaded:
-                await utils.answer(
-                    message,
-                    (
-                        self.config["desc_icon"]
-                        + f" {reply}\n<blockquote expandable>{plain_text}</blockquote>"
-                        + partial_notice
-                    ),
-                    file=banner,
-                    invert_media=self.config["invert_media"],
-                )
-            case _:
-                await utils.answer(
-                    message,
-                    (
-                        self.config["desc_icon"]
-                        + f" {reply}\n<blockquote expandable>{core_text}</blockquote>\n<blockquote expandable>{plain_text}</blockquote>"
-                        + partial_notice
-                    ),
-                    file=banner,
-                    invert_media=self.config["invert_media"],
-                )
+        sections = []
+        if not only_loaded and core_text:
+            sections.append((self.strings.get("rich_core", "Core"), core_text, len(core_)))
+        if not only_core and plain_text:
+            count = len(plain_) + (len(no_commands_) if force else 0)
+            sections.append((self.strings.get("rich_modules", "Modules"), plain_text, count))
+
+        text = f"{self.config['desc_icon']} {reply}"
+        for title, body, count in sections:
+            text += f"\n\n<b>{title} · {count}</b>\n<blockquote expandable>{body}</blockquote>"
+        if not sections:
+            text += "\n\n" + self.strings["no_mod"]
+        await utils.answer(
+            message,
+            text + partial_notice,
+            file=banner,
+            invert_media=self.config["invert_media"],
+        )
 
     @loader.command(
         ru_doc="| Ссылка на чат помощи",

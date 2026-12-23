@@ -64,7 +64,7 @@ class ElysInfoMod(loader.Module):
             ),
             loader.ConfigValue(
                 "banner_url",
-                "https://raw.githubusercontent.com/ZavozDevs/assets/main/elys_userbot/elys_info.png",
+                "https://raw.githubusercontent.com/Mirezon/Gabriel/master/assets/gabriel-banner.png",
                 lambda: self.strings["_cfg_banner"],
                 validator=loader.validators.RandomLink(),
             ),

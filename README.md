@@ -1,3 +1,5 @@
+![Gabriel](assets/gabriel-banner.png)
+
 # Gabriel
 
 A modular Telegram userbot based on [Elys](https://github.com/ZavozDevs/Elys) by ZavozDevs. [Русский](README_RU.md)

@@ -1051,21 +1051,7 @@ help:
   preview_install_btn: '📥 Установить'
   btn_close: 'Закрыть'
 elys_info:
-  info_message: "{}\n<blockquote>┌\n├  【{e:user}】 <b>\U0001D67E\U0001D6A0\U0001D697\
-    \U0001D68E\U0001D69B</b>: {me}\n├  【{e:bot_info}】 <b>\U0001D685\U0001D68E\U0001D69B\
-    \U0001D69C\U0001D692\U0001D698\U0001D697</b>: {version}\n└</blockquote>\n<blockquote>┌\n\
-    ├  【{e:camera}】 <b>\U0001D67F\U0001D69B\U0001D68E\U0001D68F\U0001D692\U0001D6A1\
-    </b>: {prefix}⠀ ⠀ \n├  【{e:sync_info}】 <b>\U0001D684\U0001D699\U0001D69D\U0001D692\
-    \U0001D696\U0001D68E</b>: {uptime}\n├  【{e:user_info}】 <b>\U0001D671\U0001D69B\
-    \U0001D68A\U0001D697\U0001D68C\U0001D691</b>: {branch}\n└</blockquote>\n<blockquote>┌\n\
-    ├  【{e:exclamation}】 <b>\U0001D672\U0001D67F\U0001D684</b>: {cpu_usage}\n├  【{e:shield_info}】\
-    \ <b>\U0001D681\U0001D670\U0001D67C</b>: {ram_usage}\n├  【{e:chart}】 <b>\U0001D67F\
-    \U0001D692\U0001D697\U0001D690</b>: {ping}\n└</blockquote>\n<blockquote>┌\n├ \
-    \ 【{e:shield_info_alt}】 <b>\U0001D684\U0001D699\U0001D68D\U0001D68A\U0001D69D\U0001D68E\
-    </b>: {upd}\n├  【{e:bot_info}】 <b>\U0001D677\U0001D698\U0001D69C\U0001D69D</b>:\
-    \ {platform}\n├  【{e:bot_info_alt}】 <b>\U0001D67E\U0001D682</b>: {os}\n├  【{e:bot_info_alt}】\
-    \ <b>\U0001D67F\U0001D6A2\U0001D69D\U0001D691\U0001D698\U0001D697 \U0001D685\U0001D68E\
-    \U0001D69B\U0001D69C\U0001D692\U0001D698\U0001D697</b>: {python_ver}\n└</blockquote>"
+  info_message: "<b>✦ Gabriel</b>  ·  v{version}  ·  {build}\n\n<blockquote>Владелец  {me}\nПрефикс  {prefix}    Python  <code>{python_ver}</code>\nВ работе  <code>{uptime}</code>\nПамять  <code>{ram_usage}</code>    CPU  <code>{cpu_usage}</code></blockquote>\n<a href=\"https://github.com/Mirezon/Gabriel\">GitHub</a>  ·  {upd}"
   non_detectable: '{e:stop} <b>Этот компонент невозможно обнаружить на вашем сервере!</b>'
   ping_emoji: Эмодзи для пинга в инфо
   send_info: Отправить информацию о юзерботе
@@ -1128,14 +1114,7 @@ elys_info:
   name: ElysInfo
   _cls_doc: Показать информацию о юзерботе
   _cfg_rich_mode: Показывать info как Rich-сообщение.
-  rich_info_message: <figure><img src="{banner_url}"/></figure><details><summary>Общее</summary><table><tr><th>Общее</th><th>Владелец</th></tr><tr><td>【{e:user}】
-    <b>Владелец</b></td><td>{me}</td></tr><tr><td>【{e:bot_info}】 <b>Версия</b></td><td>{version}</td></tr><tr><td>【{e:camera}】
-    <b>Префикс</b></td><td>{prefix}</td></tr><tr><td>【{e:sync_info}】 <b>Время работы</b></td><td>{uptime}</td></tr><tr><td>【{e:user_info}】
-    <b>Ветка</b></td><td>{branch}</td></tr></table></details><details><summary>Состояние</summary><table><tr><th>Состояние</th><th>Обновление</th></tr><tr><td>【{e:shield_info_alt}】
-    <b>Обновление</b></td><td>{upd}</td></tr><tr><td>【{e:exclamation}】 <b>CPU</b></td><td>{cpu_usage}</td></tr><tr><td>【{e:shield_info}】
-    <b>RAM</b></td><td>{ram_usage}</td></tr><tr><td>【{e:chart}】 <b>Пинг</b></td><td>{ping}</td></tr></table></details><details><summary>Окружение</summary><table><tr><th>Окружение</th><th>ОС</th></tr><tr><td>【{e:bot_info}】
-    <b>Хост</b></td><td>{platform}</td></tr><tr><td>【{e:bot_info_alt}】 <b>ОС</b></td><td>{os}</td></tr><tr><td>【{e:bot_info_alt}】
-    <b>Python</b></td><td>{python_ver}</td></tr></table></details>
+  rich_info_message: "<figure><img src=\"{banner_url}\"/></figure><p><b>✦ Gabriel</b>  ·  v{version}  ·  {build}</p><p>Владелец  {me}</p><p>Префикс  {prefix}    Python  <code>{python_ver}</code></p><p>В работе  <code>{uptime}</code></p><p>Память  <code>{ram_usage}</code>    CPU  <code>{cpu_usage}</code></p><p><a href=\"https://github.com/Mirezon/Gabriel\">GitHub</a>  ·  {upd}</p>"
   show_preview_in_help: Показывать баннер модуля в .help <модуль>?
 loader:
   link: '{e:folder} <b>Файл</b> {class_name}
